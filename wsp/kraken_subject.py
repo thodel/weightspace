@@ -61,16 +61,17 @@ class KrakenSubject(Subject):
 
     def set_tensor(self, name: str, value: np.ndarray) -> None:
         value = np.asarray(value, dtype=np.float32)
+        param = dict(self.model.nn.named_parameters()).get(name)
+        if param is None:
+            param = dict(self.model.nn.named_buffers()).get(name)
+        if param is None:
+            raise KeyError(name)
+        if tuple(param.shape) != value.shape:
+            # a shape change (drop_padding_rows) needs the layer rebuilt; refuse here, do it in rewrite.py
+            raise ValueError(f"shape change {tuple(param.shape)} -> {value.shape} needs wsp.rewrite")
+        # validated first: until 14.11.2026 a refused value was already in the numpy view the digest reads
         self._state[name] = value
         with self._torch.no_grad():
-            param = dict(self.model.nn.named_parameters()).get(name)
-            if param is None:
-                param = dict(self.model.nn.named_buffers()).get(name)
-            if param is None:
-                raise KeyError(name)
-            if tuple(param.shape) != value.shape:
-                # a shape change (drop_padding_rows) needs the layer rebuilt; refuse here, do it in rewrite.py
-                raise ValueError(f"shape change {tuple(param.shape)} -> {value.shape} needs wsp.rewrite")
             param.copy_(self._torch.from_numpy(value).to(param.device, param.dtype))
         self._recognizer = None
 

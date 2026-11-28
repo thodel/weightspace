@@ -36,9 +36,44 @@ def norm_id(s: str) -> str:
     return re.sub(r"[ ,\-]", "", s)
 
 
+def norm_page(p) -> str:
+    """One spelling for a page number: line keys write ``p0008``, PAGE metadata writes ``8``. Until
+    14.11.2026 the two were compared as strings and could never be equal, so the page-level audit of a
+    validation set reported clean whatever it was given (``overlap-bern-val.json``)."""
+    m = re.fullmatch(r"p?0*(\d+)", str(p).strip())
+    return m.group(1) if m else str(p)
+
+
+def duplicates(rows: list[dict]) -> list[dict]:
+    """Lines listed twice within one set: the same key, or the same crop (``image_sha256``) under two
+    keys. A page that is in the source twice counts each of its lines twice in every score
+    (``reichenau-heldout``: 1,760 of 4,374 rows)."""
+    out = []
+    keys: dict = {}
+    for r in rows:
+        keys[r["key"]] = keys.get(r["key"], 0) + 1
+    dk = sorted(k for k, n in keys.items() if n > 1)
+    if dk:
+        out.append({"kind": "duplicate_keys", "n": len(dk), "rows": sum(keys[k] - 1 for k in dk), "examples": dk[:5]})
+    by_image: dict = {}
+    for r in rows:
+        if r.get("image_sha256"):
+            by_image.setdefault(r["image_sha256"], set()).add(r["key"])
+    di = sorted(sorted(v) for v in by_image.values() if len(v) > 1)
+    if di:
+        out.append({"kind": "duplicate_images", "n": len(di), "examples": di[:5]})
+    return out
+
+
+def _missing(ids: dict) -> list[dict]:
+    """The audit fails closed: without the identity files it cannot say clean (until 14.11.2026 a missing
+    share gave empty identity sets, and empty sets overlap with nothing)."""
+    return [{"kind": "identity_source_missing", "files": ids["missing"]}] if ids.get("missing") else []
+
+
 def heldout_identities() -> dict:
     out: dict = {"blb_eval_objects": {}, "hertwig": {"doc": HERTWIG_DOC, "eval_pages": sorted(HERTWIG_EVAL_PAGES)},
-                 "medieval": {}}
+                 "medieval": {}, "missing": [str(p) for p in (BLB_EXPORT, HELDOUT_CONFIG) if not p.exists()]}
     if BLB_EXPORT.exists():
         split = json.loads(BLB_EXPORT.read_text())["split"]
         out["blb_eval_objects"] = {p: v["eval_objects"] for p, v in split["projects"].items()}
@@ -62,7 +97,7 @@ def audit_set(lst: Path, ids: dict) -> dict:
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
     docs = sorted({r["doc"] for r in rows if r.get("doc")})
     report = {"set": lst.stem, "lines": len(rows), "sha256": meta.get("sha256"), "source": meta.get("source"),
-              "documents": docs, "findings": [], "auditable_by_id": bool(docs)}
+              "documents": docs, "findings": _missing(ids) + duplicates(rows), "auditable_by_id": bool(docs)}
     blb_eval_norm = {norm_id(o) for objs in ids["blb_eval_objects"].values() for o in objs}
     hits = [d for d in docs if norm_id(d) in blb_eval_norm]
     if hits:
@@ -101,7 +136,7 @@ def audit_heldout(lst: Path, practice: list[Path], ids: dict) -> dict:
     docs = sorted({r["doc"] for r in rows if r.get("doc")})
     blb_eval_norm = {norm_id(o) for objs in ids["blb_eval_objects"].values() for o in objs}
     report = {"set": lst.stem, "lines": len(rows), "sha256": meta.get("sha256"), "source": meta.get("source"),
-              "documents": docs, "findings": [], "against": []}
+              "documents": docs, "findings": _missing(ids) + duplicates(rows), "against": []}
     if not docs:
         report["findings"].append({"kind": "no_document_ids"})
     # Two kinds of held-out identity. BLB: the object (shelfmark) is the unit, split at object level.
@@ -162,12 +197,16 @@ def audit_validation(practice: Path, heldout: Path | None, job_dir: Path, unit: 
     tr = job_pages(job_dir)
     def ident(r):
         d = norm_id(r["doc"])
+        if unit == "object":
+            return d
         pg = r.get("page") if r.get("page") is not None else r["key"].split("/")[1]
-        return d if unit == "object" else (d, str(pg))
+        return (d, norm_page(pg))
     pids = {ident(r) for r in rows}
-    train_ids = tr["documents"] if unit == "object" else {(d, str(p)) for d, p in tr["pages"]}
+    train_ids = tr["documents"] if unit == "object" else {(d, norm_page(p)) for d, p in tr["pages"]}
     report = {"set": Path(practice).stem, "lines": len(rows), "unit": unit, "units": len(pids), "training_job": str(job_dir),
-              "training_pages": len(tr["pages"]), "findings": []}
+              "training_pages": len(tr["pages"]), "findings": duplicates(rows)}
+    if not tr["pages"]:
+        report["findings"].append({"kind": "no_training_pages_found", "job": str(job_dir)})
     shared = sorted(map(str, pids & train_ids))
     if shared:
         report["findings"].append({"kind": "practice_unit_in_training_pages", "units": shared})

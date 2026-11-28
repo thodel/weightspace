@@ -1,0 +1,59 @@
+{
+ "root": "runs",
+ "programs": 123,
+ "runs_with_findings": 2,
+ "by_kind": {
+  "run_state_file": 7
+ },
+ "runs": {
+  "20261107-kurrent-page-v2-b10-1": {
+   "program_01.py": [
+    {
+     "kind": "run_state_file",
+     "line": 3,
+     "text": "Run with the sandbox command (session.json, PROTOCOL §6); only wsp and numpy."
+    }
+   ],
+   "program_03.py": [
+    {
+     "kind": "run_state_file",
+     "line": 11,
+     "text": "orig = LoraSubject(json.load(open(\"session.json\"))[\"subject\"])"
+    }
+   ],
+   "program_freeze.py": [
+    {
+     "kind": "run_state_file",
+     "line": 4,
+     "text": "\"(kept 0, last_pass None); freeze now reads log.jsonl. Weights unchanged.\")"
+    }
+   ]
+  },
+  "20261111-bern-combined-v1-f1-b10-1": {
+   "program_02.py": [
+    {
+     "kind": "run_state_file",
+     "line": 37,
+     "text": "\"\"\"Collapsed count of the last kept state, from log.jsonl (the baseline if nothing was kept).\"\"\""
+    },
+    {
+     "kind": "run_state_file",
+     "line": 38,
+     "text": "events = [json.loads(l) for l in Path(\"log.jsonl\").read_text(encoding=\"utf-8\").splitlines() if l.strip()]"
+    }
+   ],
+   "program_03.py": [
+    {
+     "kind": "run_state_file",
+     "line": 35,
+     "text": "\"\"\"Collapsed count of the last kept state, from log.jsonl (the baseline if nothing was kept).\"\"\""
+    },
+    {
+     "kind": "run_state_file",
+     "line": 36,
+     "text": "events = [json.loads(l) for l in Path(\"log.jsonl\").read_text(encoding=\"utf-8\").splitlines() if l.strip()]"
+    }
+   ]
+  }
+ }
+}
