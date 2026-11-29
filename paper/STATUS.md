@@ -1,8 +1,8 @@
 # Article for JDMDH: status and open items
 
-State: 28 November 2026.
+State: 29 November 2026.
 
-- **Draft:** draft 3 of `manuscript.md`, about 19,100 words, 6 `[TODO]`; build with `./build.sh`. Draft 1 is `manuscript_v1_draft.md`.
+- **Draft:** draft 3 of `manuscript.md`, about 20,300 words, 6 `[TODO]`; build with `./build.sh`. Draft 1 is `manuscript_v1_draft.md`.
 - **Fact-check:** a second-instance fact-check of draft 3 (`factcheck_draft3.md`, 10 November) found five main problems, all fixed in `24d2102`:
   - page intervals in Table 10;
   - the RQ2 sentence on retraining;
@@ -11,15 +11,17 @@ State: 28 November 2026.
   - the Fable numbers, now on `main`.
 - **Folded in on 11 Nov:** R13 (7.10) and the phase-5 adapter session with the Opus programmer (9.3); see the update at the end of this file.
 - **Folded in on 15 Nov:** the activation atlas (epic #13, `docs/ATLAS_REPORT.md`) as Section 6.6. The abstract, RQ1, 9.1 and the conclusion do not mention it yet.
+- **Folded in on 29 Nov:**
+  - kraken session 2 rerun by four other programmers (Fable 5.1, Fable 5.2, Gemini 4 Argon, GPT-6.2 Astra), the Fable 5.2 repeats and the fixed-size step sweep: a new paragraph at the end of 7.4; RQ2, 9.1 item 5, 9.2, the abstract and the conclusion now report a shared direction, not a single gain;
+  - the planted defects rerun with Fable 5.1, Gemini and GPT: a paragraph at the end of 7.6; the sentences on the programmer who measures (abstract, RQ2, 9.2, limits, conclusion) and on the unrelated donor are qualified;
+  - the adapter replicates with Gemini and GPT (E1): 9.3;
+  - the limits no longer say that no non-Anthropic model was used.
+  - Already in the text before this pass, though listed as missing: the adapter Fable replicate (9.3) and the C4 control on the uncorrected pairs (7.11).
+  - No new tables were added (tables are numbered by hand in the text); the new results are in prose.
 - **Not yet in the text** (all merged on `main`):
-  - **Kraken session 2, run-to-run variation (24–25 Nov).** Source: #57, #58, `docs/S2_REPEATS.md`, `docs/S2_PARENT_SWEEP.md`, RESULTS R3. Four Fable 5.2 runs land at −0.47 to −0.67, 0 of 4 pass A4; the parent step alone at α 0.10–0.30 gives −0.49 to −0.70, so step size explains the spread and practice cannot choose it. Belongs with the session-2 rerun below.
-  - **Cross-vendor programmers on the adapter (E1) and the planted defects (E3).** Source: #55, #60, `docs/XVENDOR_REPORT.md` §6–7. E1: same edit, held-out null (+1.13 [−3.0, +5.2]); belongs in 9.3. E3: GPT matches Sonnet and Fable, Gemini trails; belongs in 7.6.
   - **The TrOCR track, stages 2–5.** Source: RESULTS R16–R19, `docs/TROCR_STAGE4_PREREG.md`, `docs/TROCR_STAGE5_PREREG.md`. Seed null (held-out noise about 0.5 points); planted defects repaired with the parent as donor, 1 of 8 without; on healthy models no edit beats one interpolation toward the donor (Gate 4 not met); continued training on the practice lines beats that interpolation on both subjects. The manuscript has no section on a second architecture yet; R19's sentence for the article ("beaten by retraining on the practice material at every setting run") bears on the conclusion.
-  - **The adapter Fable 5.1 replicate** of that session and its three shams. Source: #25, `docs/PHASE5_FABLE_REPORT.md`. Belongs in 9.3.
-  - **Kraken session 2 rerun with a Fable 5.1 programmer.** Source: #27, `docs/KRAKEN_S2_FABLE.md`, RESULTS R3. Held-out −0.57 [−1.15, −0.05]: the only session gain whose page interval excludes 0, and only by 0.05. Three later reruns (Fable 5.2 #44, Gemini 4 Argon and GPT-6.2 Astra #53; `docs/XVENDOR_REPORT.md`) found the same step toward the parent and −0.57 to −0.65 on held-out, with page intervals that reach or include 0. The text should report a direction every programmer finds, not a single gain. It is a step of 12.5 % toward the parent, equal to C4 and not better. The serving path gives −2.16, but on the other hand. Text to revise: RQ2 (line ~403, "none of the 15 edits ... improved a model on held-out data" is still true of the original sessions, but the rerun adds a 16th result), the finding at line ~417 ("the only held-out gain, a quarter-step toward a clean sibling") and the conclusion (~459).
-  - **The planted defects rerun with a Fable 5.1 programmer.** Source: #28, `docs/CONTROLS_REPORT.md` §11, RESULTS R7. Fable repaired 13 of 22 cells, Sonnet 15. The diffuse k9 repair by measuring does not reproduce (24 % against 83 %), which weakens the 7.6 sentence on the programmer who measures.
-  - **The C4 control on the uncorrected pairs.** Source: RESULTS R14, `docs/C4_UNCORRECTED.md` (§B.4 has the sentence for 7.11). No gain (−0.07 and −0.03 against −0.55 and −0.99), so R11's gain depends on the correction. The "Open controls" item (line ~453) still says this control was not run.
   - **The epic #3 readings on unseen lines.** Source: #30, `docs/viz/README.md`. The probe findings hold, about two thirds of deletions are decodable at no layer (72 % on training lines), and four part-block hypotheses are withdrawn. The Bern block shares were confounded by the parent's training lines. Check 6.x and 8.x for the withdrawn hypotheses.
+
 Title: *What can be read from, and edited in, the weights of text recognition models? Readings and edits on a family of kraken models, and what they showed about our data*.
 
 Draft 3 adds the experiments the internal review (`review/internal_review_2026-11-07.md`) and the fact-check (`review/factcheck_2026-11-07.md`) asked for: seed null (6.3), the 43-model comparison (6.4), planted defects with diffuse and unrelated-donor cases (7.6), practice sets that are not training data with six programmers (7.7), sham and averaging controls (7.8), global interpolation (7.9), block exchange and the `latin_incunabula` candidate (7.10), margins at deleted frames (8.2). Source reports: `docs/SEED_NULL.md`, `docs/ZOO_SURVEY.md`, `docs/MODEL_FAMILY.md`, `docs/CONTROLS_REPORT.md`, `docs/RESULTS.md` R4-R8.
@@ -36,7 +38,7 @@ Draft 3 adds the experiments the internal review (`review/internal_review_2026-1
 | 6 | Comparison of models, with intermediate results | 6 | drafted; 43 models, seed null; zoo survey complete (37 of 37, #36), folded into 6.3, 6.4, RQ1 and the findings list on 13 Nov |
 | 7 | Adaptability of weights, with intermediate results | 7 | drafted; all controls run, C4 in 7.11, v3 in 7.10 |
 | 8 | Both parts combined | 8 | drafted; margins measured |
-| 9 | What we learned about the inner workings of LLMs | 9 | scoped down; 9.3 reports the first adapter track and the phase-5 session; the Fable replicate (#25) is not yet in it |
+| 9 | What we learned about the inner workings of LLMs | 9 | scoped down; 9.3 reports the first adapter track, the phase-5 session and its Fable, Gemini and GPT replicates |
 
 ## Two interpretations to confirm
 
@@ -53,14 +55,14 @@ Draft 3 adds the experiments the internal review (`review/internal_review_2026-1
 - Fable 5.1 on the validation sessions (7.7): `xix-blb-v1` 0 of 9 edits kept; `combined-v1` half-way toward the sibling, practice 13.86 → 11.60, held-out −0.02.
 - `latin_incunabula` v3 (RESULTS R12, now in 7.10): output layer moved half-way without the abbreviation rows. NewsEye −1.66 [−2.02, −1.30], MUFI share +0.014. It qualifies under a rule with minimum effects, which was set after R9's numbers. Serving path not worse. Registered and disabled.
 - Exchange on out-of-domain material (R13): first-convolution exchange −0.35 to −1.07 points held-out, below the preregistered minimum. No exchange across lineages.
-- Phase-5 adapter session (`docs/PHASE5_REPORT.md`, in 9.3): one attention direction, practice −10.45 points, 733 held-out pages +0.24 [−3.5, +3.9]. A Fable 5.1 replicate (`docs/PHASE5_FABLE_REPORT.md`, not yet in 9.3) kept the same edit with byte-identical readings, and one of three random shams passes the keep rule.
+- Phase-5 adapter session (`docs/PHASE5_REPORT.md`, in 9.3): one attention direction, practice −10.45 points, 733 held-out pages +0.24 [−3.5, +3.9]. A Fable 5.1 replicate (`docs/PHASE5_FABLE_REPORT.md`, in 9.3) kept the same edit with byte-identical readings, and one of three random shams passes the keep rule.
 - Data findings: a dataset export that paired 44 of 50 pages with wrong images (repaired); a held-out set that was half a printed book (replaced); 39 of 59 validation pages of the Reichenau incunable dataset are byte-identical to train pages.
 
 ## Decisions needed from you
 
 1. Authors and corresponding author; wording on AI assistance (Section Declarations).
 2. Data and code availability: repository and datasets are private; what is published, under which licence, where (Zenodo / HAL / GitHub).
-3. C4, the adapter track and the phase-5 adapter sessions are done. The control on uncorrected pairs was run on 14 Nov (no gain; `docs/C4_UNCORRECTED.md` §B.4 has the sentence for 7.11); open: whether 9.3 adds the Fable replicate.
+3. C4, the adapter track and the phase-5 adapter sessions are done. The control on uncorrected pairs was run on 14 Nov (no gain; `docs/C4_UNCORRECTED.md` §B.4 has the sentence for 7.11); 9.3 now has the Fable, Gemini and GPT replicates.
 4. Spell out BLB, holding institutions, archival signatures (Section 2.2).
 5. Length: the main text (about 19,100 words) is more than twice the 7,000 words an editor would expect; cut or split (data findings paper, harness report).
 6. The playbook epic (`docs/epics/EPIC_LLM_PLAYBOOK.md`) is a candidate follow-up paper, not part of this one.
