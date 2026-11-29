@@ -7,16 +7,14 @@ public. The MkDocs build here remains the strict check of the protocol pages.
 
 ## Before the first publication
 
-- [ ] **Where it lives.** `thodel/weightspace` is private. Pages from a private
-      repo needs a paid plan, and the site is then public anyway. Either make
-      the repo public, or copy `protocol/` (plus the workflow) into a separate
-      public repo, e.g. `thodel/weightspace-protocol`.
+- [x] **Where it lives.** `thodel/weightspace` was made public on 18 Nov 2026; the site is served
+      from it by GitHub Pages.
 - [x] **Redaction pass** over the site pages: `site/scripts/protocol_to_quarto.py` fails the render
       if a page names an internal host (`asteraix`, `dhserver`, `idhefix`) or path (`/mnt/`, `~/`,
       `/home/`).
-- [ ] **Redaction of the repository**, if the repository itself goes public: on `main` (18 Nov),
-      748 files contain `/home/tobias` paths, 84 the research-share path `/mnt/wbkolleg…`, 57 the
-      server name. No credentials were found in the history.
+- [ ] **Redaction of the repository** (it went public on 18 Nov without one, by decision): on `main`
+      (18 Nov), 748 files contain `/home/tobias` paths, 84 the research-share path `/mnt/wbkolleg…`,
+      57 the server name. No credentials were found in the history. Open: whether to clean these up.
 - [x] **Data and model references**: each `data/*/*.meta.json` has a `provenance` block (HF id or
       DOI, public or not, licence); `docs/MODELS.md` § *Public identifiers* does the same for the models.
 - [ ] **Dataset defect** (journal, phase 0): confirm the dataset owner was told,
@@ -26,8 +24,8 @@ public. The MkDocs build here remains the strict check of the protocol pages.
 - [ ] **Authorship / acknowledgements**: names, affiliation, funding, and how
       AI assistance (the programmer models) is credited.
 - [x] `site-url` and `repo-url` are set in `site/_quarto.yml` (`thodel.github.io/weightspace`).
-- [ ] GitHub → Settings → Pages → Source: **GitHub Actions**.
-- [ ] Run the workflow (Actions → *Site* → Run workflow) and check the page.
+- [x] GitHub → Settings → Pages → Source: **GitHub Actions** (18 Nov).
+- [x] Run the workflow (Actions → *Site* → Run workflow) and check the page (18 Nov; it now runs on every push to `main`).
 
 ## Optional
 

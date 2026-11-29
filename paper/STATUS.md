@@ -1,6 +1,6 @@
 # Article for JDMDH: status and open items
 
-State: 24 November 2026.
+State: 28 November 2026.
 
 - **Draft:** draft 3 of `manuscript.md`, about 19,100 words, 6 `[TODO]`; build with `./build.sh`. Draft 1 is `manuscript_v1_draft.md`.
 - **Fact-check:** a second-instance fact-check of draft 3 (`factcheck_draft3.md`, 10 November) found five main problems, all fixed in `24d2102`:
@@ -12,6 +12,9 @@ State: 24 November 2026.
 - **Folded in on 11 Nov:** R13 (7.10) and the phase-5 adapter session with the Opus programmer (9.3); see the update at the end of this file.
 - **Folded in on 15 Nov:** the activation atlas (epic #13, `docs/ATLAS_REPORT.md`) as Section 6.6. The abstract, RQ1, 9.1 and the conclusion do not mention it yet.
 - **Not yet in the text** (all merged on `main`):
+  - **Kraken session 2, run-to-run variation (24–25 Nov).** Source: #57, #58, `docs/S2_REPEATS.md`, `docs/S2_PARENT_SWEEP.md`, RESULTS R3. Four Fable 5.2 runs land at −0.47 to −0.67, 0 of 4 pass A4; the parent step alone at α 0.10–0.30 gives −0.49 to −0.70, so step size explains the spread and practice cannot choose it. Belongs with the session-2 rerun below.
+  - **Cross-vendor programmers on the adapter (E1) and the planted defects (E3).** Source: #55, #60, `docs/XVENDOR_REPORT.md` §6–7. E1: same edit, held-out null (+1.13 [−3.0, +5.2]); belongs in 9.3. E3: GPT matches Sonnet and Fable, Gemini trails; belongs in 7.6.
+  - **The TrOCR track, stages 2–5.** Source: RESULTS R16–R19, `docs/TROCR_STAGE4_PREREG.md`, `docs/TROCR_STAGE5_PREREG.md`. Seed null (held-out noise about 0.5 points); planted defects repaired with the parent as donor, 1 of 8 without; on healthy models no edit beats one interpolation toward the donor (Gate 4 not met); continued training on the practice lines beats that interpolation on both subjects. The manuscript has no section on a second architecture yet; R19's sentence for the article ("beaten by retraining on the practice material at every setting run") bears on the conclusion.
   - **The adapter Fable 5.1 replicate** of that session and its three shams. Source: #25, `docs/PHASE5_FABLE_REPORT.md`. Belongs in 9.3.
   - **Kraken session 2 rerun with a Fable 5.1 programmer.** Source: #27, `docs/KRAKEN_S2_FABLE.md`, RESULTS R3. Held-out −0.57 [−1.15, −0.05]: the only session gain whose page interval excludes 0, and only by 0.05. Three later reruns (Fable 5.2 #44, Gemini 4 Argon and GPT-6.2 Astra #53; `docs/XVENDOR_REPORT.md`) found the same step toward the parent and −0.57 to −0.65 on held-out, with page intervals that reach or include 0. The text should report a direction every programmer finds, not a single gain. It is a step of 12.5 % toward the parent, equal to C4 and not better. The serving path gives −2.16, but on the other hand. Text to revise: RQ2 (line ~403, "none of the 15 edits ... improved a model on held-out data" is still true of the original sessions, but the rerun adds a 16th result), the finding at line ~417 ("the only held-out gain, a quarter-step toward a clean sibling") and the conclusion (~459).
   - **The planted defects rerun with a Fable 5.1 programmer.** Source: #28, `docs/CONTROLS_REPORT.md` §11, RESULTS R7. Fable repaired 13 of 22 cells, Sonnet 15. The diffuse k9 repair by measuring does not reproduce (24 % against 83 %), which weakens the 7.6 sentence on the programmer who measures.
