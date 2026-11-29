@@ -58,6 +58,28 @@ Session `20261106-bern-combined-v1-b10-1`, budget 10, practice `bern-train-300`
 **Not a gain:** the practice gain came from the donor's own training lines.
 [Journal](journal/2026-11-06-e-phase3.md).
 
+**Session 2 by five programmers (11–24 Nov).** Run again, blind to the earlier runs, by Fable 5.1,
+Fable 5.2, Gemini 4 Argon and GPT-6.2 Astra. All four moved the whole network toward the parent
+`hertwig-v2` and gained about the same on held-out (page-clustered intervals, points):
+
+| programmer | held-out Δ | Hertwig | Schlussredaktion |
+|---|---|---:|---:|
+| Opus 5.5 (above) | +0.15 [−0.29, +0.60] | −0.30 | +0.51 |
+| Fable 5.1 | −0.57 [−1.15, −0.05] | −1.32 | +0.02 |
+| Fable 5.2 | −0.65 [−1.64, +0.24] | −2.35 | +0.69 |
+| Gemini 4 Argon | −0.65 [−1.38, +0.00] | −1.76 | +0.23 |
+| GPT-6.2 Astra | −0.57 [−1.46, +0.24] | −2.13 | +0.67 |
+
+Only one interval of five lies below 0. Three more Fable 5.2 runs land in the same place (−0.47 to
+−0.67, 0 of 4 pass A4), and the parent step alone at fixed sizes α 0.10–0.30 gives −0.49 to −0.70, lowest
+at 0.20, while practice is flat. **A shared direction, not a single gain:** step size explains the
+spread, practice cannot choose it, and the size of the gain matches the C4 retrain (R11).
+Journal: [Fable 5.1](journal/2026-11-11-b-kraken-s2-fable.md),
+[Fable 5.2](journal/2026-11-15-a-kraken-s2-fable52.md),
+[Gemini and GPT](journal/2026-11-20-a-xvendor-e1-e2.md),
+[repeats](journal/2026-11-24-a-kraken-s2-repeats.md),
+[fixed-size sweep](journal/2026-11-24-b-kraken-s2-parent-sweep.md).
+
 *Note to R2 (7 Nov):* re-aggregated on `blb-eval-hand`, the handwriting
 held-out set chosen by data properties: 9.553 % → 9.553 %, Δ −0.001 points
 [−0.055, +0.053].
@@ -94,6 +116,12 @@ damage only by the programmer with passes (83 %). Unseen practice: Kurrent
 model 0 of 6 attempts kept; `combined-v1` −0.19 to −0.39 points held-out, none
 with a page-clustered interval excluding 0. [Journal](journal/2026-11-07-e-controls.md).
 
+**Rerun with other programmers.** Fable 5.1 (11 Nov) repaired the localised defects again, 13 of 22
+cells against Sonnet's 15, but not the diffuse damage (24 % against 83 %)
+([journal](journal/2026-11-11-c-planted-fable.md)). GPT-6.2 Astra matches Sonnet and Fable, Gemini 4
+Argon trails and loses four of 30 cells to empty or crashing programs; with the parent as donor all four
+programmers repair the same defects (E3, 26 Nov, [journal](journal/2026-11-26-a-xvendor-e3.md)).
+
 ## R8 — Sham, global interpolation, margins { #r8 }
 
 20 norm-matched shams: held-out mean −0.013 (sd 0.062); 0 of 20 reach the real
@@ -124,7 +152,7 @@ At least as good as the best weight edit (−0.39). Gain on the Hertwig lines.
 Not shown: that the correction rather than more training causes it.
 [Journal](journal/2026-11-08-b-c4-retrain.md).
 
-## Phase 5 adapter session — no held-out gain
+## Phase 5 adapter session — no held-out gain { #phase5 }
 
 `20261107-kurrent-page-v2-b10-1`: practice CER 0.4515 → 0.3470; 733 held-out
 pages 0.4012 → 0.4036, Δ +0.24 points [−3.5, +3.9]. The edit swaps which pages
@@ -135,6 +163,11 @@ blind to the Opus session, it kept the same single edit, and the frozen adapter 
 byte-identical. The held-out readings repeat byte for byte: +0.24 points [−3.5, +3.8] by
 pages, [−5.0, +6.7] by documents. One of three seeded random directions passes the keep rule
 on practice. [Journal](journal/2026-11-11-a-phase5-fable.md).
+
+**And with Gemini 4 Argon and GPT-6.2 Astra** (E1, 20 Nov): both kept the same top reading direction,
+removed from layer 31's writers, and froze on byte-identical adapters. Practice −7.8 points; held-out
++1.13 [−3.0, +5.2], a null. Two of three random directions of the same size would also have been kept.
+[Journal](journal/2026-11-20-a-xvendor-e1-e2.md).
 
 ## R12 — `latin_incunabula` v3 qualifies { #r12 }
 
@@ -150,10 +183,55 @@ out-of-domain documents (−0.35 to −1.07 points, no own-material cost), below
 preregistered minimum; Bern null; unrelated models cannot exchange units
 (correlation 0.2–0.4, every transplant breaks the model).
 [Journal](journal/2026-11-08-e-exchange-ood.md).
+
+## R14 — C4 control: the gain of R11 depends on the correction { #r14 }
+
+The R11 recipe on the uncorrected Hertwig pairs (40 of 44 images belong to another page): held-out
+−0.07 at lr 1e-5 and −0.03 at 5e-5, against −0.55 and −0.99 with the corrected pairs. Every
+uncorrected seed is above every corrected one. The correction, not the extra training, gives R11's
+gain. [Journal](journal/2026-11-14-a-c4-uncorrected.md).
+
+## R15 — TrOCR stage 1: lineage from the weights { #r15 }
+
+Thirteen TrOCR models (seven of the Bern family, six third-party). Lineage is recoverable for the
+small fine-tunes, and the unused ViT pooler is an exact lineage marker. The decoder moves 3–5 times
+more than the encoder; consecutive fine-tunes move orthogonally. Gate 1 passes.
+[Journal](journal/2026-11-11-e-trocr-stage1.md).
+
+## R16 — TrOCR stage 2: the seed null { #r16 }
+
+Six reruns of the recorded recipe of `from-kurrent-v2`: held-out 20.04 % mean over five seeds (sd 0.14;
+recorded 19.74 %). Magnitude traces reproduce almost exactly; move directions do not (same-recipe
+cosine 0.36 encoder, 0.19 decoder). Held-out differences under about 0.5 points are retraining noise.
+[Journal](journal/2026-11-15-b-trocr-stage2.md).
+
+## R17 — TrOCR stage 3: planted defects { #r17 }
+
+Fourteen planted models of `from-kurrent-v2`; all 12 scored defects count on held-out (1.54 to 13.42
+points). Core eight: Sonnet 5.5 with the parent as donor repairs 7, without donor 1, blind with no pass 7,
+Fable 5.2 7 and one partly; rule list 4, scale search 0; no harmful keep. Gate 3 met. With the donor
+most repairs are a lookup of the parent tensor. [Journal](journal/2026-11-19-a-trocr-stage3.md).
+
+## R18 — TrOCR stage 4: edits on healthy models do not beat interpolation { #r18 }
+
+Two subjects, each with one donor; held-out split by object, discovery half read per model. One global
+interpolation toward the donor (arm I) gives A −4.09 [−5.13, −3.10] and B −3.36 [−4.51, −2.23] and
+beats every exchange cell and every programmer (best A −3.73, a pull toward the donor; B −0.70, a
+donor-free gain scaling of cross-attention output found by three sessions). Confirmation half, B only:
+edit −2.06 [−2.86, −1.31], arm I −7.36 [−9.19, −5.47]. **Gate 4 not met.**
+[Journal](journal/2026-11-24-c-trocr-stage4.md).
+
+## R19 — TrOCR stage 5: retraining beats interpolation { #r19 }
+
+Discovery half only. Continued training on the 1,194 practice lines: A −5.45 [−6.22, −4.66], B −5.53
+[−6.77, −4.35]; one epoch on the whole BLB train side: A −9.38, B −11.28; all beat arm I and every
+programmer. An average with six same-recipe siblings reaches about 60 % of arm I (A −2.40). On these
+models weight-space programming is beaten by retraining on the practice material at every setting run.
+[Journal](journal/2026-11-26-b-trocr-stage5.md).
 ## Controls
 
 - **C2 average, C5 sham, global interpolation:** R7, R8.
-- **C4 retrain** on corrected data: R11.
+- **C4 retrain** on corrected data: R11; on the uncorrected pairs: R14.
 
 - **C3 per-block α-sweep, `german-xix-v1 → german-xix-blb-v1`** (practice
   only): see the [journal entry](journal/2026-11-06-d-alpha-sweep.md).
