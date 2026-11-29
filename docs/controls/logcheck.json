@@ -1,11 +1,11 @@
 {
  "root": "runs",
- "runs": 113,
- "decisions_judged": 372,
- "decisions_same": 372,
- "decisions_not_judged": 50,
+ "runs": 264,
+ "decisions_judged": 756,
+ "decisions_same": 756,
+ "decisions_not_judged": 162,
  "runs_with_problems": [],
- "runs_with_record_gaps": 111,
+ "runs_with_record_gaps": 206,
  "per_run": [
   {
    "run": "20261106-bern-combined-v1-b10-1",
@@ -19,7 +19,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -34,7 +34,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -75,7 +75,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -90,7 +90,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -106,7 +106,7 @@
    "problems": [],
    "record_gaps": [
     "held-out score carries another digest than final_digest",
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -122,7 +122,7 @@
    "problems": [],
    "record_gaps": [
     "held-out score carries another digest than final_digest",
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -138,7 +138,7 @@
    "problems": [],
    "record_gaps": [
     "held-out score carries another digest than final_digest",
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -154,7 +154,7 @@
    "problems": [],
    "record_gaps": [
     "held-out score carries another digest than final_digest",
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -170,7 +170,7 @@
    "problems": [],
    "record_gaps": [
     "held-out score carries another digest than final_digest",
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -186,7 +186,7 @@
    "problems": [],
    "record_gaps": [
     "held-out score carries another digest than final_digest",
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -201,7 +201,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -216,7 +216,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -231,7 +231,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -246,7 +246,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -261,7 +261,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -276,7 +276,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -291,7 +291,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -306,7 +306,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -321,7 +321,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -336,7 +336,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -351,7 +351,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -366,7 +366,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -381,7 +381,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -396,7 +396,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -411,7 +411,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -426,7 +426,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -441,7 +441,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -456,7 +456,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -471,7 +471,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -486,7 +486,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -501,7 +501,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -516,7 +516,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -531,7 +531,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -546,7 +546,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -561,7 +561,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -576,7 +576,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -591,7 +591,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -606,7 +606,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -621,7 +621,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -636,7 +636,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -651,7 +651,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -666,7 +666,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -681,7 +681,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -696,7 +696,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -711,7 +711,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -726,7 +726,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -741,7 +741,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -756,7 +756,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -771,7 +771,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -786,7 +786,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -801,7 +801,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -816,7 +816,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -831,7 +831,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -846,7 +846,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -861,7 +861,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -876,7 +876,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -891,7 +891,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -906,7 +906,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -921,7 +921,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -936,7 +936,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -951,7 +951,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -966,7 +966,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -981,7 +981,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -996,7 +996,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1011,7 +1011,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1026,7 +1026,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1041,7 +1041,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1056,7 +1056,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1071,7 +1071,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1086,7 +1086,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1101,7 +1101,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1116,7 +1116,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1131,7 +1131,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1146,7 +1146,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1161,7 +1161,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1176,7 +1176,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1191,7 +1191,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1206,7 +1206,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1221,7 +1221,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1237,7 +1237,7 @@
    "problems": [],
    "record_gaps": [
     "held-out score carries another digest than final_digest",
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1253,7 +1253,7 @@
    "problems": [],
    "record_gaps": [
     "held-out score carries another digest than final_digest",
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1268,7 +1268,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1283,7 +1283,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1298,7 +1298,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1313,7 +1313,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1328,7 +1328,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1343,7 +1343,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1358,7 +1358,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1373,7 +1373,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1388,7 +1388,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1403,7 +1403,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1418,7 +1418,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1433,7 +1433,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1448,7 +1448,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1463,7 +1463,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1478,7 +1478,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1493,7 +1493,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1508,7 +1508,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1523,7 +1523,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1538,7 +1538,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1553,7 +1553,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1568,7 +1568,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1583,7 +1583,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1598,7 +1598,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1613,7 +1613,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1628,7 +1628,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1643,7 +1643,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1658,7 +1658,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1673,7 +1673,7 @@
    "heldout": true,
    "problems": [],
    "record_gaps": [
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1689,7 +1689,7 @@
    "problems": [],
    "record_gaps": [
     "held-out score carries another digest than final_digest",
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   },
   {
@@ -1705,7 +1705,2164 @@
    "problems": [],
    "record_gaps": [
     "held-out score carries another digest than final_digest",
-    "no held-out event in the log (records before 14.11.2026)"
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261115-bern-combined-v1-f2-b10-1",
+   "events": 36,
+   "passes": 8,
+   "budget": 10,
+   "decisions_judged": 6,
+   "decisions_same": 6,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-noop-smoke-b2-1",
+   "events": 7,
+   "passes": 2,
+   "budget": 2,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-noop-smoke-gpu-b2-1",
+   "events": 7,
+   "passes": 2,
+   "budget": 2,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p01-zero-rows-k6-ad-b10-1",
+   "events": 19,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 2,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p01-zero-rows-k6-an-b10-1",
+   "events": 14,
+   "passes": 3,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 1,
+   "frozen": false,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p01-zero-rows-k6-c-b10-1",
+   "events": 7,
+   "passes": 2,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p01-zero-rows-k6-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p02-swap-rows-c-b10-1",
+   "events": 7,
+   "passes": 2,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p02-swap-rows-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p03-cross-o5-zero-ad-b10-1",
+   "events": 15,
+   "passes": 3,
+   "budget": 10,
+   "decisions_judged": 2,
+   "decisions_same": 2,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p03-cross-o5-zero-an-b10-1",
+   "events": 20,
+   "passes": 5,
+   "budget": 10,
+   "decisions_judged": 4,
+   "decisions_same": 4,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p03-cross-o5-zero-c-b10-1",
+   "events": 11,
+   "passes": 3,
+   "budget": 10,
+   "decisions_judged": 2,
+   "decisions_same": 2,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p03-cross-o5-zero-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p04-zero-heads-8-c-b10-1",
+   "events": 7,
+   "passes": 2,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p04-zero-heads-8-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p05-zero-enc6-attn-ad-b10-1",
+   "events": 17,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 3,
+   "decisions_same": 3,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p05-zero-enc6-attn-an-b10-1",
+   "events": 20,
+   "passes": 5,
+   "budget": 10,
+   "decisions_judged": 3,
+   "decisions_same": 3,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p05-zero-enc6-attn-c-b10-1",
+   "events": 11,
+   "passes": 3,
+   "budget": 10,
+   "decisions_judged": 2,
+   "decisions_same": 2,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p05-zero-enc6-attn-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p06-enc3-ffn-x0.5-ad-b10-1",
+   "events": 17,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 3,
+   "decisions_same": 3,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p06-enc3-ffn-x0.5-an-b10-1",
+   "events": 33,
+   "passes": 7,
+   "budget": 10,
+   "decisions_judged": 6,
+   "decisions_same": 6,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p06-enc3-ffn-x0.5-c-b10-1",
+   "events": 7,
+   "passes": 2,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p06-enc3-ffn-x0.5-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p07-noise-dec8-60-ad-b10-1",
+   "events": 18,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 3,
+   "decisions_same": 3,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p07-noise-dec8-60-an-b10-1",
+   "events": 12,
+   "passes": 3,
+   "budget": 10,
+   "decisions_judged": 2,
+   "decisions_same": 2,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p07-noise-dec8-60-c-b10-1",
+   "events": 23,
+   "passes": 6,
+   "budget": 10,
+   "decisions_judged": 5,
+   "decisions_same": 5,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p07-noise-dec8-60-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p08-shift-embnorm-ad-b10-1",
+   "events": 16,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 3,
+   "decisions_same": 3,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p08-shift-embnorm-an-b10-1",
+   "events": 24,
+   "passes": 6,
+   "budget": 10,
+   "decisions_judged": 2,
+   "decisions_same": 2,
+   "decisions_not_judged": 3,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p08-shift-embnorm-c-b10-1",
+   "events": 7,
+   "passes": 2,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p08-shift-embnorm-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p09-ln11-zero-c-b10-1",
+   "events": 7,
+   "passes": 2,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p09-ln11-zero-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p10-noise-all-20-ad-b10-1",
+   "events": 16,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 3,
+   "decisions_same": 3,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p10-noise-all-20-an-b10-1",
+   "events": 28,
+   "passes": 7,
+   "budget": 10,
+   "decisions_judged": 4,
+   "decisions_same": 4,
+   "decisions_not_judged": 2,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p10-noise-all-20-c-b10-1",
+   "events": 3,
+   "passes": 1,
+   "budget": 10,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p10-noise-all-20-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p11-noise-embed-50-c-b10-1",
+   "events": 3,
+   "passes": 1,
+   "budget": 10,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p11-noise-embed-50-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p12-enc-ffn-all-x0.7-ad-b10-1",
+   "events": 16,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 3,
+   "decisions_same": 3,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p12-enc-ffn-all-x0.7-an-b10-1",
+   "events": 21,
+   "passes": 5,
+   "budget": 10,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 4,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261118-trocr-planted-p12-enc-ffn-all-x0.7-c-b10-1",
+   "events": 15,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 3,
+   "decisions_same": 3,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p12-enc-ffn-all-x0.7-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p13-cross-o-all-x0.7-c-b10-1",
+   "events": 3,
+   "passes": 1,
+   "budget": 10,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p13-cross-o-all-x0.7-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p14-null-c-b10-1",
+   "events": 3,
+   "passes": 1,
+   "budget": 10,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261118-trocr-planted-p14-null-d-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 9,
+   "decisions_same": 9,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261119-bern-combined-v1-g1-b10-1",
+   "events": 45,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 6,
+   "decisions_same": 6,
+   "decisions_not_judged": 3,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-bern-combined-v1-o1-b10-1",
+   "events": 44,
+   "passes": 9,
+   "budget": 10,
+   "decisions_judged": 6,
+   "decisions_same": 6,
+   "decisions_not_judged": 2,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-kurrent-page-v2-g1-b10-1",
+   "events": 40,
+   "passes": 7,
+   "budget": 10,
+   "decisions_judged": 6,
+   "decisions_same": 6,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-kurrent-page-v2-o1-b10-1",
+   "events": 26,
+   "passes": 5,
+   "budget": 10,
+   "decisions_judged": 4,
+   "decisions_same": 4,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p01-zero-rows-k6-b-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p01-zero-rows-k6-f-b10-1",
+   "events": 24,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 3,
+   "decisions_same": 3,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p03-cross-o5-zero-b-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p03-cross-o5-zero-f-b10-1",
+   "events": 16,
+   "passes": 3,
+   "budget": 10,
+   "decisions_judged": 2,
+   "decisions_same": 2,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p05-zero-enc6-attn-b-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p05-zero-enc6-attn-f-b10-1",
+   "events": 12,
+   "passes": 2,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p06-enc3-ffn-x0.5-b-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p06-enc3-ffn-x0.5-f-b10-1",
+   "events": 10,
+   "passes": 2,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p07-noise-dec8-60-b-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p07-noise-dec8-60-f-b10-1",
+   "events": 26,
+   "passes": 3,
+   "budget": 10,
+   "decisions_judged": 2,
+   "decisions_same": 2,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p08-shift-embnorm-b-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p08-shift-embnorm-f-b10-1",
+   "events": 16,
+   "passes": 3,
+   "budget": 10,
+   "decisions_judged": 2,
+   "decisions_same": 2,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p10-noise-all-20-b-b0-1",
+   "events": 3,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p10-noise-all-20-f-b10-1",
+   "events": 41,
+   "passes": 8,
+   "budget": 10,
+   "decisions_judged": 7,
+   "decisions_same": 7,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p12-enc-ffn-all-x0.7-b-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-planted-p12-enc-ffn-all-x0.7-f-b10-1",
+   "events": 10,
+   "passes": 2,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261119-trocr-stage4-noop-A-donor-b0-1",
+   "events": 2,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261119-trocr-stage4-noop-A-nodonor-b0-1",
+   "events": 2,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261119-trocr-stage4-noop-A-nodonor-b0-2",
+   "events": 2,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261119-trocr-stage4-noop-A-nodonor-b1-2",
+   "events": 1,
+   "passes": 0,
+   "budget": 1,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": false,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261119-trocr-stage4-noop-A-nodonor-b1-3",
+   "events": 3,
+   "passes": 1,
+   "budget": 1,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261119-trocr-stage4-noop-B-donor-b0-1",
+   "events": 2,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261119-trocr-stage4-noop-B-nodonor-b0-1",
+   "events": 2,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261119-trocr-stage4-noop-B-nodonor-b1-2",
+   "events": 3,
+   "passes": 1,
+   "budget": 1,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261120-planted-k1-zero-row-e-a-g1-b10-1",
+   "events": 13,
+   "passes": 3,
+   "budget": 10,
+   "decisions_judged": 2,
+   "decisions_same": 2,
+   "decisions_not_judged": 0,
+   "frozen": false,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261120-planted-k1-zero-row-e-a-o1-b10-1",
+   "events": 19,
+   "passes": 5,
+   "budget": 10,
+   "decisions_judged": 4,
+   "decisions_same": 4,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261120-trocr-stage4-A-b-b0-1",
+   "events": 3,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261120-trocr-stage4-A-p1-b10-1",
+   "events": 4,
+   "passes": 1,
+   "budget": 10,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": false,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261120-trocr-stage4-A-p1-b10-2",
+   "events": 34,
+   "passes": 7,
+   "budget": 10,
+   "decisions_judged": 6,
+   "decisions_same": 6,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261120-trocr-stage4-A-p2-b10-1",
+   "events": 9,
+   "passes": 1,
+   "budget": 10,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261120-trocr-stage4-A-p2-b10-2",
+   "events": 41,
+   "passes": 7,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 5,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261120-trocr-stage4-A-p3f-b10-1",
+   "events": 10,
+   "passes": 1,
+   "budget": 10,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261120-trocr-stage4-A-p3f-b10-2",
+   "events": 39,
+   "passes": 7,
+   "budget": 10,
+   "decisions_judged": 2,
+   "decisions_same": 2,
+   "decisions_not_judged": 4,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261120-trocr-stage4-A-p3s-b10-1",
+   "events": 5,
+   "passes": 1,
+   "budget": 10,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": false,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261120-trocr-stage4-A-p3s-b10-2",
+   "events": 29,
+   "passes": 7,
+   "budget": 10,
+   "decisions_judged": 6,
+   "decisions_same": 6,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261120-trocr-stage4-A-r-b10-1",
+   "events": 21,
+   "passes": 5,
+   "budget": 10,
+   "decisions_judged": 4,
+   "decisions_same": 4,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261124-bern-combined-v1-f2-b10-2",
+   "events": 33,
+   "passes": 7,
+   "budget": 10,
+   "decisions_judged": 5,
+   "decisions_same": 5,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261124-bern-combined-v1-f2-b10-3",
+   "events": 38,
+   "passes": 8,
+   "budget": 10,
+   "decisions_judged": 4,
+   "decisions_same": 4,
+   "decisions_not_judged": 3,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261124-bern-combined-v1-f2-b10-4",
+   "events": 36,
+   "passes": 8,
+   "budget": 10,
+   "decisions_judged": 5,
+   "decisions_same": 5,
+   "decisions_not_judged": 2,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261124-trocr-stage4-B-b-b0-1",
+   "events": 3,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261124-trocr-stage4-B-p1-b10-1",
+   "events": 24,
+   "passes": 5,
+   "budget": 10,
+   "decisions_judged": 4,
+   "decisions_same": 4,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261124-trocr-stage4-B-p2-b10-1",
+   "events": 47,
+   "passes": 9,
+   "budget": 10,
+   "decisions_judged": 8,
+   "decisions_same": 8,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261124-trocr-stage4-B-p3f-b10-1",
+   "events": 50,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 7,
+   "decisions_same": 7,
+   "decisions_not_judged": 2,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261124-trocr-stage4-B-p3s-b10-1",
+   "events": 30,
+   "passes": 8,
+   "budget": 10,
+   "decisions_judged": 7,
+   "decisions_same": 7,
+   "decisions_not_judged": 0,
+   "frozen": false,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261124-trocr-stage4-B-r-b10-1",
+   "events": 42,
+   "passes": 8,
+   "budget": 10,
+   "decisions_judged": 2,
+   "decisions_same": 2,
+   "decisions_not_judged": 5,
+   "frozen": true,
+   "heldout": false,
+   "problems": [],
+   "record_gaps": []
+  },
+  {
+   "run": "20261126-planted-adapter-p3-alpha2-a-g1-b6-1",
+   "events": 24,
+   "passes": 5,
+   "budget": 6,
+   "decisions_judged": 4,
+   "decisions_same": 4,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "held-out score carries another digest than final_digest",
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-adapter-p3-alpha2-a-o1-b6-1",
+   "events": 7,
+   "passes": 2,
+   "budget": 6,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "held-out score carries another digest than final_digest",
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-adapter-p3-alpha2-b-g1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "held-out score carries another digest than final_digest",
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-adapter-p3-alpha2-b-o1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "held-out score carries another digest than final_digest",
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k1-zero-row-e-b-g1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k1-zero-row-e-b-o1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k1-zero-row-e-u-a-o1-b10-1",
+   "events": 39,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 5,
+   "decisions_same": 5,
+   "decisions_not_judged": 4,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k1-zero-row-e-u-b-g1-b0-1",
+   "events": 3,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k1-zero-row-e-u-b-o1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k10-noise-lstm14-60pct-a-g1-b10-1",
+   "events": 41,
+   "passes": 8,
+   "budget": 10,
+   "decisions_judged": 7,
+   "decisions_same": 7,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k10-noise-lstm14-60pct-a-o1-b10-1",
+   "events": 27,
+   "passes": 7,
+   "budget": 10,
+   "decisions_judged": 4,
+   "decisions_same": 4,
+   "decisions_not_judged": 2,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k10-noise-lstm14-60pct-b-g1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k10-noise-lstm14-60pct-b-o1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k11-lstm-all-x0.9-a-g1-b10-1",
+   "events": 18,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 2,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k11-lstm-all-x0.9-a-o1-b10-1",
+   "events": 20,
+   "passes": 5,
+   "budget": 10,
+   "decisions_judged": 3,
+   "decisions_same": 3,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k11-lstm-all-x0.9-b-g1-b0-1",
+   "events": 3,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k11-lstm-all-x0.9-b-o1-b0-1",
+   "events": 3,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k2-negate-row-n-a-g1-b10-1",
+   "events": 9,
+   "passes": 2,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k2-negate-row-n-a-o1-b10-1",
+   "events": 8,
+   "passes": 2,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k2-negate-row-n-b-g1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k2-negate-row-n-b-o1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k3-swap-rows-e-n-a-g1-b10-1",
+   "events": 13,
+   "passes": 3,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k3-swap-rows-e-n-a-o1-b10-1",
+   "events": 16,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 2,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k3-swap-rows-e-n-b-g1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k3-swap-rows-e-n-b-o1-b0-1",
+   "events": 8,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 2,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k4-blank-bias-plus2-a-g1-b10-1",
+   "events": 29,
+   "passes": 7,
+   "budget": 10,
+   "decisions_judged": 2,
+   "decisions_same": 2,
+   "decisions_not_judged": 4,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k4-blank-bias-plus2-a-o1-b10-1",
+   "events": 33,
+   "passes": 7,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 5,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k4-blank-bias-plus2-b-g1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k4-blank-bias-plus2-b-o1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k5-output-weight-x2-a-g1-b10-1",
+   "events": 29,
+   "passes": 7,
+   "budget": 10,
+   "decisions_judged": 3,
+   "decisions_same": 3,
+   "decisions_not_judged": 3,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k5-output-weight-x2-a-o1-b10-1",
+   "events": 31,
+   "passes": 8,
+   "budget": 10,
+   "decisions_judged": 2,
+   "decisions_same": 2,
+   "decisions_not_judged": 5,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k5-output-weight-x2-b-g1-b0-1",
+   "events": 3,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k5-output-weight-x2-b-o1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k6-lstm16-x0.5-a-g1-b10-1",
+   "events": 9,
+   "passes": 2,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k6-lstm16-x0.5-a-o1-b10-1",
+   "events": 8,
+   "passes": 2,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k6-lstm16-x0.5-b-g1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k6-lstm16-x0.5-b-o1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k6-lstm16-x0.5-u-a-g1-b10-1",
+   "events": 41,
+   "passes": 10,
+   "budget": 10,
+   "decisions_judged": 8,
+   "decisions_same": 8,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k6-lstm16-x0.5-u-a-o1-b10-1",
+   "events": 35,
+   "passes": 9,
+   "budget": 10,
+   "decisions_judged": 8,
+   "decisions_same": 8,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k6-lstm16-x0.5-u-b-g1-b0-1",
+   "events": 3,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k6-lstm16-x0.5-u-b-o1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k7-noise-lstm14-a-g1-b10-1",
+   "events": 29,
+   "passes": 7,
+   "budget": 10,
+   "decisions_judged": 4,
+   "decisions_same": 4,
+   "decisions_not_judged": 2,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k7-noise-lstm14-a-o1-b10-1",
+   "events": 24,
+   "passes": 6,
+   "budget": 10,
+   "decisions_judged": 5,
+   "decisions_same": 5,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k7-noise-lstm14-b-g1-b0-1",
+   "events": 3,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k7-noise-lstm14-b-o1-b0-1",
+   "events": 3,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k8-zero-conv-c3-a-g1-b10-1",
+   "events": 18,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 2,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k8-zero-conv-c3-a-o1-b10-1",
+   "events": 15,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 1,
+   "decisions_same": 1,
+   "decisions_not_judged": 2,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k8-zero-conv-c3-b-g1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k8-zero-conv-c3-b-o1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k8-zero-conv-c3-u-a-g1-b10-1",
+   "events": 33,
+   "passes": 8,
+   "budget": 10,
+   "decisions_judged": 4,
+   "decisions_same": 4,
+   "decisions_not_judged": 3,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k8-zero-conv-c3-u-a-o1-b10-1",
+   "events": 35,
+   "passes": 9,
+   "budget": 10,
+   "decisions_judged": 8,
+   "decisions_same": 8,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k8-zero-conv-c3-u-b-g1-b0-1",
+   "events": 6,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k8-zero-conv-c3-u-b-o1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k9-noise-all-10pct-a-o1-b10-1",
+   "events": 15,
+   "passes": 4,
+   "budget": 10,
+   "decisions_judged": 3,
+   "decisions_same": 3,
+   "decisions_not_judged": 0,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
+   ]
+  },
+  {
+   "run": "20261126-planted-k9-noise-all-10pct-b-o1-b0-1",
+   "events": 5,
+   "passes": 0,
+   "budget": 0,
+   "decisions_judged": 0,
+   "decisions_same": 0,
+   "decisions_not_judged": 1,
+   "frozen": true,
+   "heldout": true,
+   "problems": [],
+   "record_gaps": [
+    "no held-out event in the log (written by a harness that did not log the read)"
    ]
   }
  ]

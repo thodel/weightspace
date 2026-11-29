@@ -464,3 +464,114 @@ def test_sparse_diff_sees_a_sign_change_of_zero():
     from wsp import diff
     d = diff.sparse_diff({"w": np.array([0.0, 1.0], np.float32)}, {"w": np.array([-0.0, 1.0], np.float32)})
     assert d["w"]["index"] == [0]
+
+
+# -- merged with the TrOCR track (stages 3 and 4): the page-clustered rule, logged refusals, the file allow-list --
+
+def test_keep_rule_reads_the_page_clustered_interval_when_asked():
+    vs = {"delta_cer": -0.02, "ci95": [-0.03, -0.01], "ci95_cluster": [-0.05, 0.004], "lines": 300}
+    assert keep_rule(vs) == (True, "")
+    assert keep_rule(vs, cluster=True) == (False, "interval contains 0")
+    vs["ci95_cluster"] = [-0.05, -0.002]
+    assert keep_rule(vs, cluster=True) == (True, "")
+    assert keep_rule({**vs, "ci95_cluster": [float("nan"), float("nan")]}, cluster=True) == (False, "interval is not a number")
+    # a pass that logged no clustered interval cannot be judged by the clustered rule
+    assert keep_rule({"delta_cer": -0.02, "ci95": [-0.03, -0.01]}, cluster=True) == (False, "no page-clustered interval")
+
+
+def test_a_cluster_rule_session_logs_and_judges_the_clustered_interval(tmp_path):
+    subj = ArraySubject({"gain": np.array([0.5]), "w": np.zeros((2, 2))}, forward=toy_forward)
+    practice = [{"key": f"proj/p{i // 2}/l{i}", "text": r} for i, r in enumerate(REFS * 4)]
+    s = Session(subj, practice, tmp_path / "run", budget=3, cluster_rule=True)
+    s.measure("C0")
+    s.edit("scale", ["gain"], factor=2.0)
+    s.measure("after", rule_mask=[i % 2 == 0 for i in range(len(practice))])
+    assert s._vs_kept["clusters"] == 6 and s._vs_kept["rule_lines"] == 6 and s._vs_kept["ci95_cluster"][1] < 0
+    assert s.keep("cer fell") is True
+    assert s.freeze()["keep_rule"]["interval"] == "page-clustered"
+    from wsp.logcheck import check_run
+    (tmp_path / "run" / "session.json").write_text(json.dumps({"cluster_rule": True}))
+    r = check_run(tmp_path / "run")
+    assert r["decisions_judged"] == r["decisions_same"] == 1 and not r["problems"]
+
+
+def test_logcheck_judges_a_cluster_rule_run_by_the_clustered_interval(tmp_path):
+    """A keep whose line-level interval excludes 0 but whose page-level one does not is a breach in a
+    cluster-rule run, and none in a line-rule run."""
+    from wsp.logcheck import check_run
+    rd = tmp_path / "run"; rd.mkdir()
+    vs = {"delta_cer": -0.02, "ci95": [-0.03, -0.01], "ci95_cluster": [-0.05, 0.004], "lines": 300}
+    ev = [{"t": 1, "kind": "start", "budget": 3, "digest": "d0"},
+          {"t": 2, "kind": "pass", "budget_used": 1, "digest": "d0"},
+          {"t": 3, "kind": "edit", "digest": "d1"},
+          {"t": 4, "kind": "pass", "budget_used": 2, "digest": "d1", "vs_kept": vs},
+          {"t": 5, "kind": "decision", "kept": True, "reason": "", "rule": "met", "vs_kept": vs, "min_effect": 0.0}]
+    (rd / "log.jsonl").write_text("".join(json.dumps(e) + "\n" for e in ev))
+    assert not check_run(rd)["problems"]
+    (rd / "session.json").write_text(json.dumps({"cluster_rule": True}))
+    assert len(check_run(rd)["problems"]) == 1
+
+
+def test_keep_and_revert_with_nothing_pending_are_logged_refusals(tmp_path):
+    subj, s = make(tmp_path)
+    s.measure("C0")
+    assert s.keep("nothing to keep") is False
+    s.revert("nothing to revert")
+    kinds = [json.loads(l)["kind"] for l in (tmp_path / "run" / "log.jsonl").read_text().splitlines()]
+    assert kinds == ["start", "pass", "refusal", "refusal"]
+    s.freeze()
+    with pytest.raises(SessionClosed):
+        s.revert("after the freeze")
+
+
+def test_sandbox_command_of_a_trocr_session_keeps_its_interpreter_card_and_allow_list(tmp_path, monkeypatch):
+    import shlex
+    rd = tmp_path / "run"; rd.mkdir()
+    (rd / "session.json").write_text(json.dumps({"engine": "trocr", "python": "/opt/trocr venv/bin/python", "device": "cuda:0",
+                                                 "tmpdir": str(tmp_path / "tmp")}))
+    (rd / "landlock.json").write_text(json.dumps({"read": ["/usr"], "write": [str(rd)]}))
+    for hide in (True, False):
+        monkeypatch.setattr(run, "_hide_works", lambda hide=hide: hide)
+        monkeypatch.setattr(run, "_unshare_works", lambda: True)
+        monkeypatch.setattr(run, "hidden_paths", lambda practice=None: [tmp_path])
+        words = shlex.split(run.sandbox_command(rd).split(" && ", 1)[1])
+        assert "/opt/trocr venv/bin/python" in words and "CUDA_VISIBLE_DEVICES=0" in words and "WSP_CARD_GATE=outside" in words
+        assert f"TMPDIR={tmp_path / 'tmp'}" in words
+        assert "landlock.restrict(" in words[-1] and words[-1].index("landlock.restrict(") < words[-1].index("runpy.run_path(")
+        assert ("-Urnm" in words) is hide and ("-Un" in words) is (not hide)
+
+
+def test_the_file_allow_list_works_inside_the_hiding_sandbox(tmp_path, monkeypatch):
+    """Both layers at once: the held-out folder is empty (mount namespace) and a file outside the
+    allow-list cannot be opened (Landlock), while the run folder stays writable."""
+    from wsp import landlock
+    if not run._hide_works() or landlock.abi_version() < 1:
+        pytest.skip("needs an unprivileged mount namespace and Landlock")
+    import shlex
+    import sys
+    from pathlib import Path
+    rd = tmp_path / "run"; rd.mkdir()
+    held = tmp_path / "held"; held.mkdir(); (held / "secret.jsonl").write_text("x")
+    other = tmp_path / "other"; other.mkdir(); (other / "donor.safetensors").write_text("w")
+    # the command starts the interpreter with -I (no user site); where numpy is installed there, a wrapper names its folder
+    site = str(Path(np.__file__).parent.parent)
+    bin_dir = tmp_path / "bin"; bin_dir.mkdir()
+    py = bin_dir / "python"
+    py.write_text(f'#!/bin/sh\n[ "$1" = -I ] && shift\nPYTHONPATH={shlex.quote(site)} exec {shlex.quote(sys.executable)} "$@"\n')
+    py.chmod(0o755)
+    (rd / "session.json").write_text(json.dumps({"engine": "trocr", "python": str(py), "device": "cpu", "tmpdir": str(tmp_path / "tmp")}))
+    (rd / "landlock.json").write_text(json.dumps({
+        "read": landlock.SYSTEM_READ + [sys.prefix, sys.base_prefix, site, str(bin_dir), str(run.REPO / "wsp"), str(held)],
+        "write": landlock.SYSTEM_WRITE + [str(rd)]}))
+    (rd / "program.py").write_text(
+        "import json, os\n"
+        "def can(p):\n"
+        "    try:\n"
+        "        open(p).read(1); return True\n"
+        "    except OSError:\n"
+        "        return False\n"
+        f"json.dump({{'held': os.listdir({str(held)!r}), 'donor': can({str(other / 'donor.safetensors')!r})}}, open('out.json', 'w'))\n")
+    monkeypatch.setattr(run, "hidden_paths", lambda practice=None: [held])
+    r = subprocess.run(["sh", "-c", run.sandbox_command(rd)], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    assert json.loads((rd / "out.json").read_text()) == {"held": [], "donor": False}

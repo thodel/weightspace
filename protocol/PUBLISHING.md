@@ -1,31 +1,31 @@
 # Publishing checklist (GitHub Pages)
 
-Nothing is published yet. The workflow `.github/workflows/protocol-pages.yml`
-runs only when started by hand (`workflow_dispatch`); no push deploys.
+Nothing is published yet. The public site is the Quarto site in `site/` (dhbern layout, see
+`site/README.md`); it includes these protocol pages, converted at render time. The workflow
+`.github/workflows/site.yml` deploys it on pushes to `main`, but only while the repository is
+public. The MkDocs build here remains the strict check of the protocol pages.
 
 ## Before the first publication
 
-- [ ] **Where it lives.** `thodel/weightspace` is private. Pages from a private
-      repo needs a paid plan, and the site is then public anyway. Either make
-      the repo public, or copy `protocol/` (plus the workflow) into a separate
-      public repo, e.g. `thodel/weightspace-protocol`.
-- [ ] **Redaction pass** over every page: no internal hostnames, server or
-      share paths, user names, job ids that reveal infrastructure, personal
-      data or credentials. `grep -rniE "asteraix|dhserver|idhefix|tei|/mnt/|~/|atr-cache" protocol/docs`
-      should return nothing.
-- [ ] **Data and model references**: name public datasets and models by their
-      public identifiers (HF / Zenodo DOIs); state which in-house models and
-      data are not public.
+- [x] **Where it lives.** `thodel/weightspace` was made public on 18 Nov 2026; the site is served
+      from it by GitHub Pages.
+- [x] **Redaction pass** over the site pages: `site/scripts/protocol_to_quarto.py` fails the render
+      if a page names an internal host (`asteraix`, `dhserver`, `idhefix`) or path (`/mnt/`, `~/`,
+      `/home/`).
+- [ ] **Redaction of the repository** (it went public on 18 Nov without one, by decision): on `main`
+      (18 Nov), 748 files contain `/home/tobias` paths, 84 the research-share path `/mnt/wbkolleg…`,
+      57 the server name. No credentials were found in the history. Open: whether to clean these up.
+- [x] **Data and model references**: each `data/*/*.meta.json` has a `provenance` block (HF id or
+      DOI, public or not, licence); `docs/MODELS.md` § *Public identifiers* does the same for the models.
 - [ ] **Dataset defect** (journal, phase 0): confirm the dataset owner was told,
       before it is published.
-- [ ] **Licence**: confirm CC BY 4.0 for text (the `copyright` line in
-      `mkdocs.yml`), and the code licence if the repo goes public.
+- [x] **Licence**: text, figures and run records CC BY 4.0 (`LICENSE-CC-BY-4.0`), code MIT
+      (`LICENSE`); `data/` and third-party models keep their owners' licences (README, *Licence*).
 - [ ] **Authorship / acknowledgements**: names, affiliation, funding, and how
       AI assistance (the programmer models) is credited.
-- [ ] Set `site_url` and `repo_url` in `mkdocs.yml`.
-- [ ] GitHub → Settings → Pages → Source: **GitHub Actions**.
-- [ ] Run the workflow (Actions → *Protocol site* → Run workflow), check the
-      page, then optionally add a `push` trigger on `main` for `protocol/**`.
+- [x] `site-url` and `repo-url` are set in `site/_quarto.yml` (`thodel.github.io/weightspace`).
+- [x] GitHub → Settings → Pages → Source: **GitHub Actions** (18 Nov).
+- [x] Run the workflow (Actions → *Site* → Run workflow) and check the page (18 Nov; it now runs on every push to `main`).
 
 ## Optional
 

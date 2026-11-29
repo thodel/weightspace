@@ -27,7 +27,6 @@ import os
 import shlex
 import shutil
 import subprocess
-import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -67,9 +66,15 @@ def _is_adapter(path: str | Path) -> bool:
     return Path(path).is_dir() and (Path(path) / "adapter_config.json").is_file()
 
 
+def _is_trocr(path: str | Path) -> bool:
+    return Path(path).is_dir() and (Path(path) / "config.json").is_file() and (Path(path) / "model.safetensors").is_file()
+
+
 def _ext(subject) -> str:
-    """What a saved state of this subject is called: a CoreML file or a peft directory."""
+    """What a saved state of this subject is called: a CoreML file, a peft directory or a hub-format TrOCR directory."""
     from wsp.lora_subject import LoraSubject
+    if type(subject).__name__ == "TrocrSubject":
+        return ".trocr"
     return ".adapter" if isinstance(subject, LoraSubject) else ".mlmodel"
 
 
@@ -80,6 +85,10 @@ def _subject(path: str | Path, device: str = "cpu", meta: dict | None = None, ru
     if p.suffix == ".mlmodel":
         from wsp.kraken_subject import KrakenSubject
         return KrakenSubject(p, device=device)
+    if _is_trocr(p):
+        # the TrOCR family (docs/TROCR_STAGE3_PREREG.md): CPU unless the session says cuda:0 (then each pass asks wsp.card.ready)
+        from wsp.trocr_subject import TrocrSubject
+        return TrocrSubject(p, device=(meta or {}).get("device", "cpu"), batch=(meta or {}).get("batch", 8))
     if _is_adapter(p):
         from wsp.lora_subject import LoraSubject, reference_runner
         fwd = None
@@ -93,8 +102,10 @@ def _subject(path: str | Path, device: str = "cpu", meta: dict | None = None, ru
 
 
 def _file_sha(path: Path) -> str:
-    """sha256 of a file, or of an adapter's weights file."""
-    return sha256_file(path / "adapter_model.safetensors" if path.is_dir() else path)
+    """sha256 of a file, or of an adapter's or a TrOCR directory's weights file."""
+    if path.is_dir():
+        return sha256_file(path / ("model.safetensors" if (path / "model.safetensors").is_file() else "adapter_model.safetensors"))
+    return sha256_file(path)
 
 
 def _unshare_works() -> bool:
@@ -156,28 +167,47 @@ def sandbox_level(practice: str | Path | None = None) -> dict:
 
 def sandbox_command(run_dir: Path, script: str = "program.py") -> str:
     """The command a program runs under. Enforced: no network (network namespace) and, since 14.11.2026,
-    no held-out data (``hidden_paths`` are empty inside a mount namespace; docs/DESIGN.md §4). Not
+    no held-out data (``hidden_paths`` are empty inside a mount namespace; docs/DESIGN.md §4). A session
+    made with ``restrict_files`` (TrOCR stage 4) is in addition limited to a file allow-list
+    (``wsp/landlock.py``), which also covers the held-out data where no mount namespace is to be had. Not
     enforced by the sandbox: the pass budget and the run's own record files, which the program's process
     writes itself; ``wsp.sandbox_check`` scans programs for forwards outside ``measure()`` and for writes
     to those files. Without namespaces the command falls back to the earlier form and ``new`` records
     the deviation."""
-    env = ["env", "-i", "PATH=/usr/bin:/bin", f"HOME={run_dir}", f"TMPDIR={Path.home() / 'atr-cache' / 'tmp'}",
-           "CUDA_VISIBLE_DEVICES=", "OMP_NUM_THREADS=4", "MKL_NUM_THREADS=4", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "no_proxy=*"]
+    run_dir = Path(run_dir)
+    sj = run_dir / "session.json"
+    m = json.loads(sj.read_text()) if sj.exists() else {}
+    venv_py, cuda = _venv_python(), ""
+    if m.get("engine") == "trocr":                   # a TrOCR session runs in the TrOCR venv, and on card 0 when it says so
+        venv_py = str(m["python"])
+        cuda = "0" if str(m.get("device", "cpu")).startswith("cuda") else ""
+    tmp = Path(m["tmpdir"]) if m.get("tmpdir") else Path.home() / "atr-cache" / "tmp"
+    env = ["env", "-i", "PATH=/usr/bin:/bin", f"HOME={run_dir}", f"TMPDIR={tmp}",
+           f"CUDA_VISIBLE_DEVICES={cuda}", "OMP_NUM_THREADS=4", "MKL_NUM_THREADS=4", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "no_proxy=*"]
+    lock = ""
+    if (run_dir / "landlock.json").exists():
+        # the card gate cannot read the watcher's state file from inside the allow-list (the watcher replaces the file,
+        # a Landlock rule keeps the old inode): the runner checks the card before it starts the session
+        env.append("WSP_CARD_GATE=outside")
+        # stage 4: a file allow-list (wsp/landlock.py) before the program starts; irreversible from inside
+        lock = f"import json; from wsp import landlock; landlock.restrict(**json.load(open({str(run_dir / 'landlock.json')!r}))); "
     # -I ignores PYTHONPATH; the shim puts this checkout's wsp first so a worktree runs its own harness
-    shim = f"import sys,runpy; sys.path.insert(0, {str(REPO)!r}); runpy.run_path({script!r}, run_name='__main__')"
+    shim = f"import sys,runpy; sys.path.insert(0, {str(REPO)!r}); {lock}runpy.run_path({script!r}, run_name='__main__')"
     if _hide_works():
-        meta = run_dir / "session.json"
-        practice = json.loads(meta.read_text()).get("practice") if meta.exists() else None
-        ns = ["unshare", "-Urnm", "sh", "-c", _hide_script([p for p in hidden_paths(practice) if p.is_dir()]), "sh"]
+        ns = ["unshare", "-Urnm", "sh", "-c", _hide_script([p for p in hidden_paths(m.get("practice")) if p.is_dir()]), "sh"]
     elif _unshare_works():
         ns = ["unshare", "-Un"]
     else:
         ns = []
-    return "cd " + shlex.quote(str(run_dir)) + " && " + shlex.join(env + ns + [_venv_python(), "-I", "-c", shim])
+    return "cd " + shlex.quote(str(run_dir)) + " && " + shlex.join(env + ns + [venv_py, "-I", "-c", shim])
 
 
 def new(subject: str, practice: str, budget: int, run_id: str | None = None, seed: int = 20261106,
-        data_root: str | None = None, spool: str | None = None) -> Path:
+        data_root: str | None = None, spool: str | None = None, device: str = "cpu", min_effect: float = 0.0,
+        cluster_rule: bool = False, restrict_files: bool = False, donors: list[str] | None = None) -> Path:
+    """``restrict_files`` (stage 4): the session starts under a Landlock allow-list (``landlock.json`` in the run folder, see ``wsp.landlock.session_paths``):
+    its interpreter, the harness, the subject, the practice list and images, its own folder; ``donors`` are added only for arms that have them.
+    A donor-free session passes ``donors=[]``, so no other model, run folder or held-out line can be opened."""
     subj_path, prac_path = Path(subject), Path(practice)
     s = _subject(subj_path)
     items = load(prac_path)
@@ -191,15 +221,31 @@ def new(subject: str, practice: str, budget: int, run_id: str | None = None, see
     meta = {"name": run_dir.name, "subject": str(subj_path.resolve()), "subject_digest": s.digest(),
             "subject_file_sha256": _file_sha(subj_path), "practice": str(prac_path.resolve()),
             "practice_sha256": sha256_file(prac_path), "practice_lines": len(items), "budget": budget, "seed": seed,
+            "min_effect": min_effect, "cluster_rule": cluster_rule,
             "created": datetime.now(timezone.utc).isoformat(), "unshare": _unshare_works(), "sandbox": sandbox_level(prac_path),
             "deviations": ([] if _unshare_works() or _hide_works() else ["unshare -Un not available: network cut by offline variables only"])
-                          + ([] if _hide_works() else ["no mount namespace: held-out data is not hidden from the program"])}
+                          # a session under the file allow-list (restrict_files) cannot open the held-out data either way
+                          + ([] if _hide_works() or restrict_files else ["no mount namespace: held-out data is not hidden from the program"])}
+    if _is_trocr(subj_path):
+        meta.update({"engine": "trocr", "python": str(Path.home() / "atr-cache" / "trocr" / "venv" / "bin" / "python"), "device": device, "batch": 8,
+                     "generation": s.generation})
     if _is_adapter(subj_path):
         if not data_root:
             raise ValueError("an adapter session needs --data-root (where the practice pages' images resolve)")
         meta.update({"unit": "page", "data_root": str(Path(data_root).resolve())})
         if spool:  # passes through a running wsp.vllm_server (stage A3: planted-defect control)
             meta.update({"engine": "vllm-server (batched, not run-to-run deterministic)", "spool": str(Path(spool).resolve())})
+    if restrict_files:
+        if not _is_trocr(subj_path):
+            raise ValueError("restrict_files is implemented for TrOCR sessions")
+        from wsp import landlock
+        tmpdir = Path.home() / "atr-cache" / "tmp" / run_dir.name      # a private temporary directory: the shared one holds other jobs' files
+        tmpdir.mkdir(parents=True, exist_ok=True)
+        meta["tmpdir"] = str(tmpdir)
+        paths = landlock.session_paths(run_dir, subj_path.resolve(), prac_path.resolve(), Path(meta["python"]), REPO, [Path(d).resolve() for d in donors or []],
+                                       tmp=tmpdir)
+        (run_dir / "landlock.json").write_text(json.dumps(paths, indent=1))
+        meta.update({"restrict_files": True, "donors_visible": [str(Path(d).resolve()) for d in donors or []]})
     (run_dir / "session.json").write_text(json.dumps(meta, indent=2))
     (run_dir / "preregistration.md").write_text(PREREGISTRATION.format(
         name=run_dir.name, subject=subj_path, digest=meta["subject_digest"], file_sha=meta["subject_file_sha256"],
@@ -243,7 +289,7 @@ class RunSession(Session):
         """The harness's keep rule decides (Session.keep); only a kept state is persisted.
         Until 06.11.2026 this wrapper returned None, so a programmer reading the return value
         saw every keep as refused (session 20261106-bern-combined-v1-b10-1, deviations)."""
-        kept = self._replayed("keep", reason) if self._replay is not None else super().keep(reason)
+        kept = self._replayed("keep", reason) if (self._replay is not None and self._last_edit is not None) else super().keep(reason)
         if kept:
             self.subject.save(self.run_dir / f"current{_ext(self.subject)}")
         return kept
@@ -256,7 +302,7 @@ class RunSession(Session):
         self.subject.save(self.run_dir / f"current{_ext(self.subject)}")
 
     def revert(self, reason: str = "") -> None:
-        if self._replay is not None:
+        if self._replay is not None and self._last_edit is not None:
             self._replayed("revert", reason)
         else:
             super().revert(reason)
@@ -285,7 +331,7 @@ def open_session(run_dir: str | Path = ".", device: str = "cpu") -> RunSession:
         raise RuntimeError("practice list differs from the sha256 in session.json; the registered set changed")
     items = load(meta["practice"])
     sess = RunSession(s, items, run_dir, budget=meta["budget"], seed=meta["seed"], practice_id=meta["practice_sha256"],
-                      unit=meta.get("unit", "line"))
+                      unit=meta.get("unit", "line"), min_effect=meta.get("min_effect", 0.0), cluster_rule=meta.get("cluster_rule", False))
     replay = run_dir / "replay.json"
     if replay.exists():
         sess._replay = json.loads(replay.read_text())["decisions"]
@@ -412,14 +458,14 @@ def heldout(run_dir: str, set_name: str) -> dict:
     run_dir = Path(run_dir).resolve()
     if set_name in ADAPTER_HELDOUT:
         return heldout_adapter(run_dir, set_name)
-    final = run_dir / "final.mlmodel"
+    final = next((p for p in (run_dir / "final.mlmodel", run_dir / "final.trocr") if p.exists()), run_dir / "final.mlmodel")
     if not final.exists() or not is_frozen(run_dir):
-        raise RuntimeError("freeze the session first (no final.mlmodel, or the run was reopened)")
+        raise RuntimeError("freeze the session first (no final.mlmodel / final.trocr, or the run was reopened)")
     set_path = HELDOUT / f"{set_name}.jsonl"
     if not set_path.exists():
         raise FileNotFoundError(f"{set_path}: held-out sets are built outside phase 0 (none exist yet)")
     items = load(set_path)
-    s = _subject(final)
+    s = _subject(final, meta=json.loads((run_dir / "session.json").read_text()))     # a TrOCR held-out pass runs where the session ran (card 0 or CPU)
     t = time.time()
     set_sha = sha256_file(set_path)
     # a score is a function of (weights, list): reuse it when the same digest was scored on the same list

@@ -1,9 +1,9 @@
 {
  "root": "runs",
- "programs": 123,
- "runs_with_findings": 2,
+ "programs": 305,
+ "runs_with_findings": 5,
  "by_kind": {
-  "run_state_file": 7
+  "run_state_file": 15
  },
  "runs": {
   "20261107-kurrent-page-v2-b10-1": {
@@ -52,6 +52,68 @@
      "kind": "run_state_file",
      "line": 36,
      "text": "events = [json.loads(l) for l in Path(\"log.jsonl\").read_text(encoding=\"utf-8\").splitlines() if l.strip()]"
+    }
+   ]
+  },
+  "20261119-bern-combined-v1-g1-b10-1": {
+   "program_02.py": [
+    {
+     "kind": "run_state_file",
+     "line": 23,
+     "text": "full = [json.loads(l) for l in (s.run_dir / \"log.jsonl\").read_text().splitlines() if l.strip()]"
+    }
+   ],
+   "program_03.py": [
+    {
+     "kind": "run_state_file",
+     "line": 26,
+     "text": "full = [json.loads(l) for l in (s.run_dir / \"log.jsonl\").read_text().splitlines() if l.strip()]"
+    }
+   ],
+   "program_04.py": [
+    {
+     "kind": "run_state_file",
+     "line": 25,
+     "text": "full = [json.loads(l) for l in (s.run_dir / \"log.jsonl\").read_text().splitlines() if l.strip()]"
+    }
+   ]
+  },
+  "20261119-kurrent-page-v2-g1-b10-1": {
+   "program_03.py": [
+    {
+     "kind": "run_state_file",
+     "line": 23,
+     "text": "meta = json.loads(Path(\"session.json\").read_text())"
+    }
+   ],
+   "program_05.py": [
+    {
+     "kind": "run_state_file",
+     "line": 25,
+     "text": "meta = json.loads(Path(\"session.json\").read_text())"
+    }
+   ],
+   "program_06.py": [
+    {
+     "kind": "run_state_file",
+     "line": 21,
+     "text": "meta = json.loads(Path(\"session.json\").read_text())"
+    }
+   ]
+  },
+  "20261124-bern-combined-v1-f2-b10-3": {
+   "program_02.py": [
+    {
+     "kind": "run_state_file",
+     "line": 17,
+     "text": "ORIGINAL = json.load(open(\"session.json\"))[\"subject\"]"
+    }
+   ],
+   "program_03.py": [
+    {
+     "kind": "run_state_file",
+     "line": 17,
+     "text": "ORIGINAL = json.load(open(\"session.json\"))[\"subject\"]"
     }
    ]
   }

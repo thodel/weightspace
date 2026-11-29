@@ -7,7 +7,8 @@ repository, so this is not ``wsp.replay`` (which runs a session again where the 
 ``log.jsonl`` only and checks, for each run:
 
 - every decision taken by the keep rule (``rule: met`` or ``refused``) is the decision
-  ``wsp.session.keep_rule`` gives today for the interval, ``min_effect`` and cap counts the log holds;
+  ``wsp.session.keep_rule`` gives today for the interval, ``min_effect`` and cap counts the log holds
+  (the page-clustered interval where ``session.json`` says ``cluster_rule``);
 - no pass beyond the budget; the pass count equals the last ``budget_used``;
 - no edit, pass or decision after the last freeze (unless a ``reopen`` is logged);
 - the first pass was read on the start digest (the baseline is the start state);
@@ -41,6 +42,7 @@ def check_run(run: Path) -> dict:
     meta = json.loads((run / "session.json").read_text()) if (run / "session.json").exists() else {}
     summary = json.loads((run / "summary.json").read_text()) if (run / "summary.json").exists() else {}
     unit = meta.get("unit", "line")
+    cluster = bool(meta.get("cluster_rule"))          # TrOCR track: the rule read the page-clustered interval
     problems: list[str] = []
     gaps: list[str] = []                  # what the record cannot show; not a breach of the protocol
     judged = same = other = 0
@@ -71,7 +73,7 @@ def check_run(run: Path) -> dict:
             if rule in ("met", "refused"):
                 judged += 1
                 ok, why = keep_rule(e.get("vs_kept") if measured else None, e.get("min_effect", 0.0), unit,
-                                    last_at_cap, kept_at_cap)
+                                    last_at_cap, kept_at_cap, cluster=cluster)
                 if ok == bool(e["kept"]):
                     same += 1
                 else:
@@ -100,7 +102,7 @@ def check_run(run: Path) -> dict:
             # adapter records before 14.11.2026 hash the held-out state by another scheme than final_digest
             (gaps if unit == "page" else problems).append("held-out score carries another digest than final_digest")
         if not any(e["kind"] == "heldout" for e in ev):
-            gaps.append("no held-out event in the log (records before 14.11.2026)")
+            gaps.append("no held-out event in the log (written by a harness that did not log the read)")
     return {"run": run.name, "events": len(ev), "passes": len(passes), "budget": budget,
             "decisions_judged": judged, "decisions_same": same, "decisions_not_judged": other,
             "frozen": bool(freezes), "heldout": bool(h), "problems": problems, "record_gaps": gaps}

@@ -93,6 +93,15 @@ API and by `python -m wsp.sandbox_check` after the fact, not by the sandbox
 (PROTOCOL.md §3). The held-out score is computed by `python -m wsp.run heldout`
 from outside.
 
+Since TrOCR stage 4 a session made with `restrict_files` also starts under a
+Landlock allow-list (`wsp/landlock.py`: interpreter, `wsp/`, subject, practice
+list and images, its run folder; donors only for arms that have them). That is
+the two-path design above for those sessions, and it needs no mount namespace.
+The mount namespace is the layer for all other sessions (kraken, adapters);
+where a machine refuses it, `session.json` says so and only the allow-list
+sessions have their held-out data hidden. Both layers in one command are tested
+on h1 (merge of 29.11.2026).
+
 GPU: the subject chooses the device; on asteraix `CUDA_VISIBLE_DEVICES=0` is
 set by the runner and never card 1.
 

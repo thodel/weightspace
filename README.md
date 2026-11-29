@@ -9,7 +9,7 @@ Method source: R. Takehi, J. Teoh, A. Zhang, O. Khattab, "Sparks of Weight-Space
 https://rikiyat.github.io/blog/weight-space-programming/ , logs and harness at
 https://github.com/RikiyaT/lm_understand-logs .
 
-Status 14.11.2026: see [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md). The kraken and adapter tracks are done and merged. One budgeted session, the Fable 5.1 rerun of kraken session 2 ([docs/KRAKEN_S2_FABLE.md](docs/KRAKEN_S2_FABLE.md)), gave a held-out gain whose page interval excludes 0. It matches a short retrain on corrected data and does not beat it; the same retrain on the uncorrected pairs gains nothing. One block-exchange candidate (`latin_incunabula` v3) qualifies (registered, disabled). No pull request is open. A TrOCR track has passed stages 0 and 1 ([docs/trocr/STAGE0.md](docs/trocr/STAGE0.md), [docs/TROCR_READINGS.md](docs/TROCR_READINGS.md)). The activation atlas has levels L0–L3 ([docs/ATLAS_REPORT.md](docs/ATLAS_REPORT.md)); Gate 2 fails for both models, so it stays descriptive.
+Status 28.11.2026: see [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md). The kraken and adapter tracks are done and merged. Kraken session 2 has been run by five programmer models ([docs/XVENDOR_REPORT.md](docs/XVENDOR_REPORT.md)). The four that gained all stepped toward the parent model and gained about 0.6 points on held-out, but only one of the five page intervals (Fable 5.1's, [docs/KRAKEN_S2_FABLE.md](docs/KRAKEN_S2_FABLE.md)) excludes 0. Four more Fable 5.2 runs and a fixed-size sweep show that step size explains the spread and practice cannot choose it ([docs/S2_REPEATS.md](docs/S2_REPEATS.md), [docs/S2_PARENT_SWEEP.md](docs/S2_PARENT_SWEEP.md)). The gain matches a short retrain on corrected data and does not beat it; the same retrain on the uncorrected pairs gains nothing. One block-exchange candidate (`latin_incunabula` v3) qualifies (registered, disabled). No pull request is open. The project site is public: <https://thodel.github.io/weightspace/>. A TrOCR track has run stages 0 to 5 ([docs/RESULTS.md](docs/RESULTS.md) R15–R19): on healthy models no programmer edit beats one interpolation toward the donor (Gate 4 not met), and continued training on the practice lines beats that interpolation on both subjects. The activation atlas has levels L0–L3 ([docs/ATLAS_REPORT.md](docs/ATLAS_REPORT.md)); Gate 2 fails for both models, so it stays descriptive.
 
 Public protocol (MkDocs, for GitHub Pages later): [protocol/](protocol/README.md).
 
@@ -27,5 +27,17 @@ deploy/     asteraix_bootstrap.sh — idempotent setup on asteraix
 runs/       one folder per WSP session: hypotheses, edits, budget, scores
 docs/       MODELS.md (inventory), READINGS.md (per-model readings), RESULTS.md
 models/     local copies of weights (git-ignored)
-data/       practice / held-out line sets (git-ignored)
+data/       practice / held-out line lists and their meta files (crops git-ignored)
 ```
+
+## Licence
+
+- **Code** (`wsp/`, `scripts/`, `tests/`, `deploy/`, `site/scripts/`): MIT, see [LICENSE](LICENSE).
+- **Text, figures and run records** (`docs/`, `protocol/`, `paper/`, `site/`, `runs/`): CC BY 4.0,
+  see [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0).
+- **Not covered**: the line transcriptions in `data/`, the twelve line images in `docs/atlas/img/`
+  (crops of archival scans: Bern, A_V_1447, and the Kurrent K2911/K2912 manuscripts) and the
+  models named in the docs keep the licences of their owners. Each set's `meta.json` has a
+  `provenance` block naming the dataset, its URL or DOI, whether it is public, and its licence;
+  the models are listed in `docs/MODELS.md`.
+  The site's Switzer font is loaded from Fontshare under its own licence.

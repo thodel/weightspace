@@ -24,17 +24,22 @@ class SessionClosed(RuntimeError):
 
 
 def keep_rule(vs_kept: dict | None, min_effect: float = 0.0, unit: str = "line",
-              last_at_cap: int | None = None, kept_at_cap: int | None = None) -> tuple[bool, str]:
+              last_at_cap: int | None = None, kept_at_cap: int | None = None, cluster: bool = False) -> tuple[bool, str]:
     """The keep rule of PROTOCOL §3 as a function of what a pass logged: the paired interval of
     CER(after) − CER(last kept) (``vs_kept``), the session's ``min_effect`` and, for page sessions,
     the pages at the cap. Returns (ok, reason). ``Session.keep_allowed`` and the check of the committed
     logs (``python -m wsp.logcheck``) both call it, so a logged decision can be re-derived.
 
+    ``cluster`` (a session with ``cluster_rule``, the TrOCR track): the rule reads the page-clustered
+    interval ``ci95_cluster`` instead of the line-level ``ci95``; a pass that logged none is refused.
+
     An interval that is not a number is refused (until 14.11.2026 it passed: every comparison with
     NaN is false), and so is one computed on no line."""
     if vs_kept is None:
         return False, "no pass since the edit"
-    lo, hi = vs_kept["ci95"]
+    if cluster and vs_kept.get("ci95_cluster") is None:
+        return False, "no page-clustered interval"
+    lo, hi = vs_kept["ci95_cluster"] if cluster else vs_kept["ci95"]
     delta = vs_kept["delta_cer"]
     if not all(isinstance(x, (int, float)) and math.isfinite(x) for x in (lo, hi, delta)):
         return False, "interval is not a number"
@@ -91,6 +96,8 @@ class Session:
     min_effect: float = 0.0             # PROTOCOL §3 (06.11.2026): keep only if the 95 % interval of
                                         # CER(after) − CER(last kept) lies entirely below −min_effect
     rule_resamples: int = 2000          # resamples for that interval (PROTOCOL §5)
+    cluster_rule: bool = False          # TrOCR track (docs/TROCR_STAGE3_PREREG.md): the keep rule reads the page-clustered interval
+                                        # (``ci95_cluster``, pages of ``wsp.metrics.page_of``) instead of the line-level one
     unit: str = "line"                  # "page" for VLM subjects: page edits, page metrics and the cap
                                         # condition (docs/PHASE5_PLAN.md P5.5: at-cap count must not rise)
     _log: list[dict] = field(default_factory=list, init=False)
@@ -288,12 +295,17 @@ class Session:
             self._kept_lines = lines               # the first pass is the first kept state
         self._save_state()
         self._last_lines = lines
+        cl = None
+        if self.cluster_rule:                      # TrOCR track: the page of each line, for the clustered interval
+            from wsp.metrics import page_of
+            cl = [page_of(item["key"]) for item in self.practice]
         if sel is not None:
             vs_kept = bootstrap_delta([self._kept_lines[i] for i in sel], [lines[i] for i in sel],
-                                      resamples=self.rule_resamples, seed=self.seed)
+                                      resamples=self.rule_resamples, seed=self.seed,
+                                      clusters=[cl[i] for i in sel] if cl else None)
             vs_kept["rule_lines"] = len(sel)
         else:
-            vs_kept = bootstrap_delta(self._kept_lines, lines, resamples=self.rule_resamples, seed=self.seed)
+            vs_kept = bootstrap_delta(self._kept_lines, lines, resamples=self.rule_resamples, seed=self.seed, clusters=cl)
         self._event("pass", label=label, metrics=m.as_dict(), digest=self.subject.digest(),
                     vs_baseline=bootstrap_delta(self._baseline_lines, lines, resamples=500, seed=self.seed),
                     vs_kept=vs_kept, **({"page": page} if page else {}))
@@ -306,11 +318,14 @@ class Session:
         state, and the 95 % paired interval entirely below −min_effect. Returns (ok, reason)."""
         if not self._measured_since_edit or self._vs_kept is None:
             return False, "no pass since the edit"
-        return keep_rule(self._vs_kept, self.min_effect, self.unit, self._last_at_cap, self._kept_at_cap)
+        return keep_rule(self._vs_kept, self.min_effect, self.unit, self._last_at_cap, self._kept_at_cap,
+                         cluster=self.cluster_rule)
 
     def keep(self, reason: str = "") -> bool:
         """Keep the last edit if the rule allows it; otherwise the edit is undone and a
         ``decision`` with ``kept: false`` and the rule's reason is logged. Returns whether it was kept."""
+        if self._last_edit is None:                 # no pending edit: keep() after keep()/revert(), or before any edit
+            return self._refuse("keep", reason)
         ok, why = self.keep_allowed()
         if not ok:
             self._restore()
@@ -330,10 +345,17 @@ class Session:
         self._decide(True, reason, rule="unmeasured (budget 0)")
 
     def revert(self, reason: str = "") -> None:
-        if self._last_edit is None:
-            raise RuntimeError("no edit to decide on")
+        if self._last_edit is None:                 # stage 4 (docs/TROCR_STAGE4_PLAN.md section 7): a refusal that is logged, not a crash.
+            self._refuse("revert", reason)          # keep() that is refused has already undone the edit; reverting it again crashed one session (p01, R17)
+            return
         self._restore()
         self._decide(False, reason)
+
+    def _refuse(self, call: str, reason: str) -> bool:
+        """``keep``/``revert`` with no edit waiting for a decision: nothing changes, the refusal is logged, the program goes on (keep returns False)."""
+        self._event("refusal", call=call, reason=reason,
+                    why="no edit is waiting for a decision (it was already kept, refused by the rule, or reverted); nothing was changed")
+        return False
 
     def _decide(self, kept: bool, reason: str, **extra) -> None:
         if self._last_edit is None:
@@ -367,6 +389,7 @@ class Session:
         summary = {
             "budget": self.budget, "used": self._used, "seed": self.seed,
             "keep_rule": {"min_effect": self.min_effect, "resamples": self.rule_resamples,
+                          "interval": "page-clustered" if self.cluster_rule else "line level",
                           "rule": "95 % paired interval of CER(after) - CER(last kept) below -min_effect"},
             "practice_lines": len(self.practice), "practice_id": self.practice_id,
             "start_digest": full[0]["digest"], "final_digest": self.subject.digest(),
