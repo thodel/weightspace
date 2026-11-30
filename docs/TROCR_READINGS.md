@@ -39,6 +39,7 @@ until then a distance is read against the other distances of the family, not aga
 
 Within the encoder, attention and FFN move alike (0.16 and 0.14 after 20 epochs); embeddings (patch, positions) and norms hardly move (0.014 to 0.026). Within the decoder the order is embedding ≫ FFN (0.52) > cross-attention (0.26) > self-attention (0.20) ≫ norms.
 The transformer's analogue of "the stack that reads moves least, the stack that writes moves most" (kraken: convolution against recurrent and output) is therefore **encoder against decoder**: it holds, and by a larger ratio (3 to 5 times) than in the kraken zoo (R5: only 2 of 5 pairs).
+*Correction, 30.11.2026 (fact-check of the manuscript, `paper/factcheck_draft4.md`): by table T4 (`docs/trocr/readings_tables.md`) the decoder moves 4.7 to 7.6 times more than the encoder (0.512 / 0.109 to 0.295 / 0.039), and 2.5 to 3.0 times without the embedding table; "3 to 5 times" fits neither.*
 
 **3. Depth (T5).** The encoder moves in a hump: least at layers 0 and 11, most at layers 4 and 5 (0.185 → 0.253 → 0.110 after 20 epochs), in every child, so the first layers are not the "generic front end" of the kraken reading, which moved least at the first block and grew with depth.
 The decoder is nearly flat for 3-epoch models (0.117 to 0.144) and rises with depth for the 20-epoch models (0.25 at layer 2 to 0.39 at layer 11). The depth pattern depends on the length of the fine-tune; **whether the encoder hump survives a seed null is stage 2.**
