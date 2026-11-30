@@ -5,7 +5,25 @@ grew (``resize: union``); rows are paired by the character they emit.
 """
 from __future__ import annotations
 
+import unicodedata
+
 import numpy as np
+
+
+def codec_form(codec) -> str:
+    """The Unicode normal form a codec's characters are in: ``NFC`` when it holds at least one precomposed character
+    (one code point that NFD splits, such as ``ä``), else ``NFD``. A kraken codec is built from the training text as it
+    was; text has to be put in the same form before its characters are looked up in the codec. A codec with neither
+    precomposed characters nor combining marks reads the same in both forms; NFD is returned (the scoring form)."""
+    for ch in codec:
+        if len(ch) == 1 and len(unicodedata.normalize("NFD", ch)) > 1:
+            return "NFC"
+    return "NFD"
+
+
+def in_codec_form(text: str, codec) -> str:
+    """``text`` in the codec's normal form, whitespace flattened to single spaces (as ``wsp.metrics.normalise`` does)."""
+    return " ".join(unicodedata.normalize(codec_form(codec), text).split())
 
 
 def codec_row_map(codec_a: dict[str, int], codec_b: dict[str, int]) -> dict[int, int]:

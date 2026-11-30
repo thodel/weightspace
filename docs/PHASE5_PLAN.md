@@ -262,6 +262,8 @@ direction 0 of `layers.31.self_attn.o_proj` (z −3.95). The same direction
 suppresses the newline (−4.97) and `¬` (−7.14). Directions 0 of
 `layers.29/30.mlp.down_proj` raise all three. A candidate for H1 and H2, to be
 checked on v2 before anything is preregistered.
+*(30.11.2026: "lowers", "suppresses" and "raise" are signs of singular vectors
+and are arbitrary; see the note under the v2 reading below.)*
 
 **G1, engine equivalence (v1 stand-in, 32 val pages stratified by length).**
 vLLM 0.29 against `evaluate_qlora`: 12 of 32 pages identical, CER between the
@@ -293,3 +295,15 @@ most are:
 These are the H1 candidates for the preregistration. The lens ignores
 everything after the module, so whether removing one of these directions
 shortens a page is a pass's question.
+
+**Note of 30.11.2026 (audit C3); the text above is left as written.** The
+labels "lower", "raise", "suppress" and "promote" in this plan, in H1 and H2
+and in the two readings, come from the sign of a singular vector. That sign is
+arbitrary: ΔW is the same when u and v both flip, and what a direction does to
+a token depends on the inputs that reach the module. The reading supports a
+weaker statement: the end-of-turn token loads strongly on these directions
+(|z| 3.60, 3.32, 2.80 in v2), and in `layers.31.self_attn.o_proj` direction 0
+the newline and `¬` load on the same side. H1 as tested, "removing this
+direction changes when pages stop", does not need the sign, and the edit
+(`project_out`) is the same for either sign. H1 as worded, "a direction that
+lowers `<|im_end|>`", could not have been read from the weights.

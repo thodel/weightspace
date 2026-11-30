@@ -5,8 +5,11 @@ aligned front end (or move half-way to it). Practice and confirmation lists only
     CUDA_VISIBLE_DEVICES="" python scripts/align_exchange.py --specific S.mlmodel --general G.mlmodel \\
         --sets <own set> <ood set> ... --out docs/family/align-<S>-from-<G>.json
 
-1. probe lines: the 120 lines of Track C's CKA (40 each from blb-train-300, bern-train-300, medieval-val-300,
-   seed 20261107; ``wsp.family``), at most 400 sampled positions per line and block;
+1. probe lines: 120 lines, 40 each from the three sets of Track C's CKA (blb-train-300, bern-train-300,
+   medieval-val-300) with its seed 20261107, at most 400 sampled positions per line and block. They are NOT the
+   same 120 lines as Track C's: ``wsp.family.probe_items`` draws with one numpy generator across the sets, this
+   script with ``random.Random(seed).sample`` per set. The draw is kept as it is, so that the committed
+   ``docs/family/align-*.json`` stay reproducible; only the description was wrong (audit C8, 30.11.2026);
 2. ``wsp.permute.match`` per block (Hungarian on activation correlation), ``permute_tensors`` -> G';
 3. G' reads every line of every set; the text must equal G's on every line (else stop);
 4. variants of S: S's conv blocks up to C_k replaced by G''s (``front<k>``), the same with the last transplanted
@@ -147,7 +150,7 @@ def main(argv=None):
     print("G_perm identical to G:", {s: f"{identical[s]}/{lines[s]}" for s in a.sets}, flush=True)
     out = {"specific": Path(a.specific).stem, "general": Path(a.general).stem,
            "specific_sha256": sha256_file(Path(a.specific)), "general_sha256": sha256_file(Path(a.general)),
-           "body_cosine": body_cosine(st, gt), "probe": "120 Track C probe lines, <= 400 positions per line and block",
+           "body_cosine": body_cosine(st, gt), "probe": "120 lines, 40 per Track C probe set, random.Random(20261107).sample per set (not Track C's own 120 lines), <= 400 positions per line and block",
            "match": {b: {"mean_corr": m[b]["mean_corr"], "median_corr": m[b]["median_corr"],
                          "unaligned_mean_corr": m[b]["identity_mean_corr"], "dead_S": int(m[b]["dead_A"].sum()),
                          "dead_G_matched": int(m[b]["dead_B"].sum()),

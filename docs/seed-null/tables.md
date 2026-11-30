@@ -57,11 +57,13 @@
 | median rel. move, frequent rows | 0.14 – 0.15 | 0.15 – 0.15 | 0.20 – 0.21 | 0.18 | 0.27 – 0.27 | 0.16 | 0.26 |
 | median norm ratio, special rows | 0.99 – 1.00 | 1.00 – 1.01 | 1.07 – 1.08 | 1.07 | 1.23 – 1.24 | 1.15 | 1.23 |
 | median bias Δ, special rows | -0.02 – +0.03 | -0.04 – -0.00 | -0.37 – -0.32 | -0.31 | -0.77 – -0.73 | -0.41 | -0.72 |
-| criterion (a) norm up (pairs holding) | 3 / 10 | 3 / 5 | 5 / 5 | ✓ | 5 / 5 | ✓ | ✓ |
-| (b) bias down (pairs holding) | 2 / 10 | 5 / 5 | 5 / 5 | ✓ | 5 / 5 | ✓ | ✓ |
-| (c) special moved more (pairs holding) | 0 / 10 | 0 / 5 | 0 / 5 | ✗ | 5 / 5 | ✓ | ✓ |
-| (d) top decile (pairs holding) | 10 / 10 | 4 / 5 | 5 / 5 | ✓ | 5 / 5 | ✓ | ✓ |
-| all four | 0 / 10 | 0 / 5 | 0 / 5 | ✗ | 5 / 5 | ✓ | ✓ |
+| criterion (a) norm up (pairs holding: as listed and swapped) | 3 and 7 of 10 | 3 and 2 of 5 | 5 and 0 of 5 | ✓ and ✗ | 5 / 5 | ✓ | ✓ |
+| (b) bias down (pairs holding: as listed and swapped) | 2 and 8 of 10 | 5 and 0 of 5 | 5 and 0 of 5 | ✓ and ✗ | 5 / 5 | ✓ | ✓ |
+| (c) special moved more (pairs holding: as listed and swapped) | 0 and open of 10 | 0 and open of 5 | 0 and open of 5 | ✗ and open | 5 / 5 | ✓ | ✓ |
+| (d) top decile (pairs holding: as listed and swapped) | 10 and open of 10 | 4 and open of 5 | 5 and open of 5 | ✓ and open | 5 / 5 | ✓ | ✓ |
+| all four (as listed and swapped) | 0 and open of 10 | 0 and 0 of 5 | 0 and 0 of 5 | ✗ and ✗ | 5 / 5 | ✓ | ✓ |
+
+Orientation. For the columns without a parent the pair has no direction, and (a) and (b) each hold in one of the two orientations by construction (seed vs seed: (a) in 10 of 10 pairs one way or the other, (b) in 10 of 10). (a) and (b) hold together in 1 of 10 seed pairs as listed and in 6 of 10 swapped, 3 and 0 of 5 for v2 vs seed, 5 and 0 of 5 for v1 vs seed. The swapped (a) and (b) are computed from the stored counts as n − count, exact unless a row is tied; the swapped (c) and (d) need the weights and are `open` until `scripts/seed_null_compare.py` is run again.
 
 Top rows by relative move (first of each group): seed1->seed2: " „ ♀ ̅ ♂ ͛; v2->seed1: " „ ♀ ̅ ♂ #; parent->seed1: ͠ ͛ · ü ä §; parent->v2: ͠ ͛ ü · ä §
 

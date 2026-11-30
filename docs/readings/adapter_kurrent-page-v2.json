@@ -66,7 +66,36 @@
       "想办法",
       "ونات",
       "人名"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.52,
+       "<|endoftext|>": 0.8,
+       "\\n": -2.37,
+       "¬": -0.54
+      },
+      "with_im_end": [
+       "ature",
+       "履",
+       "iros",
+       "iers",
+       "iert",
+       "照",
+       " верх",
+       "殘"
+      ],
+      "against_im_end": [
+       "名字叫",
+       "ampus",
+       "有一句",
+       "无虑",
+       "ulik",
+       "想办法",
+       "ونات",
+       "人名"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -96,7 +125,36 @@
       "三宝",
       "esh",
       "pes"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.84,
+       "<|endoftext|>": 1.36,
+       "\\n": 2.12,
+       "¬": -0.03
+      },
+      "with_im_end": [
+       "再说",
+       "否",
+       "ayed",
+       "再来",
+       "高明",
+       "际",
+       " bis",
+       " –"
+      ],
+      "against_im_end": [
+       "蛮",
+       "ese",
+       "oon",
+       "ceans",
+       ")o",
+       "三宝",
+       "esh",
+       "pes"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -126,7 +184,36 @@
       "istar",
       " reda",
       "_<"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.17,
+       "<|endoftext|>": 2.18,
+       "\\n": 0.85,
+       "¬": -0.27
+      },
+      "with_im_end": [
+       " Cad",
+       " own",
+       "zh",
+       "自己",
+       "мин",
+       "捷",
+       "fu",
+       "é¢"
+      ],
+      "against_im_end": [
+       "iona",
+       "phis",
+       "…」",
+       "quare",
+       "响应",
+       "istar",
+       " reda",
+       "_<"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -156,7 +243,36 @@
       "вне",
       "овательно",
       "ченное"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.29,
+       "<|endoftext|>": 1.53,
+       "\\n": 4.4,
+       "¬": -2.42
+      },
+      "with_im_end": [
+       "allon",
+       "PRES",
+       " pres",
+       "sir",
+       "堂的",
+       " ().",
+       "良心",
+       "\\n"
+      ],
+      "against_im_end": [
+       "okol",
+       "海内外",
+       " комплекте",
+       "委会",
+       "登记证",
+       "вне",
+       "овательно",
+       "ченное"
+      ]
+     }
     }
    ],
    "energy_share": 0.00841305008666473
@@ -245,7 +361,36 @@
       "loch",
       "祥",
       " coordinate"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.84,
+       "<|endoftext|>": -1.75,
+       "\\n": -1.42,
+       "¬": -0.76
+      },
+      "with_im_end": [
+       " وث",
+       "加拿大的",
+       "阿拉伯",
+       "好文",
+       "书吧",
+       " लगा",
+       " Kej",
+       "коны"
+      ],
+      "against_im_end": [
+       "chal",
+       "“",
+       "鲜",
+       "fl",
+       "anness",
+       "loch",
+       "祥",
+       " coordinate"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -275,7 +420,36 @@
       "udi",
       "按要求",
       "ument"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.74,
+       "<|endoftext|>": 1.35,
+       "\\n": 1.73,
+       "¬": 2.87
+      },
+      "with_im_end": [
+       "ungeons",
+       "บาย",
+       "数目",
+       "amas",
+       "三者",
+       "udi",
+       "按要求",
+       "ument"
+      ],
+      "against_im_end": [
+       "底层",
+       "版",
+       "阶层",
+       "怪",
+       " والآ",
+       "陈小",
+       "削",
+       "ibur"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -305,7 +479,36 @@
       "全文",
       "和政策",
       "ahlen"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.97,
+       "<|endoftext|>": -0.2,
+       "\\n": -1.77,
+       "¬": -0.59
+      },
+      "with_im_end": [
+       "remen",
+       "%\\",
+       "胜利召开",
+       "大公",
+       "兴国",
+       "全文",
+       "和政策",
+       "ahlen"
+      ],
+      "against_im_end": [
+       "pert",
+       " H",
+       " S",
+       " Same",
+       "horn",
+       " Cl",
+       " Out",
+       " empty"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -335,7 +538,36 @@
       "faction",
       "тура",
       "遴选"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.64,
+       "<|endoftext|>": 0.74,
+       "\\n": -2.26,
+       "¬": -0.02
+      },
+      "with_im_end": [
+       " inscrire",
+       "ima",
+       "imal",
+       "erot",
+       "角",
+       "faction",
+       "тура",
+       "遴选"
+      ],
+      "against_im_end": [
+       "еств",
+       "sdk",
+       " برابر",
+       "plates",
+       "退",
+       "ANDLE",
+       "声器",
+       "вли"
+      ]
+     }
     }
    ],
    "energy_share": 0.006658395296847235
@@ -424,7 +656,36 @@
       "十二条",
       "ء",
       " Ses"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.68,
+       "<|endoftext|>": 0.44,
+       "\\n": 0.49,
+       "¬": -0.86
+      },
+      "with_im_end": [
+       "emann",
+       "洒",
+       "aman",
+       "φος",
+       "ubre",
+       "十二条",
+       "ء",
+       " Ses"
+      ],
+      "against_im_end": [
+       "全员",
+       "chine",
+       " europé",
+       "nasi",
+       " nenh",
+       " kandid",
+       "淀",
+       "/Gate"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -454,7 +715,36 @@
       "claims",
       " explor",
       "汗"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.38,
+       "<|endoftext|>": -0.85,
+       "\\n": -1.39,
+       "¬": 0.83
+      },
+      "with_im_end": [
+       " Asal",
+       "这个道理",
+       " Econom",
+       "lif",
+       "合理",
+       "服务等",
+       " aray",
+       "島"
+      ],
+      "against_im_end": [
+       "aldi",
+       "意图",
+       "口镇",
+       "axed",
+       "kening",
+       "claims",
+       " explor",
+       "汗"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -484,7 +774,36 @@
       "alt",
       "¥",
       "住"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.63,
+       "<|endoftext|>": -2.09,
+       "\\n": -0.71,
+       "¬": -3.9
+      },
+      "with_im_end": [
+       "ajib",
+       " спис",
+       "eman",
+       "avs",
+       "书院",
+       "一句",
+       "对这",
+       "ovn"
+      ],
+      "against_im_end": [
+       " automat",
+       "懂得",
+       "otor",
+       "acking",
+       "illion",
+       "alt",
+       "¥",
+       "住"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -514,7 +833,36 @@
       "增值",
       "特殊情况",
       "orns"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.19,
+       "<|endoftext|>": -0.64,
+       "\\n": 0.63,
+       "¬": -0.1
+      },
+      "with_im_end": [
+       "-da",
+       "pra",
+       "parte",
+       "azer",
+       "abus",
+       "增值",
+       "特殊情况",
+       "orns"
+      ],
+      "against_im_end": [
+       "Wins",
+       "勝",
+       "opo",
+       "éro",
+       " mou",
+       "到北京",
+       "istrar",
+       "供应信息"
+      ]
+     }
     }
    ],
    "energy_share": 0.004360606801096379
@@ -603,7 +951,36 @@
       "到会",
       " العهد",
       "udiant"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.03,
+       "<|endoftext|>": 0.61,
+       "\\n": 0.59,
+       "¬": -0.86
+      },
+      "with_im_end": [
+       "同一",
+       "icum",
+       "év",
+       "ต้น",
+       " ent",
+       "양",
+       "qu",
+       " verd"
+      ],
+      "against_im_end": [
+       "上述事实",
+       "intang",
+       "gend",
+       "瓶中",
+       "aint",
+       "到会",
+       " العهد",
+       "udiant"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -633,7 +1010,36 @@
       "的问题是",
       " Air",
       "لم"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.09,
+       "<|endoftext|>": -0.15,
+       "\\n": -0.42,
+       "¬": -0.05
+      },
+      "with_im_end": [
+       "塘镇",
+       "ю",
+       "EQ",
+       "ilde",
+       "抛",
+       " avantage",
+       "¿",
+       " الصعيد"
+      ],
+      "against_im_end": [
+       "icket",
+       "天籁",
+       " relent",
+       "لا",
+       "标杆",
+       "的问题是",
+       " Air",
+       "لم"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -663,7 +1069,36 @@
       " Ware",
       "isper",
       "计分"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.8,
+       "<|endoftext|>": -0.51,
+       "\\n": 0.29,
+       "¬": 0.18
+      },
+      "with_im_end": [
+       "IVEN",
+       " (~(",
+       "IVAL",
+       "oons",
+       "»",
+       "舍",
+       "edas",
+       ".call"
+      ],
+      "against_im_end": [
+       "yer",
+       " egz",
+       "เทศ",
+       "errupt",
+       "jed",
+       " Ware",
+       "isper",
+       "计分"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -693,7 +1128,36 @@
       " Tob",
       " stems",
       "而立"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.93,
+       "<|endoftext|>": 2.22,
+       "\\n": 2.22,
+       "¬": -0.29
+      },
+      "with_im_end": [
+       "ayah",
+       "sphere",
+       "est",
+       " Stem",
+       " Guer",
+       " Tob",
+       " stems",
+       "而立"
+      ],
+      "against_im_end": [
+       "旦",
+       " %+",
+       "猜你喜欢",
+       "断桥",
+       "当场",
+       "strup",
+       "arkan",
+       "掉的"
+      ]
+     }
     }
    ],
    "energy_share": 0.00480806640563655
@@ -801,7 +1265,36 @@
       "格格",
       "asuk",
       ".firebaseio"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.28,
+       "<|endoftext|>": 3.12,
+       "\\n": 3.28,
+       "¬": -0.1
+      },
+      "with_im_end": [
+       "ally",
+       "ow",
+       "朔",
+       "ong",
+       "不免",
+       "res",
+       "ish",
+       "左"
+      ],
+      "against_im_end": [
+       "ancode",
+       "ané",
+       "就在这",
+       "ç³",
+       "ekut",
+       "格格",
+       "asuk",
+       ".firebaseio"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -831,7 +1324,36 @@
       "IMP",
       "ezi",
       "无故"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.84,
+       "<|endoftext|>": 0.49,
+       "\\n": -0.59,
+       "¬": -0.4
+      },
+      "with_im_end": [
+       "ummer",
+       " wali",
+       "中环",
+       " Plan",
+       "冲",
+       "IMP",
+       "ezi",
+       "无故"
+      ],
+      "against_im_end": [
+       "ñas",
+       "ding",
+       "länd",
+       "案件适用法律",
+       " kicking",
+       "teras",
+       "ие",
+       "bose"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -861,7 +1383,36 @@
       "ctions",
       "cción",
       "ardini"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.33,
+       "<|endoftext|>": 0.41,
+       "\\n": -0.19,
+       "¬": 1.72
+      },
+      "with_im_end": [
+       "endon",
+       "ću",
+       "orton",
+       "acz",
+       "ropy",
+       "ctions",
+       "cción",
+       "ardini"
+      ],
+      "against_im_end": [
+       "iée",
+       ".tw",
+       "pa",
+       "perse",
+       "ama",
+       "pers",
+       "ska",
+       " pers"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -891,7 +1442,36 @@
       "ezi",
       "enner",
       " Toil"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.26,
+       "<|endoftext|>": 0.65,
+       "\\n": -0.02,
+       "¬": 2.17
+      },
+      "with_im_end": [
+       "odore",
+       "pur",
+       "bound",
+       "roso",
+       "西斯",
+       "和林",
+       "rot",
+       "pu"
+      ],
+      "against_im_end": [
+       " Beet",
+       "جب",
+       " Beij",
+       "elos",
+       "الات",
+       "ezi",
+       "enner",
+       " Toil"
+      ]
+     }
     }
    ],
    "energy_share": 0.0014122492589053038
@@ -980,7 +1560,36 @@
       "voj",
       "ingin",
       "mh"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.09,
+       "<|endoftext|>": -0.1,
+       "\\n": 0.06,
+       "¬": -0.35
+      },
+      "with_im_end": [
+       "stry",
+       "acos",
+       "那道",
+       "而行",
+       "usc",
+       "voj",
+       "ingin",
+       "mh"
+      ],
+      "against_im_end": [
+       "embali",
+       "жели",
+       "ardo",
+       "ضاء",
+       "edback",
+       "方舟",
+       " Descub",
+       "ół"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -1010,7 +1619,36 @@
       " embarrass",
       "odin",
       "iday"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.91,
+       "<|endoftext|>": 0.24,
+       "\\n": -0.43,
+       "¬": -1.16
+      },
+      "with_im_end": [
+       "illed",
+       "osphere",
+       "egger",
+       "itations",
+       "anh",
+       "比亚",
+       "ationen",
+       "rawer"
+      ],
+      "against_im_end": [
+       " faces",
+       "iot",
+       "o",
+       "而复",
+       "astian",
+       " embarrass",
+       "odin",
+       "iday"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -1040,7 +1678,36 @@
       "合同时",
       "悯",
       " Sinatra"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.01,
+       "<|endoftext|>": 2.17,
+       "\\n": 2.33,
+       "¬": 1.19
+      },
+      "with_im_end": [
+       "Vi",
+       "S",
+       "公",
+       " V",
+       "V",
+       "单",
+       "以上",
+       "尽"
+      ],
+      "against_im_end": [
+       "hout",
+       "ght",
+       " lux",
+       " mano",
+       " احت",
+       "合同时",
+       "悯",
+       " Sinatra"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -1070,7 +1737,36 @@
       "基数",
       "指纹",
       "流"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.01,
+       "<|endoftext|>": -1.25,
+       "\\n": -0.54,
+       "¬": -1.9
+      },
+      "with_im_end": [
+       "刹",
+       "ustru",
+       "есь",
+       " incontourn",
+       "仆",
+       "кен",
+       "estin",
+       "冶"
+      ],
+      "against_im_end": [
+       "ypo",
+       "cod",
+       "人机",
+       "ively",
+       "ally",
+       "基数",
+       "指纹",
+       "流"
+      ]
+     }
     }
    ],
    "energy_share": 0.004668919638509027
@@ -1159,7 +1855,36 @@
       "正值",
       "随行",
       "pty"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.44,
+       "<|endoftext|>": 0.53,
+       "\\n": -1.39,
+       "¬": -0.97
+      },
+      "with_im_end": [
+       "å",
+       "lips",
+       "entifier",
+       "ésie",
+       "mental",
+       "正值",
+       "随行",
+       "pty"
+      ],
+      "against_im_end": [
+       "ọt",
+       "taki",
+       "ĳĺ",
+       "لد",
+       "ovich",
+       " sustained",
+       "rada",
+       "irmed"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -1189,7 +1914,36 @@
       "oard",
       "映",
       "ъ"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.46,
+       "<|endoftext|>": 1.83,
+       "\\n": 2.06,
+       "¬": 0.93
+      },
+      "with_im_end": [
+       "lead",
+       "umd",
+       "責",
+       ".or",
+       " مقد",
+       "oard",
+       "映",
+       "ъ"
+      ],
+      "against_im_end": [
+       " rien",
+       "orias",
+       "忱",
+       "两级",
+       " prim",
+       " apel",
+       "三期",
+       "年夜"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -1219,7 +1973,36 @@
       "比起",
       " esp",
       " рас"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.72,
+       "<|endoftext|>": 0.8,
+       "\\n": 1.87,
+       "¬": 0.57
+      },
+      "with_im_end": [
+       "iment",
+       " ​​",
+       "段的",
+       " extern",
+       "aal",
+       " continuum",
+       "ieger",
+       "ape"
+      ],
+      "against_im_end": [
+       "stor",
+       "历",
+       "척",
+       "רון",
+       "weichen",
+       "比起",
+       " esp",
+       " рас"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -1249,7 +2032,36 @@
       "andat",
       "дна",
       "zio"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.88,
+       "<|endoftext|>": 1.49,
+       "\\n": 2.06,
+       "¬": -0.24
+      },
+      "with_im_end": [
+       "assen",
+       "ernal",
+       " sani",
+       "ux",
+       "襄",
+       "arium",
+       "ook",
+       "erate"
+      ],
+      "against_im_end": [
+       "jun",
+       "其二",
+       "ourse",
+       " Insomma",
+       "ёд",
+       "andat",
+       "дна",
+       "zio"
+      ]
+     }
     }
    ],
    "energy_share": 0.004525322457179826
@@ -1338,7 +2150,36 @@
       " casse",
       " obsta",
       ",GL"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.2,
+       "<|endoftext|>": -1.43,
+       "\\n": -1.75,
+       "¬": -0.19
+      },
+      "with_im_end": [
+       "AVING",
+       "anty",
+       "azole",
+       "你给我",
+       "(IM",
+       " casse",
+       " obsta",
+       ",GL"
+      ],
+      "against_im_end": [
+       "inton",
+       " meres",
+       "低于",
+       "ss",
+       "weis",
+       "身体",
+       "明",
+       "青龙"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -1368,7 +2209,36 @@
       "ĵ¨",
       "SIDE",
       " Soyez"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.92,
+       "<|endoftext|>": 1.88,
+       "\\n": 1.84,
+       "¬": 0.61
+      },
+      "with_im_end": [
+       "速",
+       "yre",
+       "ypy",
+       " wil",
+       "依法追究",
+       "íg",
+       " re",
+       " pant"
+      ],
+      "against_im_end": [
+       "udiant",
+       "往届",
+       "卧",
+       "Ưu",
+       "ogat",
+       "ĵ¨",
+       "SIDE",
+       " Soyez"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -1398,7 +2268,36 @@
       "/s",
       "leave",
       " Derby"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 2.67,
+       "<|endoftext|>": 2.78,
+       "\\n": 3.2,
+       "¬": -0.33
+      },
+      "with_im_end": [
+       "chia",
+       " Av",
+       " impair",
+       "/h",
+       "-pr",
+       "/s",
+       "leave",
+       " Derby"
+      ],
+      "against_im_end": [
+       "оро",
+       "rž",
+       "生物学",
+       "騰",
+       "职",
+       "olist",
+       "ertain",
+       "oard"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -1428,7 +2327,36 @@
       "urger",
       "起身",
       " row"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.93,
+       "<|endoftext|>": -0.2,
+       "\\n": -1.28,
+       "¬": -0.54
+      },
+      "with_im_end": [
+       "乏",
+       "apo",
+       " dummy",
+       "Dummy",
+       "قاب",
+       "leness",
+       " competing",
+       "土石"
+      ],
+      "against_im_end": [
+       "bourg",
+       "伏",
+       "klad",
+       "的行",
+       "以下",
+       "urger",
+       "起身",
+       " row"
+      ]
+     }
     }
    ],
    "energy_share": 0.0036518920392981254
@@ -1517,7 +2445,36 @@
       " Toujours",
       "砂",
       "abit"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.43,
+       "<|endoftext|>": 0.92,
+       "\\n": 2.24,
+       "¬": 1.66
+      },
+      "with_im_end": [
+       "give",
+       " giving",
+       "loch",
+       "给了",
+       "给出",
+       "给出了",
+       "Ĵ",
+       " give"
+      ],
+      "against_im_end": [
+       "èĮ",
+       "uar",
+       "工矿",
+       "adio",
+       "梓",
+       " Toujours",
+       "砂",
+       "abit"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -1547,7 +2504,36 @@
       "蒸蒸",
       "老实",
       "mband"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.38,
+       "<|endoftext|>": -0.04,
+       "\\n": -0.13,
+       "¬": -0.65
+      },
+      "with_im_end": [
+       "cape",
+       "eness",
+       "здо",
+       "istem",
+       "umba",
+       "蒸蒸",
+       "老实",
+       "mband"
+      ],
+      "against_im_end": [
+       "ASK",
+       "p",
+       "你是不是",
+       "ac",
+       "拍打",
+       "asin",
+       "侮",
+       "동"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -1577,7 +2563,36 @@
       " Kaip",
       "ień",
       "odia"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.26,
+       "<|endoftext|>": 0.09,
+       "\\n": 0.7,
+       "¬": 0.52
+      },
+      "with_im_end": [
+       "olon",
+       "有的是",
+       "rips",
+       "astic",
+       "azi",
+       " reap",
+       "гур",
+       "鑽"
+      ],
+      "against_im_end": [
+       "ever",
+       "enu",
+       "ether",
+       "anti",
+       "默",
+       " Kaip",
+       "ień",
+       "odia"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -1607,7 +2622,36 @@
       "显",
       " settling",
       "oden"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.4,
+       "<|endoftext|>": 2.18,
+       "\\n": 2.16,
+       "¬": 0.0
+      },
+      "with_im_end": [
+       "항",
+       "碼",
+       "对讲",
+       "码",
+       "iaux",
+       "显",
+       " settling",
+       "oden"
+      ],
+      "against_im_end": [
+       "rink",
+       "当心",
+       ">w",
+       "stry",
+       "&type",
+       "限期",
+       "提醒自己",
+       "zzo"
+      ]
+     }
     }
    ],
    "energy_share": 0.004139958666296794
@@ -1715,7 +2759,36 @@
       "bound",
       "ful",
       "im"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.36,
+       "<|endoftext|>": 1.51,
+       "\\n": 1.69,
+       "¬": 1.04
+      },
+      "with_im_end": [
+       "坚持",
+       "ach",
+       "失",
+       "ivil",
+       " SO",
+       "bound",
+       "ful",
+       "im"
+      ],
+      "against_im_end": [
+       "anja",
+       "roduced",
+       "ynu",
+       "中山",
+       " المض",
+       "数控机床",
+       "十倍",
+       "ряду"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -1745,7 +2818,36 @@
       "apol",
       "bage",
       " ema"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.09,
+       "<|endoftext|>": -1.14,
+       "\\n": -1.95,
+       "¬": 0.86
+      },
+      "with_im_end": [
+       " .**",
+       "强者",
+       "onato",
+       "亿人",
+       "olla",
+       "apol",
+       "bage",
+       " ema"
+      ],
+      "against_im_end": [
+       "æħ",
+       "cec",
+       "rent",
+       "زند",
+       "幡",
+       " peg",
+       "ogan",
+       "ilat"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -1775,7 +2877,36 @@
       "我不知道",
       " orderby",
       "feh"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.31,
+       "<|endoftext|>": 1.03,
+       "\\n": -0.65,
+       "¬": 0.26
+      },
+      "with_im_end": [
+       "照",
+       "葉",
+       "叶",
+       "PC",
+       "快",
+       "ฤษ",
+       "YT",
+       "四个字"
+      ],
+      "against_im_end": [
+       " Cib",
+       "骏",
+       "orough",
+       "иск",
+       "시길",
+       "我不知道",
+       " orderby",
+       "feh"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -1805,7 +2936,36 @@
       "把一个",
       "爆",
       " adopt"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.22,
+       "<|endoftext|>": 0.51,
+       "\\n": 0.43,
+       "¬": -1.87
+      },
+      "with_im_end": [
+       " مش",
+       "zeg",
+       "شت",
+       "浦",
+       "ắt",
+       " gegr",
+       "anc",
+       "æ½"
+      ],
+      "against_im_end": [
+       " sponsoring",
+       "olls",
+       " Figu",
+       "速",
+       "alisée",
+       "把一个",
+       "爆",
+       " adopt"
+      ]
+     }
     }
    ],
    "energy_share": 0.0014068127095596455
@@ -1894,7 +3054,36 @@
       "ngo",
       "ills",
       "万古"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.64,
+       "<|endoftext|>": 0.7,
+       "\\n": -1.43,
+       "¬": -0.73
+      },
+      "with_im_end": [
+       "禄",
+       "чес",
+       "izion",
+       " себе",
+       "envir",
+       "ngo",
+       "ills",
+       "万古"
+      ],
+      "against_im_end": [
+       "held",
+       "ën",
+       "姓",
+       "unused",
+       "看到这个",
+       "uit",
+       "档",
+       "enic"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -1924,7 +3113,36 @@
       "講",
       "imizer",
       "鶴"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.75,
+       "<|endoftext|>": 1.13,
+       "\\n": -1.36,
+       "¬": -0.38
+      },
+      "with_im_end": [
+       "ain",
+       "昔",
+       " None",
+       "发挥出",
+       "かさ",
+       "ùng",
+       " ex",
+       " dips"
+      ],
+      "against_im_end": [
+       "able",
+       "opat",
+       "schließ",
+       "erings",
+       "不讲",
+       "講",
+       "imizer",
+       "鶴"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -1954,7 +3172,36 @@
       " report",
       " настоя",
       " Berl"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.36,
+       "<|endoftext|>": 0.55,
+       "\\n": 0.9,
+       "¬": -0.29
+      },
+      "with_im_end": [
+       "良",
+       "健",
+       "aphael",
+       "़",
+       "柏",
+       " report",
+       " настоя",
+       " Berl"
+      ],
+      "against_im_end": [
+       "شو",
+       " соло",
+       "赡",
+       "افی",
+       " ((!",
+       "Carousel",
+       "maal",
+       "оре"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -1984,7 +3231,36 @@
       " nutris",
       "urement",
       "ровна"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.69,
+       "<|endoftext|>": 2.82,
+       "\\n": 3.46,
+       "¬": 0.49
+      },
+      "with_im_end": [
+       "sp",
+       "oph",
+       " top",
+       " e",
+       "ême",
+       "敌",
+       "eno",
+       " Ph"
+      ],
+      "against_im_end": [
+       "لان",
+       "edly",
+       "городе",
+       "orada",
+       "cich",
+       " nutris",
+       "urement",
+       "ровна"
+      ]
+     }
     }
    ],
    "energy_share": 0.003909588571198367
@@ -2073,7 +3349,36 @@
       "茉莉",
       "哪些问题",
       " partagé"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.99,
+       "<|endoftext|>": 0.69,
+       "\\n": 0.01,
+       "¬": -0.6
+      },
+      "with_im_end": [
+       "aland",
+       "alic",
+       " fir",
+       "ptic",
+       "规划和",
+       "实体",
+       " pund",
+       "alt"
+      ],
+      "against_im_end": [
+       "okon",
+       "沙河",
+       "uya",
+       "南湖",
+       " Morph",
+       "茉莉",
+       "哪些问题",
+       " partagé"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -2103,7 +3408,36 @@
       "所指",
       "irt",
       " congr"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.27,
+       "<|endoftext|>": -0.45,
+       "\\n": 1.0,
+       "¬": 0.09
+      },
+      "with_im_end": [
+       " Gord",
+       "verst",
+       "hr",
+       "loader",
+       "illos",
+       "所指",
+       "irt",
+       " congr"
+      ],
+      "against_im_end": [
+       "ackle",
+       "issan",
+       "unen",
+       "ané",
+       "SSF",
+       "ൽ",
+       "cline",
+       " แสน"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -2133,7 +3467,36 @@
       " simul",
       "esy",
       "aste"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.32,
+       "<|endoftext|>": -0.17,
+       "\\n": 1.9,
+       "¬": -0.17
+      },
+      "with_im_end": [
+       "挺好的",
+       "风貌",
+       "巡回",
+       "či",
+       "结对",
+       " simul",
+       "esy",
+       "aste"
+      ],
+      "against_im_end": [
+       "分许",
+       "守",
+       "乳",
+       "费",
+       "воде",
+       "理会",
+       "合",
+       "背"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -2163,7 +3526,36 @@
       " Resta",
       "ambo",
       "envir"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.05,
+       "<|endoftext|>": 1.0,
+       "\\n": 1.45,
+       "¬": 1.39
+      },
+      "with_im_end": [
+       "++",
+       ")",
+       " oppress",
+       "æ¿",
+       "zy",
+       " application",
+       "زد",
+       "لي"
+      ],
+      "against_im_end": [
+       "ianto",
+       " درب",
+       "GINE",
+       "羹",
+       " درا",
+       " Resta",
+       "ambo",
+       "envir"
+      ]
+     }
     }
    ],
    "energy_share": 0.0035689424768794525
@@ -2252,7 +3644,36 @@
       "icipal",
       " lavorativi",
       "itzar"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.43,
+       "<|endoftext|>": 0.77,
+       "\\n": 1.21,
+       "¬": 0.62
+      },
+      "with_im_end": [
+       "ul",
+       "W",
+       "ap",
+       "un",
+       "ß",
+       "am",
+       "w",
+       " W"
+      ],
+      "against_im_end": [
+       "ories",
+       "inston",
+       "IBA",
+       "loff",
+       "é¨",
+       "icipal",
+       " lavorativi",
+       "itzar"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -2282,7 +3703,36 @@
       "oot",
       "į",
       "plus"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.66,
+       "<|endoftext|>": -1.42,
+       "\\n": 0.47,
+       "¬": 1.36
+      },
+      "with_im_end": [
+       "erna",
+       "ts",
+       "oeff",
+       "verts",
+       "ern",
+       "oot",
+       "į",
+       "plus"
+      ],
+      "against_im_end": [
+       "ontos",
+       "过程的",
+       "irman",
+       "uticos",
+       "etet",
+       "大队",
+       "援",
+       "将来的"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -2312,7 +3762,36 @@
       ":index",
       "redit",
       " an"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.63,
+       "<|endoftext|>": 0.48,
+       "\\n": -0.47,
+       "¬": -0.6
+      },
+      "with_im_end": [
+       "apor",
+       "orce",
+       "ռ",
+       "卢",
+       "-indent",
+       ":index",
+       "redit",
+       " an"
+      ],
+      "against_im_end": [
+       " perfect",
+       "eya",
+       "ullet",
+       "UY",
+       "ound",
+       " prototype",
+       "agul",
+       " participant"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -2342,7 +3821,36 @@
       "琥珀",
       "R",
       "含"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.01,
+       "<|endoftext|>": 1.06,
+       "\\n": 1.84,
+       "¬": 0.8
+      },
+      "with_im_end": [
+       "weet",
+       " retain",
+       " keep",
+       "enant",
+       "iac",
+       "琥珀",
+       "R",
+       "含"
+      ],
+      "against_im_end": [
+       "اردة",
+       " Carey",
+       "pras",
+       "στα",
+       "иков",
+       "ាល",
+       "LOGGER",
+       " фору"
+      ]
+     }
     }
    ],
    "energy_share": 0.002970259867184026
@@ -2431,7 +3939,36 @@
       "oes",
       "fts",
       "aces"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.03,
+       "<|endoftext|>": 0.12,
+       "\\n": 0.8,
+       "¬": 0.76
+      },
+      "with_im_end": [
+       "oly",
+       "标准",
+       "stadt",
+       "fo",
+       "oi",
+       "oes",
+       "fts",
+       "aces"
+      ],
+      "against_im_end": [
+       "有时间",
+       " underside",
+       "неж",
+       "再生",
+       "ugin",
+       "kın",
+       "记忆力",
+       " Rowe"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -2461,7 +3998,36 @@
       "飞扬",
       " cam",
       " Cam"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.69,
+       "<|endoftext|>": 0.2,
+       "\\n": 0.17,
+       "¬": -0.28
+      },
+      "with_im_end": [
+       "惮",
+       "ogens",
+       "ash",
+       "ernt",
+       "邵",
+       "시길",
+       " verdade",
+       "ole"
+      ],
+      "against_im_end": [
+       " determined",
+       "iten",
+       "åĨ",
+       "确定",
+       " repeated",
+       "飞扬",
+       " cam",
+       " Cam"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -2491,7 +4057,36 @@
       "ro",
       " convict",
       "umbing"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.75,
+       "<|endoftext|>": -0.55,
+       "\\n": -0.98,
+       "¬": -0.22
+      },
+      "with_im_end": [
+       "-related",
+       " unrelated",
+       "PFN",
+       "odash",
+       "amment",
+       "ustu",
+       "ocre",
+       " such"
+      ],
+      "against_im_end": [
+       "免",
+       "变相",
+       "件",
+       "rit",
+       "arme",
+       "ro",
+       " convict",
+       "umbing"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -2521,7 +4116,36 @@
       "erecht",
       "الب",
       " teb"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.71,
+       "<|endoftext|>": -0.15,
+       "\\n": -0.61,
+       "¬": -0.98
+      },
+      "with_im_end": [
+       "amas",
+       " Diante",
+       "不远",
+       "hares",
+       "城外",
+       "erecht",
+       "الب",
+       " teb"
+      ],
+      "against_im_end": [
+       "aton",
+       "elt",
+       " sino",
+       " gesch",
+       "岗",
+       " kad",
+       "ief",
+       "ature"
+      ]
+     }
     }
    ],
    "energy_share": 0.003765282547560629
@@ -2629,7 +4253,36 @@
       "èĶ",
       "жат",
       "UDE"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.39,
+       "<|endoftext|>": 0.09,
+       "\\n": 1.15,
+       "¬": 0.65
+      },
+      "with_im_end": [
+       "aming",
+       "ندی",
+       "osome",
+       "细心的",
+       "altar",
+       " mish",
+       "Q",
+       "nu"
+      ],
+      "against_im_end": [
+       "åĢ",
+       "こと",
+       "该技术",
+       "技术研究",
+       "眼看",
+       "èĶ",
+       "жат",
+       "UDE"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -2659,7 +4312,36 @@
       " разве",
       "ấm",
       "ingen"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.15,
+       "<|endoftext|>": -0.09,
+       "\\n": 2.07,
+       "¬": 1.01
+      },
+      "with_im_end": [
+       "akens",
+       "äh",
+       "elik",
+       " مجه",
+       " computing",
+       "urv",
+       "inas",
+       "chaft"
+      ],
+      "against_im_end": [
+       "不倒",
+       "iting",
+       "ited",
+       "izen",
+       "ARN",
+       " разве",
+       "ấm",
+       "ingen"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -2689,7 +4371,36 @@
       " um",
       "...",
       " me"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.07,
+       "<|endoftext|>": 0.14,
+       "\\n": 1.27,
+       "¬": 1.99
+      },
+      "with_im_end": [
+       "om",
+       "esome",
+       "emplo",
+       "…",
+       " us",
+       " um",
+       "...",
+       " me"
+      ],
+      "against_im_end": [
+       "uces",
+       "zew",
+       "不良",
+       "uce",
+       "ulier",
+       "-Semitic",
+       "我们会尽快",
+       "vant"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -2719,7 +4430,36 @@
       "هن",
       "漫",
       "矮"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.69,
+       "<|endoftext|>": -1.14,
+       "\\n": -0.02,
+       "¬": -0.03
+      },
+      "with_im_end": [
+       " Gud",
+       "adne",
+       " pó",
+       "범",
+       " izb",
+       "هن",
+       "漫",
+       "矮"
+      ],
+      "against_im_end": [
+       "s",
+       "自己也",
+       "(s",
+       " such",
+       "辛勤",
+       "了啊",
+       "&(",
+       "clas"
+      ]
+     }
     }
    ],
    "energy_share": 0.0021152315252374173
@@ -2808,7 +4548,36 @@
       "ail",
       "uis",
       " Fet"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.86,
+       "<|endoftext|>": 0.76,
+       "\\n": -1.7,
+       "¬": -1.34
+      },
+      "with_im_end": [
+       " Gone",
+       "reed",
+       "usun",
+       "led",
+       "ebi",
+       "ail",
+       "uis",
+       " Fet"
+      ],
+      "against_im_end": [
+       "活动等",
+       "uvent",
+       "字第",
+       "ncer",
+       " tranquil",
+       " رف",
+       "活的",
+       "/etc"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -2838,7 +4607,36 @@
       " ¡",
       " Goth",
       "很正常"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.96,
+       "<|endoftext|>": 0.61,
+       "\\n": -0.41,
+       "¬": -1.92
+      },
+      "with_im_end": [
+       "alenie",
+       " perdana",
+       "zuk",
+       "wal",
+       "andom",
+       "orius",
+       "rol",
+       "hoz"
+      ],
+      "against_im_end": [
+       "climate",
+       "terra",
+       "蚌",
+       "bem",
+       "جاب",
+       " ¡",
+       " Goth",
+       "很正常"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -2868,7 +4666,36 @@
       "体操",
       "ancia",
       "ąc"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.56,
+       "<|endoftext|>": -1.25,
+       "\\n": 2.45,
+       "¬": 1.03
+      },
+      "with_im_end": [
+       "bling",
+       "оте",
+       "ious",
+       "LY",
+       "от",
+       "体操",
+       "ancia",
+       "ąc"
+      ],
+      "against_im_end": [
+       "rasil",
+       " porsi",
+       "çģ",
+       "这些因素",
+       "拨",
+       "ahir",
+       "挽",
+       "扳"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -2898,7 +4725,36 @@
       " Bind",
       " Pinh",
       " Bound"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.3,
+       "<|endoftext|>": 1.3,
+       "\\n": 2.36,
+       "¬": 0.35
+      },
+      "with_im_end": [
+       "bur",
+       "骨架",
+       "ory",
+       "wali",
+       "ure",
+       "骨骼",
+       "骨",
+       "顺"
+      ],
+      "against_im_end": [
+       "arrass",
+       "oundary",
+       "estern",
+       "_BOUND",
+       "フェイス",
+       " Bind",
+       " Pinh",
+       " Bound"
+      ]
+     }
     }
    ],
    "energy_share": 0.0054918788958493335
@@ -2987,7 +4843,36 @@
       "hora",
       "fragen",
       "hai"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.08,
+       "<|endoftext|>": 0.18,
+       "\\n": 1.43,
+       "¬": -0.04
+      },
+      "with_im_end": [
+       "ůsob",
+       "馅",
+       "him",
+       "庄村",
+       "etin",
+       "hora",
+       "fragen",
+       "hai"
+      ],
+      "against_im_end": [
+       "com",
+       "dos",
+       "或由",
+       "想",
+       "旁的",
+       " m",
+       " Soleil",
+       "得来的"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -3017,7 +4902,36 @@
       "开后",
       "efined",
       " Martina"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.64,
+       "<|endoftext|>": 0.97,
+       "\\n": -0.13,
+       "¬": 0.11
+      },
+      "with_im_end": [
+       " *",
+       "份",
+       " thought",
+       " course",
+       " Yard",
+       "少数",
+       "ships",
+       "ег"
+      ],
+      "against_im_end": [
+       "upati",
+       "новь",
+       "退票",
+       "celet",
+       " anda",
+       "开后",
+       "efined",
+       " Martina"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -3047,7 +4961,36 @@
       " precision",
       "حداث",
       "ingos"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.36,
+       "<|endoftext|>": 0.81,
+       "\\n": -0.68,
+       "¬": -0.47
+      },
+      "with_im_end": [
+       "ئ",
+       "asu",
+       ".US",
+       "łoży",
+       " Def",
+       "ظر",
+       "ieger",
+       "견"
+      ],
+      "against_im_end": [
+       "时每",
+       "累",
+       " Punta",
+       " Maire",
+       "-caret",
+       " precision",
+       "حداث",
+       "ingos"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -3077,7 +5020,36 @@
       "kamp",
       "将被",
       "vit"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.5,
+       "<|endoftext|>": 0.68,
+       "\\n": 0.49,
+       "¬": 0.23
+      },
+      "with_im_end": [
+       "antara",
+       "rep",
+       "قت",
+       "以保持",
+       "لاف",
+       "kamp",
+       "将被",
+       "vit"
+      ],
+      "against_im_end": [
+       "不发",
+       "一举",
+       "ijen",
+       " gru",
+       "二要",
+       "owell",
+       "现在有",
+       " destin"
+      ]
+     }
     }
    ],
    "energy_share": 0.004248909360374837
@@ -3166,7 +5138,36 @@
       "pro",
       "俭",
       "布"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.53,
+       "<|endoftext|>": 0.98,
+       "\\n": 0.83,
+       "¬": 2.71
+      },
+      "with_im_end": [
+       "ancia",
+       " pits",
+       " famed",
+       "amba",
+       " pit",
+       "pro",
+       "俭",
+       "布"
+      ],
+      "against_im_end": [
+       "esc",
+       "tring",
+       "这些话",
+       "ئ",
+       "these",
+       "gradu",
+       "\"These",
+       "天长"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -3196,7 +5197,36 @@
       "WA",
       "enny",
       "æĲ"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.16,
+       "<|endoftext|>": 1.35,
+       "\\n": 1.28,
+       "¬": -0.22
+      },
+      "with_im_end": [
+       "orse",
+       "—",
+       "宛",
+       "念",
+       "__);",
+       "WA",
+       "enny",
+       "æĲ"
+      ],
+      "against_im_end": [
+       "/unit",
+       "EIF",
+       "peat",
+       "์",
+       "的一组",
+       " manh",
+       "盈",
+       "ünden"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -3226,7 +5256,36 @@
       "ysel",
       "很忙",
       " Trans"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.34,
+       "<|endoftext|>": -0.82,
+       "\\n": 0.37,
+       "¬": -1.18
+      },
+      "with_im_end": [
+       "葫芦",
+       "昆仑",
+       "国",
+       "ويات",
+       "ford",
+       "ysel",
+       "很忙",
+       " Trans"
+      ],
+      "against_im_end": [
+       " FAR",
+       " equip",
+       " far",
+       " Equip",
+       "far",
+       "enter",
+       "_defined",
+       "¤í"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -3256,7 +5315,36 @@
       "ops",
       "rips",
       "池"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.11,
+       "<|endoftext|>": 0.69,
+       "\\n": 0.98,
+       "¬": -1.08
+      },
+      "with_im_end": [
+       "ri",
+       "óban",
+       "appe",
+       " intervening",
+       "kli",
+       "ops",
+       "rips",
+       "池"
+      ],
+      "against_im_end": [
+       "واز",
+       "上当",
+       "EAN",
+       "OAD",
+       " famously",
+       "chet",
+       "之计",
+       "uncture"
+      ]
+     }
     }
    ],
    "energy_share": 0.004436262795638031
@@ -3345,7 +5433,36 @@
       "erson",
       "evens",
       "封"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.82,
+       "<|endoftext|>": 1.02,
+       "\\n": 0.52,
+       "¬": 2.16
+      },
+      "with_im_end": [
+       " —",
+       "åĨ",
+       "直",
+       "æĳ",
+       " mal",
+       "erson",
+       "evens",
+       "封"
+      ],
+      "against_im_end": [
+       "涉",
+       " Zuletzt",
+       " altid",
+       "渉",
+       "싱",
+       "inting",
+       " płyt",
+       "谁能"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -3375,7 +5492,36 @@
       "ianos",
       "wn",
       "的强大"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.47,
+       "<|endoftext|>": 1.53,
+       "\\n": 0.51,
+       "¬": -0.16
+      },
+      "with_im_end": [
+       "ober",
+       "告",
+       "umd",
+       "给我们的",
+       "訳",
+       "ianos",
+       "wn",
+       "的强大"
+      ],
+      "against_im_end": [
+       "Ra",
+       "maat",
+       "궁",
+       " (!!",
+       "Ba",
+       "有不同",
+       "干线",
+       "glob"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -3405,7 +5551,36 @@
       "大功",
       "geler",
       "-random"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.01,
+       "<|endoftext|>": 1.09,
+       "\\n": 2.05,
+       "¬": 0.74
+      },
+      "with_im_end": [
+       "abal",
+       " devise",
+       " még",
+       "也容易",
+       "uai",
+       "ab",
+       "éĿ",
+       "uli"
+      ],
+      "against_im_end": [
+       " har",
+       "rasında",
+       "views",
+       "ноп",
+       "功勋",
+       "大功",
+       "geler",
+       "-random"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -3435,7 +5610,36 @@
       "kler",
       "tuu",
       "esión"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.28,
+       "<|endoftext|>": 0.32,
+       "\\n": 2.54,
+       "¬": 2.45
+      },
+      "with_im_end": [
+       "org",
+       "ais",
+       "結",
+       "Hel",
+       "our",
+       " Peg",
+       "年生",
+       "结"
+      ],
+      "against_im_end": [
+       "ocard",
+       " addTarget",
+       "evat",
+       "려",
+       "unggulan",
+       "kler",
+       "tuu",
+       "esión"
+      ]
+     }
     }
    ],
    "energy_share": 0.004132265183011163
@@ -3524,7 +5728,36 @@
       "genommen",
       "egen",
       "相"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.88,
+       "<|endoftext|>": 0.74,
+       "\\n": 1.51,
+       "¬": -0.51
+      },
+      "with_im_end": [
+       "еду",
+       "劳动",
+       " fa",
+       "崇",
+       "财",
+       "genommen",
+       "egen",
+       "相"
+      ],
+      "against_im_end": [
+       "季后",
+       "çĳ",
+       "屑",
+       " harapan",
+       "طلبات",
+       "暗沉",
+       "woods",
+       " باد"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -3554,7 +5787,36 @@
       "igny",
       "训",
       "ney"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.17,
+       "<|endoftext|>": 0.68,
+       "\\n": 2.34,
+       "¬": 2.69
+      },
+      "with_im_end": [
+       "生产者",
+       "isk",
+       " afterward",
+       "asty",
+       "пуск",
+       "igny",
+       "训",
+       "ney"
+      ],
+      "against_im_end": [
+       "usern",
+       "orer",
+       " abr",
+       "下角",
+       "écur",
+       "olato",
+       "器",
+       "oraus"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -3584,7 +5846,36 @@
       "orne",
       "系统在",
       "undo"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.28,
+       "<|endoftext|>": -0.81,
+       "\\n": -1.67,
+       "¬": 0.1
+      },
+      "with_im_end": [
+       " caval",
+       " comp",
+       "隐",
+       "IS",
+       "牺牲",
+       "是",
+       " licenci",
+       "数"
+      ],
+      "against_im_end": [
+       "habitude",
+       "带货",
+       "革",
+       "向中国",
+       "otre",
+       "orne",
+       "系统在",
+       "undo"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -3614,7 +5905,36 @@
       "係",
       " min",
       "提取"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.52,
+       "<|endoftext|>": 1.66,
+       "\\n": 1.32,
+       "¬": -0.48
+      },
+      "with_im_end": [
+       " st",
+       " ​​",
+       " b",
+       "清晰地",
+       " destin",
+       "係",
+       " min",
+       "提取"
+      ],
+      "against_im_end": [
+       "昙",
+       "antum",
+       "emento",
+       "ศ",
+       "شم",
+       "沙盘",
+       "enic",
+       "想到的"
+      ]
+     }
     }
    ],
    "energy_share": 0.004365474082078893
@@ -3722,7 +6042,36 @@
       " séqu",
       " oor",
       "estat"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.46,
+       "<|endoftext|>": -0.26,
+       "\\n": -0.22,
+       "¬": 1.16
+      },
+      "with_im_end": [
+       "路店",
+       "urop",
+       "foy",
+       "ysz",
+       " fights",
+       " séqu",
+       " oor",
+       "estat"
+      ],
+      "against_im_end": [
+       "筠",
+       "ariat",
+       "ائر",
+       "一个新",
+       "知音",
+       "yb",
+       "any",
+       " fre"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -3752,7 +6101,36 @@
       "colo",
       " Maire",
       "mand"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.12,
+       "<|endoftext|>": 1.08,
+       "\\n": 1.25,
+       "¬": -0.56
+      },
+      "with_im_end": [
+       "untut",
+       "ó",
+       "yy",
+       "away",
+       "achable",
+       "colo",
+       " Maire",
+       "mand"
+      ],
+      "against_im_end": [
+       " same",
+       "chsel",
+       " Same",
+       "Same",
+       "mêmes",
+       " Ones",
+       "SAME",
+       "同样是"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -3782,7 +6160,36 @@
       "再接",
       "vi",
       "bern"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.58,
+       "<|endoftext|>": 1.73,
+       "\\n": -0.85,
+       "¬": 1.67
+      },
+      "with_im_end": [
+       "rai",
+       "众",
+       "说是",
+       "ina",
+       " nam",
+       "再接",
+       "vi",
+       "bern"
+      ],
+      "against_im_end": [
+       "しかも",
+       "enko",
+       " saiba",
+       "需要了解",
+       "arity",
+       " discharge",
+       "anche",
+       "了解"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -3812,7 +6219,36 @@
       "n",
       "依",
       " forth"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.87,
+       "<|endoftext|>": 1.64,
+       "\\n": 2.85,
+       "¬": 1.6
+      },
+      "with_im_end": [
+       "रे",
+       " preferred",
+       "pan",
+       "有人认为",
+       "gu",
+       "n",
+       "依",
+       " forth"
+      ],
+      "against_im_end": [
+       "avr",
+       "有责",
+       "茜",
+       " favourites",
+       "关心的问题",
+       " invitados",
+       " lupa",
+       "ulta"
+      ]
+     }
     }
    ],
    "energy_share": 0.003147025375011427
@@ -3901,7 +6337,36 @@
       "分许",
       "动工",
       " Joel"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.5,
+       "<|endoftext|>": 0.41,
+       "\\n": 1.6,
+       "¬": 1.56
+      },
+      "with_im_end": [
+       "ix",
+       "alias",
+       "tru",
+       "jal",
+       "stral",
+       "分许",
+       "动工",
+       " Joel"
+      ],
+      "against_im_end": [
+       "宅",
+       "hsi",
+       "enburg",
+       "ingk",
+       "ництва",
+       " Mediterran",
+       "iten",
+       "大观"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -3931,7 +6396,36 @@
       "aget",
       "mico",
       " nách"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.44,
+       "<|endoftext|>": 0.22,
+       "\\n": -0.71,
+       "¬": -1.97
+      },
+      "with_im_end": [
+       "一时",
+       " polec",
+       "综合执法",
+       "clamation",
+       "一时间",
+       "aget",
+       "mico",
+       " nách"
+      ],
+      "against_im_end": [
+       "ris",
+       "odon",
+       "ς",
+       "én",
+       "珍惜",
+       "isc",
+       " statistical",
+       "有人会"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -3961,7 +6455,36 @@
       "销",
       "apu",
       "頓"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.31,
+       "<|endoftext|>": 0.75,
+       "\\n": -0.46,
+       "¬": -1.62
+      },
+      "with_im_end": [
+       " even",
+       "even",
+       "abee",
+       " Even",
+       " даже",
+       "Even",
+       "爱",
+       "我方"
+      ],
+      "against_im_end": [
+       "ppo",
+       "zijd",
+       "_priv",
+       " Ordem",
+       " cera",
+       "销",
+       "apu",
+       "頓"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -3991,7 +6514,36 @@
       "етен",
       "の方々",
       "urkan"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.32,
+       "<|endoftext|>": 1.3,
+       "\\n": 1.69,
+       "¬": 1.4
+      },
+      "with_im_end": [
+       "ürt",
+       "stime",
+       "amble",
+       "Rub",
+       "itants",
+       "етен",
+       "の方々",
+       "urkan"
+      ],
+      "against_im_end": [
+       "InstanceOf",
+       "一针",
+       "bij",
+       "美",
+       "ToLeft",
+       " ponder",
+       "ges",
+       "爆"
+      ]
+     }
     }
    ],
    "energy_share": 0.004336529151282344
@@ -4080,7 +6632,36 @@
       "话说",
       "after",
       "arily"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.69,
+       "<|endoftext|>": -1.81,
+       "\\n": -1.94,
+       "¬": -0.04
+      },
+      "with_im_end": [
+       "هاد",
+       "eah",
+       "เปร",
+       "imis",
+       "我的手",
+       ".Save",
+       " abad",
+       "OTA"
+      ],
+      "against_im_end": [
+       "战后",
+       "ulan",
+       "孚",
+       "sey",
+       "¸",
+       "话说",
+       "after",
+       "arily"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -4110,7 +6691,36 @@
       "isher",
       "ipy",
       "nike"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.14,
+       "<|endoftext|>": -0.93,
+       "\\n": 0.38,
+       "¬": 0.86
+      },
+      "with_im_end": [
+       "ara",
+       "新时期",
+       "ipped",
+       "大一",
+       "办",
+       "isher",
+       "ipy",
+       "nike"
+      ],
+      "against_im_end": [
+       "人手",
+       "万平米",
+       "artet",
+       "助于",
+       "塾",
+       "锭",
+       "elman",
+       "andainya"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -4140,7 +6750,36 @@
       "car",
       "而言之",
       "rophy"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.32,
+       "<|endoftext|>": -0.2,
+       "\\n": -0.91,
+       "¬": -0.73
+      },
+      "with_im_end": [
+       "оят",
+       "marca",
+       "audi",
+       "主义的",
+       "laus",
+       "car",
+       "而言之",
+       "rophy"
+      ],
+      "against_im_end": [
+       "tek",
+       "iez",
+       " Boom",
+       "ده",
+       "wers",
+       "报酬",
+       "0",
+       "u"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -4170,7 +6809,36 @@
       "orio",
       "ól",
       "ständen"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.21,
+       "<|endoftext|>": 0.25,
+       "\\n": -0.28,
+       "¬": -1.63
+      },
+      "with_im_end": [
+       "佐",
+       "冬",
+       " Rich",
+       "bern",
+       "stand",
+       "orio",
+       "ól",
+       "ständen"
+      ],
+      "against_im_end": [
+       "scopes",
+       "essin",
+       " Auc",
+       "磋",
+       "创",
+       "vu",
+       "icidade",
+       "मत"
+      ]
+     }
     }
    ],
    "energy_share": 0.004288713614990816
@@ -4259,7 +6927,36 @@
       "LLU",
       "chio",
       "quip"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.06,
+       "<|endoftext|>": 1.13,
+       "\\n": 3.08,
+       "¬": -0.9
+      },
+      "with_im_end": [
+       " кра",
+       "inet",
+       "ASI",
+       " j",
+       "ене",
+       "е",
+       "æ¿",
+       " im"
+      ],
+      "against_im_end": [
+       "czo",
+       "adá",
+       "istel",
+       "ADD",
+       " répon",
+       "LLU",
+       "chio",
+       "quip"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -4289,7 +6986,36 @@
       "eme",
       " remar",
       "百草"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.81,
+       "<|endoftext|>": -0.72,
+       "\\n": -1.65,
+       "¬": -0.92
+      },
+      "with_im_end": [
+       "长腿",
+       "unci",
+       "性病",
+       "agam",
+       "tap",
+       "eme",
+       " remar",
+       "百草"
+      ],
+      "against_im_end": [
+       "bat",
+       "巴斯",
+       "oszt",
+       " eased",
+       "陈",
+       "按",
+       " põ",
+       "猪"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -4319,7 +7045,36 @@
       "esia",
       "dato",
       "不动"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 2.1,
+       "<|endoftext|>": 1.1,
+       "\\n": 2.2,
+       "¬": -1.7
+      },
+      "with_im_end": [
+       "斗",
+       "èĿ",
+       "分项",
+       "ساء",
+       "بين",
+       "esia",
+       "dato",
+       "不动"
+      ],
+      "against_im_end": [
+       "积",
+       " conlle",
+       "GH",
+       "unge",
+       "ange",
+       " alc",
+       "选调",
+       "us"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -4349,7 +7104,36 @@
       "switch",
       " mine",
       "尝"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.5,
+       "<|endoftext|>": -0.33,
+       "\\n": 0.24,
+       "¬": -0.05
+      },
+      "with_im_end": [
+       "aille",
+       "ull",
+       "ovement",
+       " tiếc",
+       "uby",
+       "uly",
+       "iid",
+       "allow"
+      ],
+      "against_im_end": [
+       " Grand",
+       "Grand",
+       "urant",
+       "四",
+       "安琪",
+       "switch",
+       " mine",
+       "尝"
+      ]
+     }
     }
    ],
    "energy_share": 0.003788216299118362
@@ -4438,7 +7222,36 @@
       "たくない",
       "OUN",
       "volu"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 2.8,
+       "<|endoftext|>": 1.11,
+       "\\n": 0.87,
+       "¬": 1.08
+      },
+      "with_im_end": [
+       "هن",
+       "卷",
+       "alis",
+       "viz",
+       "扩散",
+       "たくない",
+       "OUN",
+       "volu"
+      ],
+      "against_im_end": [
+       "令和",
+       "chief",
+       "טים",
+       "avail",
+       "čuje",
+       " chief",
+       " nut",
+       "土"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -4468,7 +7281,36 @@
       "юд",
       " пропуска",
       "IOD"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.29,
+       "<|endoftext|>": 0.6,
+       "\\n": 1.45,
+       "¬": 0.56
+      },
+      "with_im_end": [
+       "何",
+       "erville",
+       "如何看待",
+       " chw",
+       "但以",
+       "ergic",
+       "ffective",
+       "cu"
+      ],
+      "against_im_end": [
+       "vester",
+       "延期",
+       "ilon",
+       "igger",
+       "ensen",
+       "юд",
+       " пропуска",
+       "IOD"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -4498,7 +7340,36 @@
       "结",
       "omar",
       ".databinding"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.6,
+       "<|endoftext|>": 0.93,
+       "\\n": -0.12,
+       "¬": 0.04
+      },
+      "with_im_end": [
+       "_then",
+       "(ii",
+       "引人入",
+       " Vers",
+       " lawan",
+       "结",
+       "omar",
+       ".databinding"
+      ],
+      "against_im_end": [
+       "访",
+       "emu",
+       "meros",
+       "身上",
+       " abbr",
+       " postale",
+       "technolog",
+       "ems"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -4528,7 +7399,36 @@
       "tha",
       "澤",
       "aqu"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.89,
+       "<|endoftext|>": 1.27,
+       "\\n": 0.89,
+       "¬": 1.03
+      },
+      "with_im_end": [
+       "زاری",
+       " nos",
+       "aszt",
+       "holt",
+       "宁",
+       "hist",
+       "illar",
+       "ingin"
+      ],
+      "against_im_end": [
+       "re",
+       " unintended",
+       " unexpected",
+       "gi",
+       "reiten",
+       "tha",
+       "澤",
+       "aqu"
+      ]
+     }
     }
    ],
    "energy_share": 0.00460786634426861
@@ -4636,7 +7536,36 @@
       " extra",
       "erna",
       "浑身"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.5,
+       "<|endoftext|>": -0.94,
+       "\\n": -1.81,
+       "¬": 0.07
+      },
+      "with_im_end": [
+       "ouncy",
+       "/ay",
+       "ATIC",
+       "纏",
+       "adel",
+       "leich",
+       "ибо",
+       "Wrapped"
+      ],
+      "against_im_end": [
+       "uten",
+       " cost",
+       "anz",
+       "容",
+       "ez",
+       " extra",
+       "erna",
+       "浑身"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -4666,7 +7595,36 @@
       "ube",
       "玖",
       "万方"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.67,
+       "<|endoftext|>": 1.45,
+       "\\n": 1.4,
+       "¬": -0.13
+      },
+      "with_im_end": [
+       "王者",
+       " fragment",
+       "ürg",
+       "不利",
+       "碎片",
+       "ube",
+       "玖",
+       "万方"
+      ],
+      "against_im_end": [
+       "/close",
+       " évolu",
+       "不入",
+       "次回",
+       " Eventi",
+       " conséqu",
+       "雪峰",
+       "านิ"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -4696,7 +7654,36 @@
       "可以看",
       "ครัว",
       "ingle"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.28,
+       "<|endoftext|>": -0.31,
+       "\\n": -1.37,
+       "¬": -0.91
+      },
+      "with_im_end": [
+       "ază",
+       "isode",
+       " smarter",
+       "免费送",
+       "中都",
+       "可以看",
+       "ครัว",
+       "ingle"
+      ],
+      "against_im_end": [
+       "λί",
+       " ple",
+       " unw",
+       "oten",
+       " bon",
+       "补助金",
+       "一定",
+       "了一定"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -4726,7 +7713,36 @@
       "adini",
       "-che",
       "_organization"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.06,
+       "<|endoftext|>": 0.4,
+       "\\n": 0.17,
+       "¬": -1.54
+      },
+      "with_im_end": [
+       "ett",
+       "ify",
+       "起见",
+       "ro",
+       "тру",
+       "ables",
+       " yourselves",
+       "ru"
+      ],
+      "against_im_end": [
+       " haus",
+       "出人",
+       "手可",
+       "人居",
+       "plen",
+       "adini",
+       "-che",
+       "_organization"
+      ]
+     }
     }
    ],
    "energy_share": 0.00356077960794269
@@ -4815,7 +7831,36 @@
       " contact",
       "YW",
       "fen"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.87,
+       "<|endoftext|>": 1.28,
+       "\\n": 3.08,
+       "¬": 1.48
+      },
+      "with_im_end": [
+       "ecessarily",
+       "突出",
+       "确",
+       "atte",
+       "涅",
+       " contact",
+       "YW",
+       "fen"
+      ],
+      "against_im_end": [
+       "财险",
+       "zier",
+       "Pal",
+       "vás",
+       "âr",
+       "ماء",
+       "ehme",
+       "妾"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -4845,7 +7890,36 @@
       "芙蓉",
       "达克",
       " \\\""
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.11,
+       "<|endoftext|>": 1.14,
+       "\\n": 2.71,
+       "¬": -2.06
+      },
+      "with_im_end": [
+       "iker",
+       "ity",
+       "ei",
+       "adora",
+       "£",
+       "芙蓉",
+       "达克",
+       " \\\""
+      ],
+      "against_im_end": [
+       "وام",
+       "ì",
+       "oyer",
+       "üssen",
+       "出不",
+       "ùy",
+       "ELY",
+       "shaw"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -4875,7 +7949,36 @@
       "arent",
       "ly",
       "ably"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.07,
+       "<|endoftext|>": -1.15,
+       "\\n": -1.65,
+       "¬": 0.63
+      },
+      "with_im_end": [
+       "achter",
+       "ッカ",
+       "월까지",
+       "стал",
+       "urias",
+       "``,",
+       "¿",
+       " neighb"
+      ],
+      "against_im_end": [
+       "inin",
+       "less",
+       "-copy",
+       "leted",
+       " ملی",
+       "arent",
+       "ly",
+       "ably"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -4905,7 +8008,36 @@
       "olds",
       "落",
       "holung"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.39,
+       "<|endoftext|>": 0.9,
+       "\\n": 0.13,
+       "¬": 0.07
+      },
+      "with_im_end": [
+       "acin",
+       "ubl",
+       " –",
+       "arger",
+       " gar",
+       "abal",
+       "白石",
+       "azier"
+      ],
+      "against_im_end": [
+       "動",
+       "elt",
+       "aped",
+       "chè",
+       "力和",
+       "olds",
+       "落",
+       "holung"
+      ]
+     }
     }
    ],
    "energy_share": 0.004452405119078748
@@ -4994,7 +8126,36 @@
       "什么事",
       "arily",
       "xyz"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.51,
+       "<|endoftext|>": 1.37,
+       "\\n": 4.04,
+       "¬": 3.4
+      },
+      "with_im_end": [
+       "Ë",
+       "âĤ",
+       "Ġâľ",
+       "n",
+       "3",
+       "什么事",
+       "arily",
+       "xyz"
+      ],
+      "against_im_end": [
+       "的配置",
+       "cik",
+       " Convenience",
+       " Niestety",
+       "煌",
+       "ló",
+       "rawn",
+       "銭"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -5024,7 +8185,36 @@
       "evas",
       "爱的人",
       " Tat"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.04,
+       "<|endoftext|>": 1.02,
+       "\\n": -2.26,
+       "¬": -0.08
+      },
+      "with_im_end": [
+       "Ë",
+       " jur",
+       "ปล",
+       "urun",
+       "ielle",
+       "evas",
+       "爱的人",
+       " Tat"
+      ],
+      "against_im_end": [
+       "lebt",
+       "itek",
+       "倡议",
+       "#c",
+       "agar",
+       "bir",
+       "wel",
+       " hiệp"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -5054,7 +8244,36 @@
       "zo",
       " vam",
       "orch"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.03,
+       "<|endoftext|>": 0.97,
+       "\\n": -0.55,
+       "¬": 0.03
+      },
+      "with_im_end": [
+       "众所周知",
+       "ละ",
+       "alem",
+       "rem",
+       "olut",
+       " Brescia",
+       "-w",
+       "довать"
+      ],
+      "against_im_end": [
+       "ersch",
+       "vais",
+       " carto",
+       "ville",
+       "صول",
+       "zo",
+       " vam",
+       "orch"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -5084,7 +8303,36 @@
       "illard",
       "곳",
       "ib"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.89,
+       "<|endoftext|>": -1.07,
+       "\\n": -1.64,
+       "¬": -1.54
+      },
+      "with_im_end": [
+       "ieb",
+       "LB",
+       "ագ",
+       "ibri",
+       "ied",
+       "illard",
+       "곳",
+       "ib"
+      ],
+      "against_im_end": [
+       "ê",
+       "Ġê",
+       "tyw",
+       "ärke",
+       "巻",
+       "vertis",
+       "adne",
+       "âĤ"
+      ]
+     }
     }
    ],
    "energy_share": 0.0052177454700770365
@@ -5173,7 +8421,36 @@
       "许多",
       " Hind",
       "理想"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 2.48,
+       "<|endoftext|>": 2.8,
+       "\\n": 1.91,
+       "¬": -0.94
+      },
+      "with_im_end": [
+       " écl",
+       " Addison",
+       "เ",
+       "内在",
+       " *",
+       "许多",
+       " Hind",
+       "理想"
+      ],
+      "against_im_end": [
+       " scomparsa",
+       "真的好",
+       "棲",
+       "isku",
+       "RAFT",
+       "ohnt",
+       "inat",
+       "果真"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -5203,7 +8480,36 @@
       "erkers",
       "icidad",
       "大丈夫"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.04,
+       "<|endoftext|>": -1.16,
+       "\\n": -0.24,
+       "¬": -0.82
+      },
+      "with_im_end": [
+       "ех",
+       "第四个",
+       "ediator",
+       "aylor",
+       "aglia",
+       "erkers",
+       "icidad",
+       "大丈夫"
+      ],
+      "against_im_end": [
+       "é¢",
+       "zep",
+       "нал",
+       " poly",
+       " шах",
+       " materially",
+       " put",
+       " non"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -5233,7 +8539,36 @@
       "upe",
       " напра",
       "prat"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.24,
+       "<|endoftext|>": -2.64,
+       "\\n": -3.21,
+       "¬": 0.15
+      },
+      "with_im_end": [
+       "etter",
+       "其自然",
+       "pee",
+       "ropp",
+       "上来的",
+       "upe",
+       " напра",
+       "prat"
+      ],
+      "against_im_end": [
+       " met",
+       "探",
+       " art",
+       " mét",
+       " '",
+       " convict",
+       "met",
+       " Highlight"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -5263,7 +8598,36 @@
       "得",
       "噌",
       "avers"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.29,
+       "<|endoftext|>": -0.95,
+       "\\n": -0.12,
+       "¬": -0.41
+      },
+      "with_im_end": [
+       "amo",
+       "gena",
+       "日消息",
+       "eli",
+       "licate",
+       "الة",
+       "hardt",
+       " trained"
+      ],
+      "against_im_end": [
+       "ên",
+       " McCorm",
+       "אה",
+       "醍",
+       "ได",
+       "得",
+       "噌",
+       "avers"
+      ]
+     }
     }
    ],
    "energy_share": 0.005972168055694104
@@ -5371,7 +8735,36 @@
       " altern",
       " catalogs",
       "defin"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.76,
+       "<|endoftext|>": 1.23,
+       "\\n": -0.2,
+       "¬": 1.15
+      },
+      "with_im_end": [
+       " numbering",
+       " opér",
+       "晴",
+       "交替",
+       "参考",
+       " altern",
+       " catalogs",
+       "defin"
+      ],
+      "against_im_end": [
+       "رخ",
+       "人类社会",
+       "eltas",
+       "َض",
+       "月出生",
+       " rund",
+       " društ",
+       "รก"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -5401,7 +8794,36 @@
       "善",
       "arna",
       "的林"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.28,
+       "<|endoftext|>": 0.25,
+       "\\n": -0.9,
+       "¬": 1.34
+      },
+      "with_im_end": [
+       "生生",
+       "期间",
+       "壕",
+       " ع",
+       " cred",
+       "善",
+       "arna",
+       "的林"
+      ],
+      "against_im_end": [
+       "estens",
+       " Assault",
+       " Power",
+       "ĸ",
+       "下课",
+       "喜讯",
+       "ómez",
+       "affer"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -5431,7 +8853,36 @@
       "_san",
       "钦",
       "型"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.57,
+       "<|endoftext|>": -1.78,
+       "\\n": -1.62,
+       "¬": -1.17
+      },
+      "with_im_end": [
+       "орга",
+       "olé",
+       " mahal",
+       "不失",
+       "attes",
+       "_san",
+       "钦",
+       "型"
+      ],
+      "against_im_end": [
+       "脑后",
+       "usnya",
+       "iss",
+       "brook",
+       " Lois",
+       "rec",
+       "leks",
+       "red"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -5461,7 +8912,36 @@
       "四个自信",
       "част",
       "кове"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.67,
+       "<|endoftext|>": 2.11,
+       "\\n": 0.2,
+       "¬": 0.01
+      },
+      "with_im_end": [
+       "estas",
+       "上来",
+       "Ľ",
+       "veiller",
+       "uken",
+       "四个自信",
+       "част",
+       "кове"
+      ],
+      "against_im_end": [
+       "浆",
+       "اب",
+       "æİ",
+       "app",
+       "åķ",
+       "óm",
+       " yourself",
+       "波"
+      ]
+     }
     }
    ],
    "energy_share": 0.0022864141302317825
@@ -5550,7 +9030,36 @@
       "lected",
       "שו",
       "חות"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 2.85,
+       "<|endoftext|>": 1.42,
+       "\\n": 2.05,
+       "¬": 0.98
+      },
+      "with_im_end": [
+       "Ë",
+       "Ġâľ",
+       " bù",
+       "âľ",
+       "âĤ",
+       " gelt",
+       "inst",
+       "–"
+      ],
+      "against_im_end": [
+       "成药",
+       "iage",
+       "的情怀",
+       "дра",
+       " excer",
+       "lected",
+       "שו",
+       "חות"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -5580,7 +9089,36 @@
       "weg",
       "ùng",
       " задачу"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.67,
+       "<|endoftext|>": 0.31,
+       "\\n": 0.73,
+       "¬": 6.75
+      },
+      "with_im_end": [
+       "Ë",
+       "¬",
+       "û",
+       "ставку",
+       "urang",
+       "weg",
+       "ùng",
+       " задачу"
+      ],
+      "against_im_end": [
+       " unc",
+       "绝",
+       "也罢",
+       "ije",
+       " Vu",
+       "esh",
+       " obligatory",
+       "(l"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -5610,7 +9148,36 @@
       "inh",
       "yh",
       "ư"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 2.27,
+       "<|endoftext|>": 1.04,
+       "\\n": -2.23,
+       "¬": 2.44
+      },
+      "with_im_end": [
+       "Ë",
+       "闸",
+       "医科大学",
+       "霖",
+       "訳",
+       "选址",
+       "esity",
+       "驯"
+      ],
+      "against_im_end": [
+       "每名",
+       "珑",
+       "每项",
+       "Ao",
+       " #",
+       "inh",
+       "yh",
+       "ư"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -5640,7 +9207,36 @@
       " Leb",
       "Sent",
       " Eis"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.21,
+       "<|endoftext|>": -0.27,
+       "\\n": -0.82,
+       "¬": 4.1
+      },
+      "with_im_end": [
+       "ßen",
+       "ß",
+       "ßer",
+       " insomma",
+       "ttp",
+       "GetSize",
+       "angka",
+       "hait"
+      ],
+      "against_im_end": [
+       "utility",
+       "fad",
+       "位",
+       "活",
+       "ioc",
+       " Leb",
+       "Sent",
+       " Eis"
+      ]
+     }
     }
    ],
    "energy_share": 0.005393104265725937
@@ -5729,7 +9325,36 @@
       "人心的",
       " seit",
       " Ru"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 3.32,
+       "<|endoftext|>": 0.92,
+       "\\n": 1.95,
+       "¬": 0.93
+      },
+      "with_im_end": [
+       " diser",
+       " fry",
+       "惯",
+       " hatt",
+       "âĤ",
+       "人心的",
+       " seit",
+       " Ru"
+      ],
+      "against_im_end": [
+       "暴",
+       " الأ",
+       "霍",
+       "å",
+       "恐怖",
+       " ●",
+       "WH",
+       "成药"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -5759,7 +9384,36 @@
       "ằng",
       "ths",
       " vest"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.9,
+       "<|endoftext|>": -0.01,
+       "\\n": 0.44,
+       "¬": -1.38
+      },
+      "with_im_end": [
+       "ieu",
+       "̀",
+       "opat",
+       " sit",
+       "ターン",
+       "enta",
+       "外交",
+       "管理条例"
+      ],
+      "against_im_end": [
+       "ùng",
+       "oving",
+       "ichtig",
+       "正大",
+       "ùn",
+       "ằng",
+       "ths",
+       " vest"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -5789,7 +9443,36 @@
       "anders",
       "aur",
       "рез"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.72,
+       "<|endoftext|>": -0.02,
+       "\\n": -0.06,
+       "¬": -0.93
+      },
+      "with_im_end": [
+       "iddle",
+       " hind",
+       "套",
+       "igny",
+       "leep",
+       "sm",
+       "ầy",
+       "asca"
+      ],
+      "against_im_end": [
+       "avers",
+       "agung",
+       "errs",
+       " „",
+       "ور",
+       "anders",
+       "aur",
+       "рез"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -5819,7 +9502,36 @@
       "ait",
       "onde",
       "äf"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.68,
+       "<|endoftext|>": 0.5,
+       "\\n": 1.6,
+       "¬": 0.18
+      },
+      "with_im_end": [
+       "断",
+       "letz",
+       "iram",
+       "oug",
+       " ira",
+       "ait",
+       "onde",
+       "äf"
+      ],
+      "against_im_end": [
+       "engi",
+       "kowo",
+       "angan",
+       "emp",
+       "ĠÅ",
+       "ounc",
+       "ANGAN",
+       " frü"
+      ]
+     }
     }
    ],
    "energy_share": 0.002841622028714133
@@ -5927,7 +9639,36 @@
       "\\n",
       "âľ",
       " dz"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 3.6,
+       "<|endoftext|>": 1.76,
+       "\\n": 5.52,
+       "¬": 8.06
+      },
+      "with_im_end": [
+       "Ġâľ",
+       "¬",
+       "ù",
+       "âĤ",
+       "Ë",
+       "\\n",
+       "âľ",
+       " dz"
+      ],
+      "against_im_end": [
+       " Nhan",
+       "่ง",
+       "_WH",
+       "unami",
+       " Vej",
+       " пам",
+       "ナン",
+       " Суб"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -5957,7 +9698,36 @@
       "aggio",
       "团",
       "arbre"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.46,
+       "<|endoftext|>": 0.26,
+       "\\n": -0.51,
+       "¬": 0.43
+      },
+      "with_im_end": [
+       " ihr",
+       "indir",
+       " gl",
+       " fürs",
+       "自己不",
+       "länder",
+       "bst",
+       " für"
+      ],
+      "against_im_end": [
+       "orns",
+       "اره",
+       "arris",
+       "ellig",
+       "ça",
+       "aggio",
+       "团",
+       "arbre"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -5987,7 +9757,36 @@
       " vt",
       " vit",
       "abs"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.18,
+       "<|endoftext|>": 1.78,
+       "\\n": 0.58,
+       "¬": -2.54
+      },
+      "with_im_end": [
+       "ào",
+       " зах",
+       "热",
+       " esto",
+       "扫",
+       " vt",
+       " vit",
+       "abs"
+      ],
+      "against_im_end": [
+       "Wür",
+       "瞳",
+       "mals",
+       "øj",
+       "ycz",
+       "榔",
+       "ainer",
+       "kem"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -6017,7 +9816,36 @@
       " fürs",
       "้าน",
       "동안"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.47,
+       "<|endoftext|>": 1.5,
+       "\\n": 0.91,
+       "¬": -1.65
+      },
+      "with_im_end": [
+       " iar",
+       "依",
+       " etc",
+       "igt",
+       "争取",
+       "agai",
+       "jung",
+       "IGHT"
+      ],
+      "against_im_end": [
+       "inf",
+       " inf",
+       " belie",
+       "ù",
+       "Inf",
+       " fürs",
+       "้าน",
+       "동안"
+      ]
+     }
     }
    ],
    "energy_share": 0.0021255448783553273
@@ -6106,7 +9934,36 @@
       "衔",
       " Customize",
       "和重点"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.98,
+       "<|endoftext|>": 1.13,
+       "\\n": 0.68,
+       "¬": 1.76
+      },
+      "with_im_end": [
+       "龙华",
+       "套路",
+       "骷髅",
+       "aren",
+       "鼓楼区",
+       "init",
+       " сал",
+       "amba"
+      ],
+      "against_im_end": [
+       "izzi",
+       "这时候",
+       "axes",
+       "吉",
+       "Edited",
+       "衔",
+       " Customize",
+       "和重点"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -6136,7 +9993,36 @@
       "وری",
       "Generally",
       "udios"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 2.13,
+       "<|endoftext|>": 1.03,
+       "\\n": -0.23,
+       "¬": 0.79
+      },
+      "with_im_end": [
+       "ipl",
+       "挑",
+       "第三",
+       "\"/></",
+       " tre",
+       "具体问题",
+       "和平",
+       "å"
+      ],
+      "against_im_end": [
+       "萤",
+       "之交",
+       "urat",
+       "ًا",
+       "ول",
+       "وری",
+       "Generally",
+       "udios"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -6166,7 +10052,36 @@
       "份",
       "ail",
       "olt"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.18,
+       "<|endoftext|>": 0.33,
+       "\\n": 1.59,
+       "¬": 1.84
+      },
+      "with_im_end": [
+       "azol",
+       "稠",
+       "俗",
+       "ầu",
+       "asmus",
+       "份",
+       "ail",
+       "olt"
+      ],
+      "against_im_end": [
+       "无可",
+       "fte",
+       "IPA",
+       "ffer",
+       "ints",
+       "趁",
+       "yks",
+       "argest"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -6196,7 +10111,36 @@
       "视",
       "able",
       "¿"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.08,
+       "<|endoftext|>": -1.56,
+       "\\n": -0.96,
+       "¬": -3.65
+      },
+      "with_im_end": [
+       " suscep",
+       "ialized",
+       "resher",
+       "ahead",
+       "zí",
+       "iose",
+       "هران",
+       "toire"
+      ],
+      "against_im_end": [
+       "ri",
+       "可谓",
+       "st",
+       "境的",
+       "境",
+       "视",
+       "able",
+       "¿"
+      ]
+     }
     }
    ],
    "energy_share": 0.0055160989974323725
@@ -6285,7 +10229,36 @@
       " Guz",
       "um",
       "educ"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.04,
+       "<|endoftext|>": 0.61,
+       "\\n": -0.08,
+       "¬": 0.43
+      },
+      "with_im_end": [
+       "载",
+       "مة",
+       "oco",
+       "革",
+       "bev",
+       "wil",
+       " Il",
+       "orp"
+      ],
+      "against_im_end": [
+       "燈",
+       "down",
+       "du",
+       "ometri",
+       "umat",
+       " Guz",
+       "um",
+       "educ"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -6315,7 +10288,36 @@
       "wajib",
       " paraz",
       " denun"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.03,
+       "<|endoftext|>": 0.71,
+       "\\n": 1.3,
+       "¬": 0.02
+      },
+      "with_im_end": [
+       "uch",
+       "ld",
+       "apesh",
+       "iy",
+       "eter",
+       " ",
+       "\\\\",
+       "far"
+      ],
+      "against_im_end": [
+       "其中之一",
+       "écu",
+       "acin",
+       "ряда",
+       "atrice",
+       "wajib",
+       " paraz",
+       " denun"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -6345,7 +10347,36 @@
       "钧",
       "gun",
       "acob"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.7,
+       "<|endoftext|>": 0.08,
+       "\\n": 2.04,
+       "¬": -0.06
+      },
+      "with_im_end": [
+       "zeh",
+       "形",
+       "里",
+       "丰富了",
+       "aras",
+       "里的",
+       " Daddy",
+       "arie"
+      ],
+      "against_im_end": [
+       " lat",
+       "lat",
+       "再加上",
+       "eler",
+       "isphere",
+       "钧",
+       "gun",
+       "acob"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -6375,7 +10406,36 @@
       "经营",
       "avion",
       "uting"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.69,
+       "<|endoftext|>": -0.41,
+       "\\n": 0.32,
+       "¬": -0.07
+      },
+      "with_im_end": [
+       "anz",
+       "行的",
+       " cin",
+       "į",
+       "ily",
+       "pile",
+       "عو",
+       " العص"
+      ],
+      "against_im_end": [
+       "刻",
+       "来不及",
+       " ext",
+       "avit",
+       "ară",
+       "经营",
+       "avion",
+       "uting"
+      ]
+     }
     }
    ],
    "energy_share": 0.00494898473459258
@@ -6464,7 +10524,36 @@
       "gica",
       " bay",
       " agré"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.01,
+       "<|endoftext|>": 1.3,
+       "\\n": 3.2,
+       "¬": 0.56
+      },
+      "with_im_end": [
+       " ziem",
+       "zę",
+       "las",
+       "intes",
+       "不换",
+       "elaar",
+       ".jet",
+       " täh"
+      ],
+      "against_im_end": [
+       "瘋",
+       ".–",
+       "opter",
+       "가는",
+       "esson",
+       "gica",
+       " bay",
+       " agré"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -6494,7 +10583,36 @@
       "尽",
       "extr",
       " analy"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.38,
+       "<|endoftext|>": 0.28,
+       "\\n": 1.2,
+       "¬": 0.61
+      },
+      "with_im_end": [
+       "泣",
+       "odus",
+       "未",
+       "外",
+       " '",
+       "尽",
+       "extr",
+       " analy"
+      ],
+      "against_im_end": [
+       "ersch",
+       "lv",
+       "hart",
+       " domen",
+       "买卖双方",
+       "理的",
+       "asaki",
+       "erta"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -6524,7 +10642,36 @@
       " past",
       "섭",
       " Buffer"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.78,
+       "<|endoftext|>": 0.08,
+       "\\n": 4.31,
+       "¬": -0.05
+      },
+      "with_im_end": [
+       "迎",
+       "仙台",
+       "apan",
+       "eger",
+       "而下",
+       " past",
+       "섭",
+       " Buffer"
+      ],
+      "against_im_end": [
+       "zor",
+       "òng",
+       "四种",
+       "梦想的",
+       "لاب",
+       "!\\",
+       " alred",
+       "AMED"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -6554,7 +10701,36 @@
       "лес",
       "alcon",
       "णी"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.83,
+       "<|endoftext|>": 0.31,
+       "\\n": -0.14,
+       "¬": -1.57
+      },
+      "with_im_end": [
+       "流",
+       "可喜",
+       "irr",
+       " Mob",
+       " Pruitt",
+       "лес",
+       "alcon",
+       "णी"
+      ],
+      "against_im_end": [
+       "джет",
+       "zc",
+       "eczy",
+       "별",
+       "engeb",
+       "等各",
+       " cog",
+       "yntax"
+      ]
+     }
     }
    ],
    "energy_share": 0.004421573152903034
@@ -6643,7 +10819,36 @@
       "淮北",
       "ầm",
       "ertes"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.13,
+       "<|endoftext|>": -0.13,
+       "\\n": -0.09,
+       "¬": -2.22
+      },
+      "with_im_end": [
+       "oben",
+       "cee",
+       "理念和",
+       " Absol",
+       "人士的",
+       "淮北",
+       "ầm",
+       "ertes"
+      ],
+      "against_im_end": [
+       " either",
+       "gross",
+       "spur",
+       "mall",
+       " neither",
+       " infiamm",
+       "盘",
+       "either"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -6673,7 +10878,36 @@
       "的整体",
       "ves",
       "overall"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.99,
+       "<|endoftext|>": -0.18,
+       "\\n": -1.61,
+       "¬": -0.8
+      },
+      "with_im_end": [
+       "ابت",
+       "echa",
+       "middle",
+       "种类的",
+       "ocaust",
+       "变",
+       "adr",
+       "pont"
+      ],
+      "against_im_end": [
+       " overall",
+       "ly",
+       "为零",
+       "тесь",
+       "iveness",
+       "的整体",
+       "ves",
+       "overall"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -6703,7 +10937,36 @@
       "传媒有限公司",
       " besides",
       "íguez"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.72,
+       "<|endoftext|>": -0.06,
+       "\\n": 1.5,
+       "¬": -2.35
+      },
+      "with_im_end": [
+       "导",
+       "ORI",
+       "nTo",
+       "legt",
+       " Gewalt",
+       "传媒有限公司",
+       " besides",
+       "íguez"
+      ],
+      "against_im_end": [
+       "宜",
+       "yst",
+       "aman",
+       " elk",
+       "issippi",
+       "知音",
+       "夷",
+       "isian"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -6733,7 +10996,36 @@
       "痣",
       "t",
       "сут"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.08,
+       "<|endoftext|>": 1.06,
+       "\\n": 0.76,
+       "¬": 2.73
+      },
+      "with_im_end": [
+       "lic",
+       "вку",
+       "ुर",
+       "opers",
+       "ienza",
+       "痣",
+       "t",
+       "сут"
+      ],
+      "against_im_end": [
+       "人已",
+       " доказ",
+       "oundation",
+       "设法",
+       "adis",
+       "qui",
+       "isode",
+       " Piso"
+      ]
+     }
     }
    ],
    "energy_share": 0.005077790506735461
@@ -6841,7 +11133,36 @@
       "course",
       "consistent",
       "alls"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 1.62,
+       "<|endoftext|>": 1.15,
+       "\\n": 0.65,
+       "¬": 2.82
+      },
+      "with_im_end": [
+       "和解",
+       "ton",
+       "down",
+       ".mon",
+       "monic",
+       "course",
+       "consistent",
+       "alls"
+      ],
+      "against_im_end": [
+       "CCC",
+       "غة",
+       "规模的",
+       "襟",
+       "盈",
+       "家",
+       "itra",
+       "INESS"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -6871,7 +11192,36 @@
       " Put",
       " Thin",
       "Thin"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.02,
+       "<|endoftext|>": 2.15,
+       "\\n": 1.99,
+       "¬": -0.05
+      },
+      "with_im_end": [
+       " ato",
+       "diensten",
+       "oto",
+       "m",
+       " Lip",
+       " Put",
+       " Thin",
+       "Thin"
+      ],
+      "against_im_end": [
+       "koch",
+       "indi",
+       "的前期",
+       "indy",
+       " bast",
+       "前期的",
+       "amaah",
+       "前期"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -6901,7 +11251,36 @@
       " Trouble",
       " trouble",
       " alike"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.64,
+       "<|endoftext|>": 1.46,
+       "\\n": 1.27,
+       "¬": 0.64
+      },
+      "with_im_end": [
+       "sburg",
+       "arta",
+       "arts",
+       " прото",
+       "与新",
+       "arti",
+       " dir",
+       "utor"
+      ],
+      "against_im_end": [
+       "ience",
+       "勢",
+       "عة",
+       " Shepard",
+       "neau",
+       " Trouble",
+       " trouble",
+       " alike"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -6931,7 +11310,36 @@
       "~",
       "浩",
       "ูด"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.78,
+       "<|endoftext|>": 1.24,
+       "\\n": 2.46,
+       "¬": 0.42
+      },
+      "with_im_end": [
+       "f",
+       "fi",
+       "BAT",
+       "еры",
+       "STD",
+       "~",
+       "浩",
+       "ูด"
+      ],
+      "against_im_end": [
+       "不散",
+       "echa",
+       "日には",
+       "下一章",
+       "命运的",
+       "ệt",
+       "orte",
+       "一言"
+      ]
+     }
     }
    ],
    "energy_share": 0.0015570319050279271
@@ -7020,7 +11428,36 @@
       "蕾",
       "_cast",
       "ouvrez"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 2.29,
+       "<|endoftext|>": 1.58,
+       "\\n": 1.16,
+       "¬": -0.42
+      },
+      "with_im_end": [
+       " Giovan",
+       "星",
+       "живает",
+       "rots",
+       "比较多",
+       "蕾",
+       "_cast",
+       "ouvrez"
+      ],
+      "against_im_end": [
+       "emann",
+       "amakan",
+       "伟业",
+       "缘",
+       " cánh",
+       " yên",
+       "人去",
+       "ITU"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -7050,7 +11487,36 @@
       "uber",
       "涉",
       "lesi"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.77,
+       "<|endoftext|>": 0.02,
+       "\\n": 2.26,
+       "¬": -0.08
+      },
+      "with_im_end": [
+       "ty",
+       " rest",
+       "ract",
+       "ank",
+       "ajos",
+       " čím",
+       "ucc",
+       " spann"
+      ],
+      "against_im_end": [
+       "IKE",
+       " sugges",
+       " Fully",
+       "提",
+       "抬",
+       "uber",
+       "涉",
+       "lesi"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -7080,7 +11546,36 @@
       "attiv",
       "roku",
       " حالی"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.55,
+       "<|endoftext|>": 2.44,
+       "\\n": 1.33,
+       "¬": 2.68
+      },
+      "with_im_end": [
+       "-",
+       "ias",
+       "S",
+       "t",
+       "za",
+       "巨",
+       "z",
+       "Ta"
+      ],
+      "against_im_end": [
+       "uyu",
+       "vegli",
+       "CLUDING",
+       "덩",
+       "зум",
+       "attiv",
+       "roku",
+       " حالی"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -7110,7 +11605,36 @@
       "iev",
       "世的",
       " wire"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.48,
+       "<|endoftext|>": 0.48,
+       "\\n": 2.11,
+       "¬": 0.28
+      },
+      "with_im_end": [
+       "аты",
+       "iefer",
+       "è",
+       "arbre",
+       "拥",
+       "iev",
+       "世的",
+       " wire"
+      ],
+      "against_im_end": [
+       "cus",
+       "一望",
+       "相关情况",
+       "有关情况",
+       "孢",
+       "春色",
+       "veda",
+       "引领作用"
+      ]
+     }
     }
    ],
    "energy_share": 0.005528666225817007
@@ -7199,7 +11723,36 @@
       " السلاح",
       "谁能",
       "ocre"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.99,
+       "<|endoftext|>": 3.03,
+       "\\n": 3.24,
+       "¬": 1.92
+      },
+      "with_im_end": [
+       "ao",
+       "__",
+       ";",
+       " __",
+       "…",
+       "..",
+       "aint",
+       "_x"
+      ],
+      "against_im_end": [
+       "bev",
+       "utilise",
+       "effectu",
+       "fäh",
+       " podremos",
+       " السلاح",
+       "谁能",
+       "ocre"
+      ]
+     }
     },
     {
      "dir": 1,
@@ -7229,7 +11782,36 @@
       "健",
       "羨",
       "issão"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 1.04,
+       "<|endoftext|>": 1.93,
+       "\\n": 0.75,
+       "¬": -0.03
+      },
+      "with_im_end": [
+       "aios",
+       "guna",
+       "zb",
+       " Viz",
+       "ستر",
+       "ia",
+       "浑身",
+       " physical"
+      ],
+      "against_im_end": [
+       " smar",
+       "离心",
+       "æ³",
+       ".exports",
+       "ружи",
+       "健",
+       "羨",
+       "issão"
+      ]
+     }
     },
     {
      "dir": 2,
@@ -7259,7 +11841,36 @@
       " Kerry",
       "美",
       "倍"
-     ]
+     ],
+     "oriented": {
+      "flipped": false,
+      "watch_z": {
+       "<|im_end|>": 0.73,
+       "<|endoftext|>": -0.12,
+       "\\n": -0.95,
+       "¬": -0.59
+      },
+      "with_im_end": [
+       "è¯",
+       " городу",
+       " gelungen",
+       "目前正在",
+       "hm",
+       "太重",
+       "óta",
+       " freig"
+      ],
+      "against_im_end": [
+       "于是",
+       " mee",
+       "í",
+       "pon",
+       " Casal",
+       " Kerry",
+       "美",
+       "倍"
+      ]
+     }
     },
     {
      "dir": 3,
@@ -7289,7 +11900,36 @@
       " tân",
       "iline",
       "带回"
-     ]
+     ],
+     "oriented": {
+      "flipped": true,
+      "watch_z": {
+       "<|im_end|>": 0.07,
+       "<|endoftext|>": 0.48,
+       "\\n": -1.64,
+       "¬": -0.24
+      },
+      "with_im_end": [
+       "eggi",
+       "sei",
+       "olé",
+       "杈",
+       "捡起",
+       " tân",
+       "iline",
+       "带回"
+      ],
+      "against_im_end": [
+       "籍",
+       "痛",
+       "ix",
+       "全面",
+       "寸",
+       "暖",
+       " pain",
+       " nál"
+      ]
+     }
     }
    ],
    "energy_share": 0.00544379052699574
@@ -7332,5 +11972,6 @@
    "rank90": 43,
    "energy_share": 0.007888529932300391
   }
- ]
+ ],
+ "sign_note": "The sign of a singular direction is arbitrary (u and v flip together). 'oriented' fixes it by convention so that z(<|im_end|>) >= 0: with_im_end = tokens on the end-of-turn token's side, against_im_end = the opposite side. Whether a direction raises or lowers a token on real inputs cannot be read without a forward pass. watch_z / promotes / suppresses are in the SVD's arbitrary orientation."
 }

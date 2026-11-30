@@ -14,9 +14,17 @@ two models are paired **by character** (``wsp.align.codec_row_map``), never by i
    above it grew in the fine-tune. This is where the phase-0 readings ("rare rows inflated, blank weakest")
    can be checked by eye.
 
-Classes from the practice lines (counts of the reference characters, NFD): blank; frequent (the 20 most
-frequent characters); rare (fewer than 10 occurrences, or absent); other (the rest); new (the child's rows
-the parent lacks). No forward pass; writes ``outgeom-<child>.svg`` / ``-dark.svg`` and a JSON with every row.
+Classes from the practice lines: blank; frequent (the 20 most frequent characters); rare (fewer than 10
+occurrences, or absent); other (the rest); new (the child's rows the parent lacks). The reference characters are
+counted **in the codec's own normal form** (``wsp.align.codec_form``: NFC when the codec holds precomposed
+characters). Until 30.11.2026 they were counted on NFD text, where an ``ä`` is ``a`` + U+0308: every precomposed
+row of the codec got count 0 and class "rare" (audit C5). No forward pass; writes ``outgeom-<child>.svg`` /
+``-dark.svg`` and a JSON with every row.
+
+    python -m wsp.outgeom --from-json docs/viz/outgeom-<child>.json --practice <the same list>
+
+recounts and reclassifies the rows of an existing JSON (norms, biases and the projection are kept; no weights
+needed) and redraws the figure.
 Colours Okabe–Ito with one marker shape per class (two colour pairs fall below 8 OKLab ΔE under CVD, so the
 shape is the second cue).
 """
@@ -30,7 +38,7 @@ from pathlib import Path
 
 import numpy as np
 
-from wsp.align import codec_row_map
+from wsp.align import codec_form, codec_row_map, in_codec_form
 from wsp.viz import render
 
 CLASSES = ["frequent", "other", "rare", "new", "blank"]
@@ -53,10 +61,8 @@ def geometry(parent, child, counts: Counter) -> dict:
     for r in range(wc.shape[0]):
         ch = "" if r == 0 else inv.get(r, "?")
         pr = 0 if r == 0 else rm.get(r)
-        cls = ("blank" if r == 0 else "new" if pr is None else "frequent" if ch in freq
-               else "rare" if counts.get(ch, 0) < 10 else "other")
         rows.append({"row": r, "char": ch, "name": "blank" if r == 0 else unicodedata.name(ch, f"U+{ord(ch):04X}") if len(ch) == 1 else ch,
-                     "class": cls, "count": counts.get(ch, 0), "parent_row": pr,
+                     "class": row_class(r, pr, ch, counts, freq), "count": counts.get(ch, 0), "parent_row": pr,
                      "norm_child": float(np.linalg.norm(wc[r])), "bias_child": float(bc[r]),
                      "norm_parent": None if pr is None else float(np.linalg.norm(wp[pr])),
                      "bias_parent": None if pr is None else float(bp[pr]),
@@ -71,6 +77,31 @@ def geometry(parent, child, counts: Counter) -> dict:
         if x["parent_row"] is not None:
             x["xy_parent"] = [float(v) for v in (wp[x["parent_row"]] - mu) @ P.T]
     var = (s ** 2) / (s ** 2).sum()
+    return {"rows": rows, "explained": [float(var[0]), float(var[1])], "shared": len(shared), "new": len(rows) - len(shared),
+            "by_class": by_class(rows)}
+
+
+def row_class(row: int, parent_row, ch: str, counts: Counter, freq: set) -> str:
+    return ("blank" if row == 0 else "new" if parent_row is None else "frequent" if ch in freq
+            else "rare" if counts.get(ch, 0) < 10 else "other")
+
+
+def count_chars(items, codec) -> Counter:
+    """Reference characters of the practice lines, counted in the codec's normal form."""
+    return Counter(ch for x in items for ch in in_codec_form(x["text"], codec))
+
+
+def reclass(g: dict, counts: Counter) -> dict:
+    """Recount and reclassify the rows of an existing geometry (no weights): count, class and the class summary."""
+    freq = {ch for ch, _ in counts.most_common(20)}
+    for x in g["rows"]:
+        x["count"] = counts.get(x["char"], 0)
+        x["class"] = row_class(x["row"], x["parent_row"], x["char"], counts, freq)
+    g["by_class"] = by_class(g["rows"])
+    return g
+
+
+def by_class(rows: list[dict]) -> dict:
     summary = {}
     for cls in CLASSES:
         xs = [x for x in rows if x["class"] == cls]
@@ -80,8 +111,7 @@ def geometry(parent, child, counts: Counter) -> dict:
                         "share_grown": float(np.mean([x["norm_child"] > x["norm_parent"] for x in sh])) if sh else None,
                         "median_bias_change": float(np.median([x["bias_child"] - x["bias_parent"] for x in sh])) if sh else None,
                         "median_moved": float(np.median([x["moved"] for x in sh])) if sh else None}
-    return {"rows": rows, "explained": [float(var[0]), float(var[1])], "shared": len(shared), "new": len(rows) - len(shared),
-            "by_class": summary}
+    return summary
 
 
 def plot(data, th):
@@ -137,21 +167,38 @@ def plot(data, th):
 
 def main(argv=None):
     from wsp.data import load
-    from wsp.kraken_subject import KrakenSubject
-    from wsp.metrics import normalise
     ap = argparse.ArgumentParser(prog="wsp.outgeom")
-    ap.add_argument("--parent", required=True); ap.add_argument("--child", required=True)
+    ap.add_argument("--parent"); ap.add_argument("--child")
+    ap.add_argument("--from-json", help="an existing outgeom JSON: recount and reclassify its rows, no weights read")
     ap.add_argument("--practice", required=True); ap.add_argument("--out", default="docs/viz")
+    ap.add_argument("--no-figure", action="store_true", help="write the JSON only (no matplotlib needed)")
     a = ap.parse_args(argv)
     if "heldout" in Path(a.practice).parts:
         raise SystemExit("practice lines only")
-    parent, child = KrakenSubject(a.parent), KrakenSubject(a.child)
-    counts = Counter(ch for x in load(a.practice) for ch in normalise(x["text"]))
-    g = geometry(parent, child, counts)
-    g.update({"parent": Path(a.parent).stem, "child": Path(a.child).stem, "practice": Path(a.practice).stem})
+    if a.from_json:
+        g = json.loads(Path(a.from_json).read_text(encoding="utf-8"))
+        if g["practice"] != Path(a.practice).stem:
+            raise SystemExit(f"this geometry was classed with {g['practice']}, not {Path(a.practice).stem}")
+        codec = [x["char"] for x in g["rows"] if x["row"] != 0]
+        before = {x["row"]: x["class"] for x in g["rows"]}
+        g = reclass(g, count_chars(load(a.practice), codec))
+        g["count_form"] = codec_form(codec)
+        g["reclassed"] = {"date": "2026-11-30", "from": "counts on NFD text", "rows_changed": sum(before[x["row"]] != x["class"] for x in g["rows"])}
+        stem = Path(a.from_json).stem
+    else:
+        from wsp.kraken_subject import KrakenSubject
+        if not a.parent or not a.child:
+            ap.error("--parent and --child, or --from-json")
+        parent, child = KrakenSubject(a.parent), KrakenSubject(a.child)
+        g = geometry(parent, child, count_chars(load(a.practice), child.codec_map()))
+        g.update({"parent": Path(a.parent).stem, "child": Path(a.child).stem, "practice": Path(a.practice).stem,
+                  "count_form": codec_form(child.codec_map())})
+        stem = f"outgeom-{Path(a.child).stem}"
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    stem = f"outgeom-{Path(a.child).stem}"
     (out / f"{stem}.json").write_text(json.dumps(g, indent=1, ensure_ascii=False))
+    print(out / f"{stem}.json", {c: v["rows"] for c, v in g["by_class"].items()})
+    if a.no_figure:
+        return
     pr = lambda s: s.removeprefix("kraken-")
     title = (f"Output layer {pr(g['parent'])} → {pr(g['child'])}: {g['shared']} rows paired by character, {g['new']} new; "
              f"classes from {g['practice']} (frequent = 20 most common, rare = under 10 occurrences)")

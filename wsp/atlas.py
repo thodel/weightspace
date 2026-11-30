@@ -58,13 +58,17 @@ _TOK = re.compile(r"(Cr|Mp|Lbx|Lfx|Lrx|O|S|Do)\{(\w+)\}([\d.,]*)")
 
 def spec_rf(spec: str) -> dict[str, dict]:
     """Horizontal receptive field (px) and jump (px between neighbouring columns) of every named block,
-    computed from the VGSL spec: a conv of kernel width k adds (k − 1)·jump, a max-pool of width k adds
-    (k − 1)·jump and multiplies the jump by its stride. Recurrent and output blocks see the whole line (rf None)."""
+    computed from the VGSL spec: a conv of kernel width k adds (k − 1)·jump and multiplies the jump by its
+    horizontal stride where the spec gives one (``Cr<h>,<w>,<d>,<sy>,<sx>``); a max-pool of width k adds
+    (k − 1)·jump and multiplies the jump by its stride. Recurrent and output blocks see the whole line (rf None).
+    Until 30.11.2026 a conv's stride was ignored; the in-house stacks have none, so their fields are unchanged."""
     rf, jump, out = 1, 1, {}
     for kind, name, args in _TOK.findall(spec):
         nums = [float(a) for a in args.split(",") if a]
         if kind == "Cr":
             rf += (int(nums[1]) - 1) * jump
+            if len(nums) >= 5:
+                jump *= int(nums[4])
             out[name] = {"rf": rf, "jump": jump}
         elif kind == "Mp":
             kw = int(nums[1]); sw = int(nums[3]) if len(nums) >= 4 else kw

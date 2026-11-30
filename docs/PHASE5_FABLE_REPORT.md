@@ -148,6 +148,10 @@ What the shams show:
   `¬`. Their second hypothesis was the same too: the next two rows, the `down_proj`
   directions of layers 31 and 27. Both pairs were tested in the same pass order, and the
   practice readings of passes 1–3 are byte-identical.
+  *(30.11.2026, audit C3: the signs of these z values are those an SVD returned and are
+  arbitrary; that the three tokens load on the same side of the direction, with |z| 3.60,
+  5.52 and 8.06, is what the reading shows. The edit, removing the direction, is the same
+  for either sign.)*
 - **Different follow-ups:**
   - Opus tested the dose of H1 (0.5, 1.5), which gives a curve with its minimum at 1;
   - Fable tested the specificity of H1 (the module's next two directions) and coarse

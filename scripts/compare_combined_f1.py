@@ -25,7 +25,7 @@ def passes(run):
 import wsp.metrics as M
 def pass_lines(run,n):
     rd=[json.loads(l) for l in open(f'{run}/readings/pass_{n:03d}.jsonl')]
-    return M.per_line_edits([r['text'] for r in rd],[x['text'] for x in pr])
+    return M.per_line_edits(*M.paired_by_key(rd, pr))        # by key: a short or reordered pass file is refused, not mis-paired
 import os
 fl_last=max(int(p[5:8]) for p in os.listdir(F+'/readings') if p.startswith('pass_'))
 # final practice state = last kept pass; find from log

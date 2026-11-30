@@ -113,7 +113,8 @@ No shared documents were found: the stop condition of the brief did not trigger.
 
 All numbers: NFD CER and WER by `wsp.metrics` (blocks off), collapsed by the current rule (07.11.2026), length ratio = hypothesis characters over reference characters, tokens = generated tokens (without the start token)
 summed over lines, at cap = lines that reached 256 tokens without an end token. Table produced by `scripts/trocr_c0_table.py` from `~/atr-cache/trocr/c0/*/*.json` (summary in `docs/trocr/c0_summary.json`; the reports
-carry the prediction hashes). "CER no spaces" removes every space from both sides: the BLB references put a space before punctuation, a convention the models partly lack, but it is not what drives the error.
+carry the prediction hashes). *Correction, 30.11.2026 (audit C6):* the `tokens` column below is not the number of generated tokens. `TrocrSubject.forward` counted the length of each row of the batch output, and rows that end early are padded to the longest row of their batch (batch 8), so every line carries the count of the longest line in its batch and the sums are too high. CER, WER, `at cap` and the texts are not affected. The count now stops at the first end token (`wsp.trocr_subject.generated_tokens`); the column is regenerated when `scripts/trocr_c0.py` is run again where the models are, and the prediction hashes of those reports will then differ from the ones recorded here, because the hashed rows include the token count.
+"CER no spaces" removes every space from both sides: the BLB references put a space before punctuation, a convention the models partly lack, but it is not what drives the error.
 
 | model | set | device | lines | CER % | WER % | collapsed | length ratio | tokens | at cap | CER no spaces % | s per pass (1st, 2nd) | repeat byte-identical |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|

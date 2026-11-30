@@ -28,6 +28,12 @@ deterministic: two runs write byte-identical JSON.
   deletes. Each character is marked as emitted, replaced or deleted from the edit alignment of
   reference and best-path hypothesis. The best path equals the committed C0 reading on 39 of 40
   lines checked; the 40th, along with two other lines, had too few frames to align and was skipped.
+- **Normal form of the reference (correction, 30.11.2026, audit C5).** The reference was aligned in NFD: an `ä`
+  the codec holds as one character was force-aligned as `a`, with U+0308 as a label of its own where the codec has
+  that row and dropped where it has not (about 0.7 % of the characters of these lines). `wsp.layerview.read_line`
+  now puts reference and hypothesis in the codec's normal form. The committed JSON, the probe figures and the page
+  were written before the change and are not regenerated here (that needs the models); the per-layer metrics
+  below are from the NFD alignment.
 - **Two linear probes per layer.** Both are ridge readouts of a single frame, with features standardised.
   - The *identity* probe answers which character. It is trained on character frames only and read as
     the argmax over characters.
@@ -222,14 +228,23 @@ child has), blank. Marker shapes repeat the class, because three colour pairs fa
 |---|---|---|---|---|---|
 | blank | 1 / 1 | 4.6 / 2.8 | 100 % / 0 % | +0.11 / +0.12 | 0.93 / 0.75 |
 | frequent | 20 / 20 | 8.8 / 5.3 | 80 % / 10 % | +0.07 / -0.01 | 1.46 / 1.13 |
-| other | 48 / 23 | 12.1 / 7.8 | 50 % / 48 % | +0.05 / -0.04 | 2.10 / 1.41 |
-| rare | 156 / 223 | 18.1 / 15.8 | 73 % / 87 % | -0.67 / -0.72 | 3.00 / 2.12 |
+| other | 50 / 22 | 12.3 / 7.8 | 52 % / 45 % | +0.04 / -0.03 | 2.08 / 1.40 |
+| rare | 154 / 224 | 17.9 / 15.8 | 73 % / 87 % | -0.67 / -0.72 | 3.01 / 2.12 |
 | new | 72 / 3 | 11.5 / 6.1 | — / 0 % | — / — | — / — |
+
+*Correction, 30.11.2026 (audit C5).* The classes were counted on NFD text, where `ä` is `a` + U+0308, while both
+codecs hold the umlauts as one character: every precomposed row got count 0 and class "rare", and the row of the
+combining diaeresis got the umlauts' counts. The characters are now counted in the codec's own normal form
+(`wsp.align.codec_form`, NFC here). Four rows change class in the Kurrent pair (`ä` 29, `ö` 23, `ü` 38 occurrences:
+rare → other; U+0308: other → rare) and one in the Bern pair (U+0308: other → rare; its umlauts occur 7 to 9 times
+and stay rare). The table rows "other" and "rare" were 48 / 23 and 156 / 223 before, with medians within 0.2 of the
+ones above; the reading below does not change. JSON and figures were rewritten from the committed rows with
+`python -m wsp.outgeom --from-json` (norms, biases and the projection are the ones of 08.11.2026).
 
 What the pictures show, in both lineages:
 
 - **Size follows rarity.** Frequent letters have the smallest rows (median norm 8.8 / 5.3), rare characters the
-  largest (18.1 / 15.8); the blank is the smallest of all (4.6 / 2.8) and carries the largest bias.
+  largest (17.9 / 15.8); the blank is the smallest of all (4.6 / 2.8) and carries the largest bias.
 - **The fine-tune works on the rare rows.** They grow (73 % / 87 % of them), lose bias (median −0.67 / −0.72)
   and move furthest (3.0 / 2.1, against 1.5 / 1.1 for frequent letters). In the Bern pair a whole block of rare
   rows loses about one unit of bias together, which is the bias panel's lower band. This is the phase-0

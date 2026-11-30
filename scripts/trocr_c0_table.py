@@ -33,7 +33,7 @@ for p in sorted(root.glob("*/*.json")):
     tf = r.get("teacher_forced") or {}
     rows.append({"model": Path(r["model"]).name.replace("dh-unibe__", ""), "set": Path(r["set"]).stem, "device": r["device"],
                  "lines": r["lines"], "cer": r["cer"], "wer": r["wer"], "collapsed": r["collapsed"], "length_ratio": r["length_ratio"],
-                 "tokens": r["tokens_total"], "at_cap": r["at_cap"], "sec": [x["seconds"] for x in r["passes"]],
+                 "tokens": r["tokens_total"], "tokens_padded": "tokens_counted" not in r, "at_cap": r["at_cap"], "sec": [x["seconds"] for x in r["passes"]],
                  "sec_per_line": [x["sec_per_line"] for x in r["passes"]], "identical": r["byte_identical_repeat"],
                  "started": r["passes"][0]["started"], "peak_gpu_mib": r["passes"][0]["peak_gpu_mib"],
                  "nll": tf.get("mean_token_nll"), "margin_neg": tf.get("share_margin_negative"), "digest": r["digest"][:12],
@@ -56,6 +56,8 @@ for cp in sorted((root / "cpu40").glob("trocr-blb-train-300.*.cpu.pred.jsonl")) 
         continue
     c = [json.loads(l) for l in open(cp, encoding="utf-8")]
     g = [json.loads(l) for l in open(gp, encoding="utf-8")][:len(c)]
+    if [a["key"] for a in c] != [b["key"] for b in g]:
+        raise SystemExit(f"{cp.name}: the CPU lines are not the first {len(c)} lines of the card-0 file, in order")
     diff = sum(a["text"] != b["text"] for a, b in zip(c, g))
     sc = max(abs((a["extra"]["score"] or 0) - (b["extra"]["score"] or 0)) for a, b in zip(c, g))
     print(f"| {m} | {len(c)} | {diff} | {sc:.1e} |")

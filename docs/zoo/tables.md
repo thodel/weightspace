@@ -116,8 +116,8 @@ Other pairs below 1.2 in group A that no record explains (distance, no direction
 | `tridis_v2` → `textualis_inzigkofen` | 199 | 125 | 186 | 1.02 / 1.06 | -0.80 / +0.04 | 0.10 / 0.17 | 14 of 27 / 0.73 | ✓✓✗✗ |
 | `catmus_print_large` → `french_vietnamese` | 145 | 142 | 133 | 1.09 / 1.19 | -0.20 / -0.02 | 0.17 / 0.38 | 10 of 22 / 0.66 | ✓✓✗✗ |
 | `catmus_print_large` → `latin_incunabula` | 51 | 15 | 32 | 0.85 / 1.17 | -0.06 / -0.02 | 0.71 / 0.45 | 6 of 12 / 0.42 | ✗✓✓✓ |
-| `openiti_arabic_print` → `openiti_persian_print` | 125 | 125 | 74 | 1.52 / 1.64 | -0.06 / +0.14 | 0.63 / 0.73 | 6 of 19 / 0.64 | ✓✓✗✗ |
-| `openiti_arabic_print` → `openiti_ottoman_print` | 125 | 125 | 78 | 1.56 / 1.72 | -0.07 / -0.31 | 0.70 / 0.83 | 8 of 19 / 0.64 | ✓✓✗✗ |
+| `openiti_arabic_print` → `openiti_persian_print` † | 125 | 125 | 74 | 1.52 / 1.64 | -0.06 / +0.14 | 0.63 / 0.73 | 6 of 19 / 0.64 | ✓✓✗✗ |
+| `openiti_arabic_print` → `openiti_ottoman_print` † | 125 | 125 | 78 | 1.56 / 1.72 | -0.07 / -0.31 | 0.70 / 0.83 | 8 of 19 / 0.64 | ✓✓✗✗ |
 | `bohemian_19th` → `german-xix-v1` | 61 | 46 | 45 | 1.06 / 0.88 | -2.02 / +0.05 | 0.54 / 0.39 | 13 of 13 / 0.45 | ✓✓✓✓ |
 | `cursive_inzigkofen` → `bern-hertwig-v1` | 188 | 181 | 182 | 1.15 / 0.97 | -0.41 / +0.03 | 0.27 / 0.16 | 26 of 26 / 0.72 | ✓✓✓✓ |
 | `cursive_inzigkofen` → `bern-hertwig-v2` | 188 | 182 | 179 | 1.23 / 1.03 | -0.72 / +0.01 | 0.40 / 0.26 | 26 of 26 / 0.72 | ✓✓✓✓ |
@@ -130,32 +130,34 @@ Other pairs below 1.2 in group A that no record explains (distance, no direction
 
 Tally over the 14 documented pairs with related weights: (a) 13, (b) 14, (c) 7, (d) 9; all four in 5. Zoo pairs only (7): all four in 1.
 
+† Arabic-script codec, read with the Latin proxy, which is inverted here: the codec's own letters count as special and its few Latin letters as common. The row is the reading as first reported; `wsp.zoo` now takes the proxy from the codec's script, and the row changes when the survey is run again. Without these 2 documented pair(s), over the 12 with a Latin codec: (a) 11, (b) 12, (c) 7, (d) 9; all four in 5. Zoo pairs only (5): all four in 1.
+
 The companion claim — the ten frequent letters have the smallest row norms — can be read on every model without a pair: mean norm of the ten frequent rows over the mean of all other rows is below 1 in 40 of 43 models (median 0.56; zoo only 30 of 33, median 0.61); at least five of the ten weakest non-blank rows are frequent letters in 29 of 43. 4 models (non-Latin codecs) lack one of the ten letters and are not counted.
 
 ### T6. Observation 2 — the blank bias
 
-Δ raw = change of `bias[blank]`; Δ rel = change of (`bias[blank]` − mean of the other biases); `Δ mean other` = change of the mean of the other biases.
+Δ raw = change of `bias[blank]`; Δ rel = change of (`bias[blank]` − mean of the other biases); `Δ mean other` = change of the mean of the other biases. **Shared rows**: the mean is taken over the characters both codecs have, the same rows on both sides. **All rows**: over every row of each model, the figure this table gave before 30.11.2026; where the child's codec grew, the biases of its new rows enter one side only.
 
-| pair | Δ raw | Δ mean other | Δ rel | blank row, relative L2 |
-|---|---:|---:|---:|---:|
-| `catmus_medieval` → `bastarda_inzigkofen` | +0.210 | -0.523 | +0.734 | 0.52 |
-| `catmus_medieval` → `cursive_inzigkofen` | +0.241 | -0.604 | +0.845 | 0.50 |
-| `tridis_v2` → `textualis_inzigkofen` | +0.151 | -0.478 | +0.629 | 0.21 |
-| `catmus_print_large` → `french_vietnamese` | -0.009 | -0.114 | +0.105 | 0.34 |
-| `catmus_print_large` → `latin_incunabula` | +0.116 | -0.190 | +0.305 | 0.52 |
-| `openiti_arabic_print` → `openiti_persian_print` | +0.263 | +0.053 | +0.210 | 0.64 |
-| `openiti_arabic_print` → `openiti_ottoman_print` | +0.228 | -0.100 | +0.328 | 0.78 |
-| `bohemian_19th` → `german-xix-v1` | +0.419 | -0.842 | +1.261 | 0.62 |
-| `cursive_inzigkofen` → `bern-hertwig-v1` | +0.062 | -0.258 | +0.320 | 0.18 |
-| `cursive_inzigkofen` → `bern-hertwig-v2` | +0.064 | -0.456 | +0.520 | 0.29 |
-| `bern-hertwig-v1` → `bern-hertwig-v2` | +0.002 | -0.198 | +0.200 | 0.21 |
-| `bern-hertwig-v2` → `bern-schlussredaktion-v1` | +0.056 | -0.335 | +0.391 | 0.20 |
-| `bern-hertwig-v2` → `bern-combined-v1` | +0.118 | -0.456 | +0.574 | 0.25 |
-| `german-xix-v1` → `german-xix-blb-v1` | +0.113 | -0.050 | +0.163 | 0.23 |
-| `mccatmus` → `prima` (inferred) | +0.036 | -0.048 | +0.084 | 0.17 |
-| `hebrew_sephardi` → `glagolitic_print` (inferred) | +0.253 | +0.174 | +0.079 | 0.74 |
+| pair | new rows in the child | Δ raw | Δ mean other, shared rows | Δ rel, shared rows | Δ mean other, all rows | Δ rel, all rows | blank row, relative L2 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `catmus_medieval` → `bastarda_inzigkofen` | 6 | +0.210 | open | open | -0.523 | +0.734 | 0.52 |
+| `catmus_medieval` → `cursive_inzigkofen` | 10 | +0.241 | open | open | -0.604 | +0.845 | 0.50 |
+| `tridis_v2` → `textualis_inzigkofen` | 5 | +0.151 | open | open | -0.478 | +0.629 | 0.21 |
+| `catmus_print_large` → `french_vietnamese` | 20 | -0.009 | open | open | -0.114 | +0.105 | 0.34 |
+| `catmus_print_large` → `latin_incunabula` | 102 | +0.116 | open | open | -0.190 | +0.305 | 0.52 |
+| `openiti_arabic_print` → `openiti_persian_print` | 0 | +0.263 | +0.053 | +0.210 | +0.053 | +0.210 | 0.64 |
+| `openiti_arabic_print` → `openiti_ottoman_print` | 0 | +0.228 | -0.100 | +0.328 | -0.100 | +0.328 | 0.78 |
+| `bohemian_19th` → `german-xix-v1` | 89 | +0.419 | open | open | -0.842 | +1.261 | 0.62 |
+| `cursive_inzigkofen` → `bern-hertwig-v1` | 5 | +0.062 | open | open | -0.258 | +0.320 | 0.18 |
+| `cursive_inzigkofen` → `bern-hertwig-v2` | 5 | +0.064 | -0.474 | +0.538 | -0.456 | +0.520 | 0.29 |
+| `bern-hertwig-v1` → `bern-hertwig-v2` | 0 | +0.002 | -0.198 | +0.200 | -0.198 | +0.200 | 0.21 |
+| `bern-hertwig-v2` → `bern-schlussredaktion-v1` | 2 | +0.056 | -0.343 | +0.399 | -0.335 | +0.391 | 0.20 |
+| `bern-hertwig-v2` → `bern-combined-v1` | 3 | +0.118 | -0.469 | +0.588 | -0.456 | +0.574 | 0.25 |
+| `german-xix-v1` → `german-xix-blb-v1` | 72 | +0.113 | -0.458 | +0.570 | -0.050 | +0.163 | 0.23 |
+| `mccatmus` → `prima` (inferred) | 30 | +0.036 | open | open | -0.048 | +0.084 | 0.17 |
+| `hebrew_sephardi` → `glagolitic_print` (inferred) | 84 | +0.253 | open | open | +0.174 | +0.079 | 0.74 |
 
-Tally over the 14 documented related pairs: Δ raw > 0 in 13, Δ rel > 0 in 14; the mean of the other biases fell in 13.
+Tally over the 14 documented related pairs: Δ raw > 0 in 13; over all rows Δ rel > 0 in 14 and the mean of the other biases fell in 13. On shared rows the value is known for 7 of 14 pairs so far (Δ rel > 0 in 7, the mean of the other biases fell in 6); `open` needs the weight files (`python -m wsp.zoo survey`), which are not on the machine this table was written on.
 
 Without pairs, over all 47 models: the blank has the highest bias in 28, blank bias − mean of the others is positive in 45 (raw bias positive in 45), and the blank's row norm is below the mean of the other rows in 47. Zoo only: 21 of 37 with the highest bias, relative value median 0.98; in-house 10: median 1.90.
 

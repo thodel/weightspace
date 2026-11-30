@@ -22,7 +22,9 @@ from wsp import align
 from wsp.kraken_subject import KrakenSubject
 
 FREQUENT = list("eniartsoud")     # fixed proxy for "the ten most frequent letters" (German/Latin/French); no corpus is read
-RARE_NOTE = "rare = characters outside basic Latin letters, digits, space and ASCII punctuation (a proxy; no text is read)"
+RARE_NOTE = ("rare = characters outside basic Latin letters, digits, space and ASCII punctuation (a proxy; no text is read); "
+             "for a codec whose letters are mostly of another script: outside that script's letters, digits, space and ASCII "
+             "punctuation, and no frequent letters are defined")
 
 
 # -- classification --------------------------------------------------------------------------------
@@ -53,6 +55,64 @@ def char_class(ch: str) -> str:
 
 def is_basic(ch: str) -> bool:
     return len(ch) == 1 and (ch.isascii() and (ch.isalnum() or ch == " " or ch in "!\"'(),-./:;?"))
+
+
+def script_of(ch: str) -> str | None:
+    """Script of a letter, from the first word of its Unicode name (LATIN, ARABIC, HEBREW, ...); None for non-letters."""
+    c0 = ch[0]
+    if not unicodedata.category(c0).startswith("L"):
+        return None
+    return unicodedata.name(c0, "").split(" ")[0] or None
+
+
+def codec_script(chars) -> str:
+    """The script most of a codec's letters belong to; LATIN when there is no letter or on a tie with it."""
+    n: dict[str, int] = {}
+    for ch in chars:
+        sc = script_of(ch)
+        if sc:
+            n[sc] = n.get(sc, 0) + 1
+    if not n:
+        return "LATIN"
+    best = max(n.values())
+    return "LATIN" if n.get("LATIN", 0) == best else sorted(k for k, v in n.items() if v == best)[0]
+
+
+def basic_for(script: str):
+    """The "not rare" predicate of observation 1 for a codec of the given script. LATIN: ``is_basic`` (unchanged).
+    Any other script: the letters of that script, digits, the space and ASCII punctuation. Without it the proxy is
+    inverted for a non-Latin codec: its own letters count as rare and the few Latin letters as common."""
+    if script == "LATIN":
+        return is_basic
+
+    def basic(ch: str) -> bool:
+        if len(ch) != 1:
+            return False
+        if script_of(ch) == script or unicodedata.category(ch) == "Nd":
+            return True
+        return ch == " " or ch in "!\"'(),-./:;?"
+    return basic
+
+
+def criteria(o: dict) -> list:
+    """The four criteria (a)-(d) of ZOO_SURVEY T5 from an ``obs1`` block, parent → child. (c) is None when the pair
+    has no frequent rows to compare with."""
+    n = o["special_rows"]
+    return [o["special_norm_up"] > n / 2, o["special_bias_down"] > n / 2,
+            None if o["frequent_median_rel"] is None or o["special_median_rel"] is None
+            else o["special_median_rel"] > o["frequent_median_rel"],
+            o["top_decile_special"] / o["top_decile_rows"] >= o["special_share_of_rows"]]
+
+
+def reverse_ab(o: dict) -> tuple[list[bool], bool]:
+    """Criteria (a) and (b) with the two models swapped, from the counts alone. A row whose norm rose one way fell
+    the other way, so the two orientations are complementary up to ties: exact where the block carries
+    ``special_norm_down`` / ``special_bias_up``, otherwise computed as n − count (second value False)."""
+    n = o["special_rows"]
+    exact = "special_norm_down" in o and "special_bias_up" in o
+    up = o["special_norm_down"] if exact else n - o["special_norm_up"]
+    down = o["special_bias_up"] if exact else n - o["special_bias_down"]
+    return [up > n / 2, down > n / 2], exact
 
 
 # -- one model ------------------------------------------------------------------------------------------
@@ -104,6 +164,8 @@ def read_model(mid: str, path: Path, origin: str) -> tuple[dict, KrakenSubject]:
     n_multi = sum(1 for ch in s.model.codec.c2l if len(ch) > 1)
     n_codec = len(s.model.codec.c2l)
     rare = [ch for ch in cm if not is_basic(ch)]
+    script = codec_script(cm)
+    rare_script = [ch for ch in cm if not basic_for(script)(ch)]
     um = d["user_metadata"]
     info = {"id": mid, "origin": origin, "file": path.name, "sha256": sha256(path), "bytes": path.stat().st_size,
             "format": "CoreML .mlmodel (kraken 7.0.2 load_model)",
@@ -111,7 +173,7 @@ def read_model(mid: str, path: Path, origin: str) -> tuple[dict, KrakenSubject]:
             "tensors": len(d["layers"]), "parameters": d["parameters"],
             "codec_size": n_codec, "multi_char_codes": n_multi, "output_classes": d["output_classes"],
             "codec_classes": classes, "codec_classes_share": {k: round(v / n_codec, 4) for k, v in classes.items()},
-            "rare_characters": len(rare),
+            "rare_characters": len(rare), "script": script, "rare_characters_by_script": len(rare_script),
             "metadata_keys": sorted(k for k in um if k != "codec"),
             "hyper_params_keys": sorted((um.get("hyper_params") or {}).keys()),
             "completed_epochs": (um.get("hyper_params") or {}).get("completed_epochs", um.get("completed_epochs")),
@@ -185,11 +247,8 @@ def pair_reading(a: KrakenSubject, b: KrakenSubject) -> dict:
     xa = Wa[ia].ravel(); xb = Wb[ib].ravel()
     out_rel = float(np.linalg.norm(xb - xa) / np.linalg.norm(xa))
     out_cos = float(xa @ xb / (np.linalg.norm(xa) * np.linalg.norm(xb)))
-    mean_other_a, mean_other_b = float(ba[1:].mean()), float(bb[1:].mean())
-    blank = {"bias_p": float(ba[0]), "bias_c": float(bb[0]), "delta_raw": float(bb[0] - ba[0]),
-             "rel_p": float(ba[0] - mean_other_a), "rel_c": float(bb[0] - mean_other_b),
-             "delta_rel": float((bb[0] - mean_other_b) - (ba[0] - mean_other_a)),
-             "mean_other_delta": float(mean_other_b - mean_other_a), "row_rel": rows[0]["rel"] if rows[0]["char"] == "<blank>" else None}
+    blank = blank_reading(ba, bb, rm)
+    blank["row_rel"] = rows[0]["rel"] if rows[0]["char"] == "<blank>" else None
     # observation 3: block means
     def kmean(kind):
         v = [e["rel"] for e in per.values() if e["kind"] == kind and not e["zero"]]
@@ -217,29 +276,63 @@ def pair_reading(a: KrakenSubject, b: KrakenSubject) -> dict:
         nm = [n for n in per if n.split(".")[0] == k and n.split(".")[-1] == "weight"]
         x, y = flat(ta, nm), flat(tb, nm)
         conv_blocks[k] = float(np.linalg.norm(y - x) / np.linalg.norm(x))
-    # observation 1: special vs the rest among shared character rows
+    # observation 1: special vs the rest among shared character rows. The proxy for "rare" follows the script of the
+    # parent's codec; for a Latin codec it is the one used from the start (``is_basic``, frequent = FREQUENT).
     ch = [r for r in rows if r["char"] != "<blank>"]
-    special = [r for r in ch if not is_basic(r["char"])]
-    freq = [r for r in ch if r["char"] in FREQUENT]
+    script = codec_script(ca)
+    obs1 = obs1_reading(ch, basic_for(script), FREQUENT if script == "LATIN" else [])
+    obs1["script"] = script
+    obs1["proxy"] = "basic Latin" if script == "LATIN" else f"letters of the codec's script ({script}); no frequent letters defined"
+    res = {"per_tensor": {n: {k: v for k, v in e.items() if k != "kind"} for n, e in per.items()},
+           "blocks": {**stacks, "out_row_mean": float(np.mean([r["rel"] for r in rows[1:]])), "conv": kinds["conv"], "lstm": kinds["lstm"], "norm": kinds["norm"], "out_rows": out_rel,
+                      "conv_by_block": conv_blocks, "out_cos": out_cos},
+           "blank": blank, "obs1": obs1, "codec": {"parent": len(ca), "child": len(cb), "shared": len(ch), "added": len(set(cb) - set(ca))}}
+    if script != "LATIN":       # the reading as it was reported before 30.11.2026, where the proxy is inverted
+        res["obs1_latin_proxy"] = obs1_reading(ch, is_basic, FREQUENT)
+    return res
+
+
+def blank_reading(ba: np.ndarray, bb: np.ndarray, rm: dict[int, int]) -> dict:
+    """The blank bias of parent (``ba``) and child (``bb``), raw and relative to the mean of the other biases.
+
+    ``rm``: parent row -> child row for the rows both have. The relative value is taken over the **shared** rows, the
+    same characters on both sides (``rel_p``, ``rel_c``, ``delta_rel``, ``mean_other_delta``). Over all rows of each
+    model (``*_all``, the only figure before 30.11.2026) the two means are means over different characters: a child
+    whose codec grew gets the biases of its new rows mixed into one side only."""
+    sa = sorted(i for i in rm if i != 0); sb = [rm[i] for i in sa]
+    if not sa:
+        raise ValueError("no shared character row: the blank bias cannot be put relative to the same rows")
+    mo_a, mo_b = float(ba[sa].mean()), float(bb[sb].mean())
+    all_a, all_b = float(ba[1:].mean()), float(bb[1:].mean())
+    return {"bias_p": float(ba[0]), "bias_c": float(bb[0]), "delta_raw": float(bb[0] - ba[0]),
+            "shared_rows": len(sa),
+            "rel_p": float(ba[0] - mo_a), "rel_c": float(bb[0] - mo_b),
+            "delta_rel": float((bb[0] - mo_b) - (ba[0] - mo_a)), "mean_other_delta": float(mo_b - mo_a),
+            "rel_p_all": float(ba[0] - all_a), "rel_c_all": float(bb[0] - all_b),
+            "delta_rel_all": float((bb[0] - all_b) - (ba[0] - all_a)), "mean_other_delta_all": float(all_b - all_a)}
+
+
+def obs1_reading(ch: list[dict], basic, frequent) -> dict:
+    """Observation 1 on the shared character rows ``ch`` (dicts with char, rel, norm_p, norm_c, bias_delta)."""
+    special = [r for r in ch if not basic(r["char"])]
+    freq = [r for r in ch if r["char"] in frequent]
     top = sorted(ch, key=lambda r: -r["rel"])[:max(1, len(ch) // 10)]
-    top_special = [r for r in top if not is_basic(r["char"])]
-    obs1 = {"shared_rows": len(ch), "special_rows": len(special), "frequent_rows": len(freq),
+    top_special = [r for r in top if not basic(r["char"])]
+    return {"shared_rows": len(ch), "special_rows": len(special), "frequent_rows": len(freq),
             "special_norm_up": sum(r["norm_c"] > r["norm_p"] for r in special),
+            "special_norm_down": sum(r["norm_c"] < r["norm_p"] for r in special),
             "special_bias_down": sum(r["bias_delta"] < 0 for r in special),
+            "special_bias_up": sum(r["bias_delta"] > 0 for r in special),
             "special_median_rel": float(np.median([r["rel"] for r in special])) if special else None,
             "special_median_norm_ratio": float(np.median([r["norm_c"] / r["norm_p"] for r in special])) if special else None,
             "special_median_bias_delta": float(np.median([r["bias_delta"] for r in special])) if special else None,
             "frequent_median_rel": float(np.median([r["rel"] for r in freq])) if freq else None,
             "frequent_median_norm_ratio": float(np.median([r["norm_c"] / r["norm_p"] for r in freq])) if freq else None,
             "frequent_median_bias_delta": float(np.median([r["bias_delta"] for r in freq])) if freq else None,
-            "rest_median_rel": float(np.median([r["rel"] for r in ch if r["char"] not in FREQUENT and is_basic(r["char"])] or [np.nan])),
+            "rest_median_rel": float(np.median([r["rel"] for r in ch if r["char"] not in frequent and basic(r["char"])] or [np.nan])),
             "top_decile_rows": len(top), "top_decile_special": len(top_special),
             "special_share_of_rows": len(special) / len(ch) if ch else None,
             "top_rows": [(r["char"], round(r["rel"], 3)) for r in top[:8]]}
-    return {"per_tensor": {n: {k: v for k, v in e.items() if k != "kind"} for n, e in per.items()},
-            "blocks": {**stacks, "out_row_mean": float(np.mean([r["rel"] for r in rows[1:]])), "conv": kinds["conv"], "lstm": kinds["lstm"], "norm": kinds["norm"], "out_rows": out_rel,
-                       "conv_by_block": conv_blocks, "out_cos": out_cos},
-            "blank": blank, "obs1": obs1, "codec": {"parent": len(ca), "child": len(cb), "shared": len(ch), "added": len(set(cb) - set(ca))}}
 
 
 def flat(t: dict, names: list[str]) -> np.ndarray:

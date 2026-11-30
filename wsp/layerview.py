@@ -40,7 +40,8 @@ from pathlib import Path
 
 import numpy as np
 
-from wsp.metrics import align as edit_align, normalise
+from wsp.align import in_codec_form
+from wsp.metrics import align as edit_align
 
 BLOCKS = ["C_0", "C_3", "C_6", "C_9", "L_12", "L_14", "L_16", "O_18"]
 LAYERS = ["input"] + BLOCKS
@@ -168,14 +169,16 @@ def read_line(subject, item, cap: dict) -> dict | None:
     """Reference, hypothesis and alignment of one captured line."""
     c2l = subject.codec_map()
     l2c = {v: k for k, v in c2l.items()}
-    ref = normalise(item["text"])
+    # In the codec's own normal form: under NFD an "ä" the codec holds as one character became "a" + U+0308, so the
+    # letter was force-aligned as "a" and the mark as a label of its own or dropped (audit C5, 30.11.2026).
+    ref = in_codec_form(item["text"], c2l)
     labels = [c2l[c] for c in ref if c in c2l]
     ref = "".join(c for c in ref if c in c2l)                 # characters outside the codec cannot be aligned
     runs = forced_align(cap["logp"], labels)
     if runs is None:
         return None
     hyp_runs = greedy(cap["logp"])
-    hyp = normalise("".join(l2c.get(l, "") for l, _, _ in hyp_runs))
+    hyp = in_codec_form("".join(l2c.get(l, "") for l, _, _ in hyp_runs), c2l)
     return {"key": item["key"], "ref": ref, "hyp": hyp, "labels": labels, "runs": runs,
             "status": char_status(ref, hyp), "hyp_runs": hyp_runs,
             "y": frame_labels(cap["frames"], runs, labels)}
