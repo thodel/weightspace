@@ -1,3 +1,5 @@
+**Status 30.11.2026 (CET):** the report is drafted and fact-checked once (`docs/trocr/stage6_report_factcheck.md`). The article section 7.12 and 6.8 were meanwhile added to main by another session (PR #63); step 3 is therefore a correction of that text, not a new section. Merge and the deletion of the stage-5 finals wait for Tobias.
+
 # TrOCR stage 6: the write-up, plan (draft)
 
 Draft of 30.11.2026 (CET) for Tobias. Nothing in it is written into the repository, the report or the article until he has read it and answered the decisions in section 6. Inputs: RESULTS R15 to R19, the preregistrations of stages 2 to 5 with their amendments, the epic `docs/epics/EPIC_TROCR_TRACK.md` (stage 6: `docs/TROCR_REPORT.md`; "a section for the article if the results change a claim, or a second short paper if they do not fit"), `paper/STATUS.md`.
