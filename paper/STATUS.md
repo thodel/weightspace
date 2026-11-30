@@ -1,8 +1,8 @@
 # Article for JDMDH: status and open items
 
-State: 29 November 2026.
+State: 30 November 2026.
 
-- **Draft:** draft 3 of `manuscript.md`, about 20,300 words, 6 `[TODO]`; build with `./build.sh`. Draft 1 is `manuscript_v1_draft.md`.
+- **Draft:** draft 3 of `manuscript.md`, about 22,900 words in the main text, 5 `[TODO]`; build with `./build.sh`. Draft 1 is `manuscript_v1_draft.md`.
 - **Fact-check:** a second-instance fact-check of draft 3 (`factcheck_draft3.md`, 10 November) found five main problems, all fixed in `24d2102`:
   - page intervals in Table 10;
   - the RQ2 sentence on retraining;
@@ -18,9 +18,11 @@ State: 29 November 2026.
   - the limits no longer say that no non-Anthropic model was used.
   - Already in the text before this pass, though listed as missing: the adapter Fable replicate (9.3) and the C4 control on the uncorrected pairs (7.11).
   - No new tables were added (tables are numbered by hand in the text); the new results are in prose.
-- **Not yet in the text** (all merged on `main`):
-  - **The TrOCR track, stages 2–5.** Source: RESULTS R16–R19, `docs/TROCR_STAGE4_PREREG.md`, `docs/TROCR_STAGE5_PREREG.md`. Seed null (held-out noise about 0.5 points); planted defects repaired with the parent as donor, 1 of 8 without; on healthy models no edit beats one interpolation toward the donor (Gate 4 not met); continued training on the practice lines beats that interpolation on both subjects. The manuscript has no section on a second architecture yet; R19's sentence for the article ("beaten by retraining on the practice material at every setting run") bears on the conclusion.
-  - **The epic #3 readings on unseen lines.** Source: #30, `docs/viz/README.md`. The probe findings hold, about two thirds of deletions are decodable at no layer (72 % on training lines), and four part-block hypotheses are withdrawn. The Bern block shares were confounded by the parent's training lines. Check 6.x and 8.x for the withdrawn hypotheses.
+- **Folded in on 30 Nov:**
+  - the epic #3 readings on unseen lines (`docs/viz/README.md`, #30) as a new Section 6.7: probes hold, about two thirds of deletions are never formed, two block roles and the α = 1.5 exchanges do not hold, the Bern overlay was confounded by the donor; 7.2, 8.2, RQ1, RQ3, 9.1 item 2, the abstract and the conclusion follow. The four withdrawn part-block hypotheses were not stated in 6.x or 8.x; 7.2's "asymmetry" sentence is now qualified.
+  - the TrOCR track: readings and seed null (R15, R16) as Section 6.8; planted defects, edits on healthy models and retraining (R17–R19) as Section 7.12; contributions, 2.2, RQ1, RQ2, 9.1 item 7, 9.2, 10, the abstract and the conclusion follow. New reference `li_trocr_2023` (check the entry).
+  - The title still says "on a family of kraken models"; with the TrOCR sections it no longer covers the whole study. To decide.
+- **Not yet in the text:** nothing from the merged results. Open: B's confirmation half for the C4-big model (needs a separate decision), and the class "below arm I" of R18, left to Tobias.
 
 Title: *What can be read from, and edited in, the weights of text recognition models? Readings and edits on a family of kraken models, and what they showed about our data*.
 
@@ -64,7 +66,7 @@ Draft 3 adds the experiments the internal review (`review/internal_review_2026-1
 2. Data and code availability: repository and datasets are private; what is published, under which licence, where (Zenodo / HAL / GitHub).
 3. C4, the adapter track and the phase-5 adapter sessions are done. The control on uncorrected pairs was run on 14 Nov (no gain; `docs/C4_UNCORRECTED.md` §B.4 has the sentence for 7.11); 9.3 now has the Fable, Gemini and GPT replicates.
 4. Spell out BLB, holding institutions, archival signatures (Section 2.2).
-5. Length: the main text (about 19,100 words) is more than twice the 7,000 words an editor would expect; cut or split (data findings paper, harness report).
+5. Length: the main text (about 22,900 words) is more than three times the 7,000 words an editor would expect; cut or split (data findings paper, harness report).
 6. The playbook epic (`docs/epics/EPIC_LLM_PLAYBOOK.md`) is a candidate follow-up paper, not part of this one.
 
 ## How to submit (from the journal's pages, read on 7 November 2026)
