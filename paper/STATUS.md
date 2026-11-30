@@ -22,7 +22,7 @@ State: 30 November 2026.
   - the epic #3 readings on unseen lines (`docs/viz/README.md`, #30) as a new Section 6.7: probes hold, about two thirds of deletions are never formed, two block roles and the α = 1.5 exchanges do not hold, the Bern overlay was confounded by the donor; 7.2, 8.2, RQ1, RQ3, 9.1 item 2, the abstract and the conclusion follow. The four withdrawn part-block hypotheses were not stated in 6.x or 8.x; 7.2's "asymmetry" sentence is now qualified.
   - the TrOCR track: readings and seed null (R15, R16) as Section 6.8; planted defects, edits on healthy models and retraining (R17–R19) as Section 7.12; contributions, 2.2, RQ1, RQ2, 9.1 item 7, 9.2, 10, the abstract and the conclusion follow. New reference `li_trocr_2023` (check the entry).
   - The title still says "on a family of kraken models"; with the TrOCR sections it no longer covers the whole study. To decide.
-- **Not yet in the text:** nothing from the merged results. Open: B's confirmation half for the C4-big model (needs a separate decision), and the class "below arm I" of R18, left to Tobias.
+- **Not yet in the text:** nothing from the merged results. B's confirmation half for the C4-big model was read on 29 Nov (R19, a second use of that half); 7.12 says the half was read for A's arm I and one retrained model but not for B's retrained model. Open: the class "below arm I" of R18, left to Tobias.
 
 Title: *What can be read from, and edited in, the weights of text recognition models? Readings and edits on a family of kraken models, and what they showed about our data*.
 
