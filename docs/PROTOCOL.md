@@ -10,7 +10,10 @@ must be written into the run's `summary.json` under `deviations`.
 - **Session:** one programmer, one subject, one practice set, one budget, one
   held-out evaluation at the end. Folder `runs/<YYYYMMDD>-<subject>-b<budget>-<n>/`.
 - **Pass:** one forward pass over the whole practice set at the session's
-  fixed size. Partial passes count as whole passes.
+  fixed size. A pass is counted once the forward has returned readings, whatever
+  happens afterwards (a pass that then fails is logged as `pass_failed`); a pass
+  that was refused or crashed before it returned readings is not counted (as of
+  07.11.2026).
 
 ## 2. Pre-registration (before the first pass of a session)
 
@@ -61,6 +64,49 @@ The session's `preregistration.md` states:
 - No held-out data is reachable from the sandbox. The held-out score is
   computed once after `freeze()`; a second held-out evaluation of the same
   session is recorded as such and is not a result.
+- **What the harness enforces (as of 14.11.2026, docs/AUDIT_2026-11-14.md group B).**
+  Until this date the points below were stated here but not enforced; none was
+  triggered in a committed run (`python -m wsp.logcheck runs` re-derives all 372
+  logged rule decisions; `docs/controls/logcheck.json`). Merged on 29.11.2026
+  with the harness changes of the TrOCR track (stages 3 and 4): the check now
+  covers 264 logs and re-derives 756 of 756 rule decisions, the 88 sessions
+  under the page-clustered rule by their `ci95_cluster`.
+  - *Keep rule.* An interval that is not a number, or one computed on no line,
+    is refused. A `rule_mask` that leaves no line (the donor has seen every
+    practice line) is refused before the pass is spent. A session with
+    `cluster_rule` (TrOCR track) is judged on the page-clustered interval by
+    the same function; a pass that logged none is refused. `keep()` or
+    `revert()` with no edit waiting for a decision changes nothing and is
+    logged as a `refusal` (TrOCR stage 4), also where it raised before.
+  - *Baseline.* The first pass is the baseline and must be read on the start
+    digest: it is refused while an edit is pending or after the weights were
+    changed outside `edit()`.
+  - *Edits and passes are all-or-nothing.* An edit that raises part-way is
+    undone and logged (`edit_failed`); after a pass that fails, no earlier
+    interval can decide a keep.
+  - *Freeze.* A frozen run stays frozen across processes (the `freeze` event in
+    `log.jsonl`). `python -m wsp.run reopen <run> --reason ...` reopens it; the
+    reopen is logged and listed under `deviations` at the next freeze.
+  - *Held-out reads.* Every read is appended to `log.jsonl` (`kind: heldout`)
+    and to `heldout_reads` in the summary, with time, set hash and size. A
+    freeze after a reopen moves earlier held-out results to
+    `heldout_before_reopen`; a later read of a set already read is a repeat.
+  - *Sandbox.* Where the machine allows a mount namespace, the held-out lists
+    of the checkout, the cached held-out readings, the adapter test draw and the
+    folders of held-out crops are empty directories inside the sandbox
+    (`wsp.run.hidden_paths`; a crop folder the session's own practice list reads
+    from stays visible, as for `blb-val-300`, whose crops lie with `blb-eval`);
+    `session.json` records under `sandbox` what was enforced, and the absence
+    of it is a deviation. A session made with `restrict_files` (TrOCR stage 4,
+    `wsp/landlock.py`) is in addition limited to a file allow-list, which
+    hides the held-out data on a machine without mount namespaces too; the two
+    layers work together (`tests/test_guards.py`). **Not enforced:** the pass budget and the run's own
+    record files against a program that bypasses the session API (program and
+    session are one process), other checkouts' `data/heldout`, and other runs'
+    held-out readings. `python -m wsp.sandbox_check runs` scans every program
+    for these; the scan of the 123 programs committed so far finds no held-out
+    path, no forward outside `measure()` and no write to a record file
+    (`docs/controls/sandbox_scan.json`).
 
 ## 4. Controls, per subject
 
@@ -113,8 +159,9 @@ session whose edit is reported as a gain.
 
 ## 6. Reproducibility artefacts per session
 
-`preregistration.md`, `log.jsonl`, `notes.md`, `diff.safetensors` (sparse diff
-against the starting digest), `summary.json` (digests, hashes, budget used,
+`preregistration.md`, `log.jsonl`, `notes.md`, `diff.json` (sparse diff
+against the starting digest; named `diff.safetensors` here until 14.11.2026, the
+artefact was always JSON), `summary.json` (digests, hashes, budget used,
 practice and held-out metrics, controls, deviations), the exact package
 versions (`pip freeze` of the sandbox venv), the sandbox command line, and
 the programmer's model id and settings (model, reasoning effort, tools).

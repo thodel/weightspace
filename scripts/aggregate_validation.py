@@ -1,8 +1,9 @@
 """Tables for docs/CONTROLS_REPORT.md §3 from runs/*-val-*."""
-import json, glob
+import json
 from pathlib import Path
 from wsp.data import load
 from wsp.metrics import per_line_edits, bootstrap_delta, page_of
+from wsp.runselect import pick
 
 SC = Path.home() / "atr-cache/wsp/scores"
 CFG = {"xix-blb-v1": ("blb-eval-hand-b", "f35e075ad6d3e7286d9611b20e04a46f167a39e18f4f7b26ed2c73d3e33947dd"),
@@ -13,10 +14,9 @@ for model, (hs, dig) in CFG.items():
     c = json.loads(next(SC.glob(f"heldout-{hs}-*-{dig[:16]}.json")).read_text())
     before = per_line_edits(c["hyps"], refs); bcer = c["metrics"]["cer"]
     for att in ("a1", "a2", "a3", "o1", "h1", "f1", "replay"):
-        rs = sorted(Path("runs").glob(f"*val-{model}-{att}-*"))
-        if not rs:
+        r = pick("validation", f"{model}/{att}", f"*val-{model}-{att}-*", need_summary=False)   # exactly one run, or an error
+        if r is None:
             continue
-        r = rs[-1]
         sm = json.loads((r / "summary.json").read_text()); ev = [json.loads(l) for l in open(r / "log.jsonl")]
         kept, h, cur = [], None, None
         for e in ev:

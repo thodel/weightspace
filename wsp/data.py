@@ -239,15 +239,38 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def unique_candidates(cands: list[Candidate], dedupe: bool, source: str = "") -> tuple[list[Candidate], int]:
+    """Candidates with one entry per key, and how many were dropped. A key that occurs twice is an error
+    unless ``dedupe``: a source that holds a page twice (``reichenau-heldout``: 42 of 58 pages under two
+    document ids) would count its lines twice in every score. With ``dedupe`` the first of identical
+    lines is kept; the same key with another text is never dropped silently."""
+    first: dict[str, Candidate] = {}
+    out, dropped = [], 0
+    for c in cands:
+        seen = first.get(c.key)
+        if seen is None:
+            first[c.key] = c
+            out.append(c)
+            continue
+        dropped += 1
+        if seen.text != c.text:
+            raise ValueError(f"{source}: line key {c.key!r} occurs with different text; this is not a duplicate to drop")
+    if dropped and not dedupe:
+        raise ValueError(f"{source} has {dropped} duplicate line keys of {len(cands)} candidates "
+                         f"(a page listed twice counts its lines twice); pass dedupe=True (--dedupe) to keep the first of each")
+    return out, dropped
+
+
 def sample_lines(source: str, n: int, seed: int, set_name: str,
                  list_root: Path = LIST_ROOT, image_root: Path = PRACTICE_ROOT,
-                 exclude: list[Path] | None = None) -> Path:
+                 exclude: list[Path] | None = None, dedupe: bool = False, refresh: bool = False) -> Path:
     """``n == 0`` takes every candidate line in source order (a held-out set is
     the whole eval side, never a sample; PROTOCOL.md §2.3 wants its identity).
     ``exclude``: line lists whose keys are removed from the candidates first (a confirmation
-    set disjoint from its practice set)."""
+    set disjoint from its practice set). ``dedupe``: see ``unique_candidates``. ``refresh``: cut every
+    crop again; needed when the set's crop folder was filled from another source."""
     src = open_source(source)
-    cands = src.candidates()
+    cands, dropped = unique_candidates(src.candidates(), dedupe, source)
     excluded = set()
     for e in exclude or []:
         excluded |= {r["key"] for r in load(e)}
@@ -259,12 +282,24 @@ def sample_lines(source: str, n: int, seed: int, set_name: str,
     out_dir = image_root / set_name
     out_dir.mkdir(parents=True, exist_ok=True)
     list_root.mkdir(parents=True, exist_ok=True)
+    safe_of = {c.key: re.sub(r"[^A-Za-z0-9._-]+", "_", c.key) for c in chosen}
+    if len(set(safe_of.values())) != len(safe_of):
+        clash = sorted(k for k, v in safe_of.items() if list(safe_of.values()).count(v) > 1)[:4]
+        raise ValueError(f"line keys that would share the same crop file: {clash}")
+    # The crops are a cache by key. A folder filled from another source (another export of the same
+    # pages) would hand back that source's pixels under this one's keys; until 14.11.2026 nothing checked.
+    stamp, info = out_dir / "source.json", json.loads(json.dumps(src.describe(), default=str))
+    if stamp.exists() and json.loads(stamp.read_text()) != info:
+        if not refresh:
+            raise ValueError(f"{out_dir} holds crops of another source ({stamp}); pass refresh=True (--refresh) to cut them again")
+        for old in out_dir.glob("*.png"):
+            old.unlink()
+    stamp.write_text(json.dumps(info, indent=1))
     rows = []
     skipped = []
     for c in chosen:
-        safe = re.sub(r"[^A-Za-z0-9._-]+", "_", c.key)
-        img = out_dir / f"{safe}.png"
-        if not img.exists():
+        img = out_dir / f"{safe_of[c.key]}.png"
+        if refresh or not img.exists():
             try:
                 src.image(c).save(img)
             except ValueError as e:           # kraken refuses degenerate geometry (baseline < 5 px)
@@ -278,6 +313,7 @@ def sample_lines(source: str, n: int, seed: int, set_name: str,
     meta = {"set": set_name, "source": source, "source_info": src.describe(), "n": len(rows), "seed": seed,
             "candidates": len(cands), "sha256": digest,
             **({"excluded_lists": [str(e) for e in exclude], "excluded_keys": len(excluded)} if excluded else {}),
+            **({"duplicates_dropped": dropped} if dropped else {}),
             "documents": sorted({r["doc"] for r in rows if r["doc"]}),
             "skipped": skipped,
             "selection": ("random.Random(seed).sample over all candidate lines in source order" if n
@@ -352,13 +388,16 @@ def main(argv=None):
     b.add_argument("--n", type=int, default=300, help="lines to sample; 0 = every line (held-out sets)")
     b.add_argument("--seed", type=int, default=SEED)
     b.add_argument("--exclude", nargs="*", default=None, help="line lists whose keys are not candidates")
+    b.add_argument("--dedupe", action="store_true", help="keep the first of lines listed twice (same key, same text)")
+    b.add_argument("--refresh", action="store_true", help="cut every crop again instead of reusing the set's folder")
     b.add_argument("--heldout", action="store_true",
                    help="write under data/heldout/ and ~/atr-cache/wsp/heldout/ instead of the practice roots")
     sub.add_parser("readme", help="write data/practice/README.md from the meta files")
     a = ap.parse_args(argv)
     if a.cmd == "build":
         roots = {"list_root": HELDOUT_LIST_ROOT, "image_root": HELDOUT_ROOT} if a.heldout else {}
-        lst = sample_lines(a.source, a.n, a.seed, a.set, exclude=[Path(e) for e in a.exclude or []], **roots)
+        lst = sample_lines(a.source, a.n, a.seed, a.set, exclude=[Path(e) for e in a.exclude or []],
+                           dedupe=a.dedupe, refresh=a.refresh, **roots)
         meta = json.loads((lst.with_suffix(".meta.json")).read_text())
         print(lst, meta["sha256"], f"{meta['n']} of {meta['candidates']} lines, {len(meta['documents'])} documents")
     elif a.cmd == "readme":

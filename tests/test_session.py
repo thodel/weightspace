@@ -20,8 +20,8 @@ def toy_forward(tensors, practice):
     return out
 
 
-def make(tmp_path, budget=3):
-    subj = ArraySubject({"gain": np.array([0.5]), "w": np.zeros((2, 2))}, forward=toy_forward)
+def make(tmp_path, budget=3, gain=0.5):
+    subj = ArraySubject({"gain": np.array([gain]), "w": np.zeros((2, 2))}, forward=toy_forward)
     practice = [{"key": f"l{i}", "text": r} for i, r in enumerate(REFS)]
     return subj, Session(subj, practice, tmp_path / "run", budget=budget)
 
@@ -98,8 +98,7 @@ def test_keep_refused_when_interval_contains_zero(tmp_path):
 
 
 def test_keep_refused_when_cer_rises(tmp_path):
-    subj, s = make(tmp_path, budget=3)
-    subj.set_tensor("gain", np.array([2.0]))     # start from the clean state
+    subj, s = make(tmp_path, budget=3, gain=2.0)   # start from the clean state
     s.measure("baseline")
     s.edit("scale", ["gain"], factor=0.25)       # back below 1: a->o again, CER rises
     s.measure("worse")

@@ -5,7 +5,9 @@ flattened), collapse detection, confusions, and a paired per-line bootstrap.
 """
 from __future__ import annotations
 
+import math
 import random
+import re
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field, asdict
@@ -176,10 +178,27 @@ def per_line_edits(hyps: Sequence[str], refs: Sequence[str]) -> list[tuple[int, 
     return [(levenshtein(normalise(r), normalise(h)), len(normalise(r))) for h, r in zip(hyps, refs)]
 
 
+#: Corpora whose "page" in the key is one line snippet: the cluster is the source document named in it.
+#: ``TEST_federal_minutes/0001_page_367940_line_r1l33_docId_17237/r1_l1`` -> ``TEST_federal_minutes/docId_17237``.
+_SNIPPET_PAGE = re.compile(r"^\d+_page_\d+_line_.*_(docId_\d+)$")
+
+
 def page_of(key: str) -> str:
-    """The page (the cluster of a line): ``project/page`` of a key ``project/page/line``; a key without a page is its own cluster."""
+    """The cluster of a line for the page-level interval: ``project/page`` of a key ``project/page/line``.
+    Where the corpus stores one line per "page" (federal-minutes) the cluster is the source document;
+    until 14.11.2026 such keys gave one cluster per line, i.e. a line-level interval under a page-level
+    name. A key without a page (arrow rows, ``stem:index``) is its own cluster: ``bootstrap_delta``
+    then says so in ``cluster_warning``."""
     parts = key.split("/")
+    if len(parts) >= 2:
+        m = _SNIPPET_PAGE.match(parts[1])
+        if m:
+            return f"{parts[0]}/{m.group(1)}"
     return "/".join(parts[:2]) if len(parts) >= 3 else key
+
+
+#: Below this many clusters a cluster bootstrap is too coarse to carry a claim; the result says so.
+MIN_CLUSTERS = 10
 
 
 def bootstrap_delta(before: Sequence[tuple[int, int]], after: Sequence[tuple[int, int]],
@@ -198,6 +217,10 @@ def bootstrap_delta(before: Sequence[tuple[int, int]], after: Sequence[tuple[int
     if len(before) != len(after):
         raise ValueError("paired bootstrap needs the same lines on both sides")
     n = len(before)
+    if n == 0:
+        raise ValueError("paired bootstrap of no lines")
+    if not sum(rc for _, rc in before) or not sum(rc for _, rc in after):
+        raise ValueError("paired bootstrap of lines without reference characters: CER is undefined")
     rng = random.Random(seed)
 
     def cer(rows: Iterable[tuple[int, int]]) -> float:
@@ -211,9 +234,13 @@ def bootstrap_delta(before: Sequence[tuple[int, int]], after: Sequence[tuple[int
     for _ in range(resamples):
         idx = [rng.randrange(n) for _ in range(n)]
         deltas.append(cer(after[i] for i in idx) - cer(before[i] for i in idx))
-    deltas.sort()
-    lo = deltas[int(0.025 * resamples)]
-    hi = deltas[min(resamples - 1, int(0.975 * resamples))]
+    if any(math.isnan(d) for d in deltas):
+        # a resample drew only lines without reference characters; a sorted list with NaN has no quantiles
+        lo = hi = float("nan")
+    else:
+        deltas.sort()
+        lo = deltas[int(0.025 * resamples)]
+        hi = deltas[min(resamples - 1, int(0.975 * resamples))]
     out = {"delta_cer": point, "ci95": [lo, hi], "resamples": resamples, "seed": seed, "lines": n}
     if clusters is not None:
         if len(clusters) != n:
@@ -232,8 +259,15 @@ def bootstrap_delta(before: Sequence[tuple[int, int]], after: Sequence[tuple[int
                 idx = arrs[k]
                 j = idx[g.integers(0, len(idx), len(idx))]
                 e0 += b[j, 0].sum(); c0 += b[j, 1].sum(); e1 += a[j, 0].sum(); c1 += a[j, 1].sum()
-            ds.append(e1 / c1 - e0 / c0)
-        ds.sort()
-        out.update({"ci95_cluster": [ds[int(0.025 * resamples)], ds[min(resamples - 1, int(0.975 * resamples))]],
-                    "clusters": len(arrs)})
+            ds.append(e1 / c1 - e0 / c0 if c0 and c1 else float("nan"))
+        if any(math.isnan(d) for d in ds):
+            ci = [float("nan"), float("nan")]
+        else:
+            ds.sort()
+            ci = [ds[int(0.025 * resamples)], ds[min(resamples - 1, int(0.975 * resamples))]]
+        out.update({"ci95_cluster": ci, "clusters": len(arrs)})
+        if len(arrs) == n and n > 1:
+            out["cluster_warning"] = "one cluster per line: this is a line-level interval, not a page-level one"
+        elif len(arrs) < MIN_CLUSTERS:
+            out["cluster_warning"] = f"fewer than {MIN_CLUSTERS} clusters ({len(arrs)}): too coarse to carry a claim"
     return out

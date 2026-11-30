@@ -14,6 +14,7 @@ from pathlib import Path
 from wsp.data import load
 from wsp.metrics import per_line_edits, bootstrap_delta, page_of
 from wsp.plant import CORRUPTIONS, OUT
+from wsp.runselect import pick
 
 SC = Path.home() / "atr-cache/wsp/scores"
 SET = Path("data/heldout/blb-eval-hand.jsonl")
@@ -64,20 +65,20 @@ for cid in ORDER:
     row = {"what": CORRUPTIONS[base][0] + (" [unrelated donor]" if cid.endswith("-u") else ""), "heldout_cer": cm["cer"], "damage_pts": 100 * damage, "arms": {}}
     for arm in "ab":
         for model, pat in (("sonnet", f"20261107-planted-{cid}-{arm}-b*-1"), ("fable", f"*-planted-{cid}-{arm}-f1-b*-1")):
-            runs = [r for r in sorted(Path("runs").glob(pat)) if (r / "summary.json").exists()]
-            if runs:
-                row["arms"][f"{arm}-{model}"] = arm_row(runs[-1], cl, cm, damage)
+            run = pick("planted_f1", f"{cid}/{arm}-{model}", pat)      # pinned in docs/controls/planted_runs.json
+            if run:
+                row["arms"][f"{arm}-{model}"] = arm_row(run, cl, cm, damage)
     out["kraken"][cid] = row
 
 # adapter p3: score set, page metrics (vLLM, not repeatable); clean and corrupted readings from docs/controls/planted-adapter.json
 pa = json.loads(Path("docs/controls/planted-adapter.json").read_text()) if Path("docs/controls/planted-adapter.json").exists() else {}
 for arm in "ab":
     for model, pat in (("sonnet", f"20261107-planted-adapter-p3-alpha2-{arm}-b*-1"), ("fable", f"*-planted-adapter-p3-alpha2-{arm}-f1-b*-1")):
-        runs = [r for r in sorted(Path("runs").glob(pat)) if (r / "summary.json").exists()]
-        if not runs:
+        run = pick("planted_f1", f"adapter-p3-alpha2/{arm}-{model}", pat)
+        if run is None:
             continue
-        sm = json.loads((runs[-1] / "summary.json").read_text()); h = sm.get("heldout") or {}
-        out["adapter"][f"{arm}-{model}"] = {"run": runs[-1].name, "passes": sm["used"], "edits": sm["edits"], "kept": sm["kept"],
+        sm = json.loads((run / "summary.json").read_text()); h = sm.get("heldout") or {}
+        out["adapter"][f"{arm}-{model}"] = {"run": run.name, "passes": sm["used"], "edits": sm["edits"], "kept": sm["kept"],
                                             "final_digest": sm["final_digest"], "score_set": h.get("metrics")}
 out["adapter_reference"] = pa.get("p3-alpha2") or pa
 Path("docs/controls/planted_f1.json").write_text(json.dumps(out, indent=1, default=str))

@@ -11,6 +11,7 @@ from pathlib import Path
 
 from wsp.data import load
 from wsp.metrics import per_line_edits, bootstrap_delta, page_of
+from wsp.runselect import pick
 
 MAIN = Path.home() / "Repo/weightspace/runs"
 rows = []
@@ -75,12 +76,11 @@ for nm in ("Hertwig", "Schlussredaktion"):
     add(f"R3 session 2, held-out {nm}", [hb[i] for i in idx], [ha[i] for i in idx], [hk[i] for i in idx], "PHASE3 §3")
 
 # this report: validation sessions, combined-v1 a1 (= a2 = a3) and replay, vs the cached unedited reading
-import glob
 SC = Path.home() / "atr-cache/wsp/scores"
 c = json.loads(next(SC.glob("heldout-bern-eval-*-4836a9f494a9a62c.json")).read_text())
 items = load("data/heldout/bern-eval.jsonl"); before = per_line_edits(c["hyps"], [i["text"] for i in items])
 for att in ("a1", "replay"):
-    r = sorted(glob.glob(f"runs/*val-bern-combined-v1-{att}-*"))[-1]
+    r = pick("validation", f"bern-combined-v1/{att}", f"*val-bern-combined-v1-{att}-*", need_summary=False)   # exactly one run
     fl = [tuple(x) for x in json.load(open(f"{r}/summary.json"))["heldout"]["per_line"]]
     add(f"CONTROLS §3.3 combined-v1 {att}, held-out bern-eval", before, fl, hk, "CONTROLS_REPORT §3.3")
 

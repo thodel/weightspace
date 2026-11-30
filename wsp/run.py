@@ -3,6 +3,7 @@
     python -m wsp.run new --subject models/kraken/<id>.mlmodel --practice data/practice/<set>.jsonl --budget 25
     python -m wsp.run freeze runs/<session>
     python -m wsp.run heldout runs/<session> --set <name>
+    python -m wsp.run reopen runs/<session> --reason "..."     # a frozen run; recorded as a deviation
     python -m wsp.run export runs/<session> --as <id>
 
 Inside the sandbox the programmer does::
@@ -20,23 +21,24 @@ writes ``final.mlmodel`` and the summary.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import shlex
 import shutil
 import subprocess
-import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 from wsp.data import load, sha256_file
-from wsp.session import Session
+from wsp.session import Session, SessionClosed, _log_events, is_frozen, reopen
 
 REPO = Path(__file__).resolve().parent.parent
 RUNS = REPO / "runs"
 HELDOUT = REPO / "data" / "heldout"
 SCORES = Path.home() / "atr-cache" / "wsp" / "scores"
+HELDOUT_CROPS = Path.home() / "atr-cache" / "wsp" / "heldout"
 KURRENT = Path("/mnt/wbkolleg_dh_1/Textrecognition_Training/eval_sets/german-kurrent-xvi-xix-v1")
 #: Adapter held-out sets: frozen trainer draws, scored by the trainer's own evaluate_qlora (PHASE5_PLAN §7.3).
 ADAPTER_HELDOUT = {"kurrent-test": KURRENT / "vlm-pages-test"}
@@ -113,29 +115,91 @@ def _unshare_works() -> bool:
         return False
 
 
+def _venv_python() -> str:
+    return str(Path.home() / "Repo" / "weightspace" / ".venv" / "bin" / "python")
+
+
+def _practice_dirs(practice: str | Path | None) -> set[Path]:
+    """The folders a practice list reads its images from."""
+    if not practice or not Path(practice).exists():
+        return set()
+    return {Path(r["image"]).parent for r in load(practice) if r.get("image")}
+
+
+def hidden_paths(practice: str | Path | None = None) -> list[Path]:
+    """What a program in the sandbox must not be able to read: the held-out line lists of this checkout
+    (the reference texts), the cached held-out readings, the frozen adapter test draws, and every
+    folder of held-out crops. A folder the session's own practice list reads its images from stays
+    visible: ``blb-val-300`` is cut from the same crop folder as ``blb-eval`` (images only; the texts are
+    in the hidden lists). Other checkouts' ``data/heldout`` and other runs' ``readings/heldout_*`` are not
+    covered; ``wsp.sandbox_check`` scans every program for such paths after the fact."""
+    needed = _practice_dirs(practice)
+    crops = sorted(c for c in HELDOUT_CROPS.iterdir() if c.is_dir()) if HELDOUT_CROPS.is_dir() else []
+    return [p for p in [HELDOUT, SCORES, *ADAPTER_HELDOUT.values(), *crops]
+            if not any(p == n or p in n.parents for n in needed)]
+
+
+def _hide_script(paths: list[Path]) -> str:
+    """Shell for the outer namespace: an empty read-only tmpfs over each path, then the command (``"$@"``)
+    in an inner user namespace that maps back to the caller's uid and holds no right to unmount."""
+    mounts = "".join(f"mount -t tmpfs -o ro,size=4k tmpfs {shlex.quote(str(p))} && " for p in paths)
+    return mounts + f'exec unshare -U --map-user={os.getuid()} --map-group={os.getgid()} "$@"'
+
+
+@functools.lru_cache(maxsize=1)
+def _hide_works() -> bool:
+    """Whether this machine gives an unprivileged user a mount namespace (``unshare -Urnm``) and a
+    nested user namespace (``--map-user``, util-linux >= 2.36)."""
+    try:
+        return subprocess.run(["unshare", "-Urnm", "sh", "-c", _hide_script([Path("/tmp")]), "sh", "true"],
+                              capture_output=True, timeout=10).returncode == 0
+    except Exception:
+        return False
+
+
+def sandbox_level(practice: str | Path | None = None) -> dict:
+    """What the sandbox on this machine enforces for a session on ``practice``; written into
+    ``session.json`` by ``new``."""
+    hide = _hide_works()
+    return {"network_cut": hide or _unshare_works(), "heldout_hidden": hide,
+            "hidden": [str(p) for p in hidden_paths(practice) if p.is_dir()] if hide else []}
+
+
 def sandbox_command(run_dir: Path, script: str = "program.py") -> str:
-    venv_py = Path.home() / "Repo" / "weightspace" / ".venv" / "bin" / "python"
-    cuda = ""
-    sj = Path(run_dir) / "session.json"
-    if sj.exists():                                  # a TrOCR session runs in the TrOCR venv, and on card 0 when it says so
-        m = json.loads(sj.read_text())
-        if m.get("engine") == "trocr":
-            venv_py = Path(m["python"])
-            cuda = "0" if str(m.get("device", "cpu")).startswith("cuda") else ""
-    tmp = Path.home() / "atr-cache" / "tmp"
-    if sj.exists() and json.loads(sj.read_text()).get("tmpdir"):
-        tmp = Path(json.loads(sj.read_text())["tmpdir"])
-    env = ["env", "-i", f"PATH=/usr/bin:/bin", f"HOME={run_dir}", f"TMPDIR={tmp}",
+    """The command a program runs under. Enforced: no network (network namespace) and, since 14.11.2026,
+    no held-out data (``hidden_paths`` are empty inside a mount namespace; docs/DESIGN.md §4). A session
+    made with ``restrict_files`` (TrOCR stage 4) is in addition limited to a file allow-list
+    (``wsp/landlock.py``), which also covers the held-out data where no mount namespace is to be had. Not
+    enforced by the sandbox: the pass budget and the run's own record files, which the program's process
+    writes itself; ``wsp.sandbox_check`` scans programs for forwards outside ``measure()`` and for writes
+    to those files. Without namespaces the command falls back to the earlier form and ``new`` records
+    the deviation."""
+    run_dir = Path(run_dir)
+    sj = run_dir / "session.json"
+    m = json.loads(sj.read_text()) if sj.exists() else {}
+    venv_py, cuda = _venv_python(), ""
+    if m.get("engine") == "trocr":                   # a TrOCR session runs in the TrOCR venv, and on card 0 when it says so
+        venv_py = str(m["python"])
+        cuda = "0" if str(m.get("device", "cpu")).startswith("cuda") else ""
+    tmp = Path(m["tmpdir"]) if m.get("tmpdir") else Path.home() / "atr-cache" / "tmp"
+    env = ["env", "-i", "PATH=/usr/bin:/bin", f"HOME={run_dir}", f"TMPDIR={tmp}",
            f"CUDA_VISIBLE_DEVICES={cuda}", "OMP_NUM_THREADS=4", "MKL_NUM_THREADS=4", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "no_proxy=*"]
-    if (Path(run_dir) / "landlock.json").exists():   # the card gate cannot read the watcher's state file from inside the allow-list (the watcher replaces the file, a Landlock rule keeps the old inode): the runner checks the card before it starts the session
-        env.append("WSP_CARD_GATE=outside")
-    # -I ignores PYTHONPATH; the shim puts this checkout's wsp first so a worktree runs its own harness
     lock = ""
-    if (Path(run_dir) / "landlock.json").exists():   # stage 4: a file allow-list (wsp/landlock.py) before the program starts; irreversible from inside
-        lock = f"import json; from wsp import landlock; landlock.restrict(**json.load(open({str(Path(run_dir) / 'landlock.json')!r}))); "
+    if (run_dir / "landlock.json").exists():
+        # the card gate cannot read the watcher's state file from inside the allow-list (the watcher replaces the file,
+        # a Landlock rule keeps the old inode): the runner checks the card before it starts the session
+        env.append("WSP_CARD_GATE=outside")
+        # stage 4: a file allow-list (wsp/landlock.py) before the program starts; irreversible from inside
+        lock = f"import json; from wsp import landlock; landlock.restrict(**json.load(open({str(run_dir / 'landlock.json')!r}))); "
+    # -I ignores PYTHONPATH; the shim puts this checkout's wsp first so a worktree runs its own harness
     shim = f"import sys,runpy; sys.path.insert(0, {str(REPO)!r}); {lock}runpy.run_path({script!r}, run_name='__main__')"
-    cmd = env + (["unshare", "-Un"] if _unshare_works() else []) + [str(venv_py), "-I", "-c", shlex.quote(shim)]
-    return "cd " + str(run_dir) + " && " + " ".join(cmd)
+    if _hide_works():
+        ns = ["unshare", "-Urnm", "sh", "-c", _hide_script([p for p in hidden_paths(m.get("practice")) if p.is_dir()]), "sh"]
+    elif _unshare_works():
+        ns = ["unshare", "-Un"]
+    else:
+        ns = []
+    return "cd " + shlex.quote(str(run_dir)) + " && " + shlex.join(env + ns + [venv_py, "-I", "-c", shim])
 
 
 def new(subject: str, practice: str, budget: int, run_id: str | None = None, seed: int = 20261106,
@@ -158,8 +222,10 @@ def new(subject: str, practice: str, budget: int, run_id: str | None = None, see
             "subject_file_sha256": _file_sha(subj_path), "practice": str(prac_path.resolve()),
             "practice_sha256": sha256_file(prac_path), "practice_lines": len(items), "budget": budget, "seed": seed,
             "min_effect": min_effect, "cluster_rule": cluster_rule,
-            "created": datetime.now(timezone.utc).isoformat(), "unshare": _unshare_works(),
-            "deviations": [] if _unshare_works() else ["unshare -Un not available: network cut by offline variables only"]}
+            "created": datetime.now(timezone.utc).isoformat(), "unshare": _unshare_works(), "sandbox": sandbox_level(prac_path),
+            "deviations": ([] if _unshare_works() or _hide_works() else ["unshare -Un not available: network cut by offline variables only"])
+                          # a session under the file allow-list (restrict_files) cannot open the held-out data either way
+                          + ([] if _hide_works() or restrict_files else ["no mount namespace: held-out data is not hidden from the program"])}
     if _is_trocr(subj_path):
         meta.update({"engine": "trocr", "python": str(Path.home() / "atr-cache" / "trocr" / "venv" / "bin" / "python"), "device": device, "batch": 8,
                      "generation": s.generation})
@@ -188,7 +254,7 @@ def new(subject: str, practice: str, budget: int, run_id: str | None = None, see
     (run_dir / "program.py").write_text(
         '"""The programmer\'s script. Runs inside the sandbox; only the wsp API and numpy."""\n'
         "from wsp.run import open_session\n\ns = open_session('.')\nprint(s.subject.describe()['parameters'], 'parameters;', s.budget_left, 'passes left')\n")
-    (run_dir / "env.txt").write_text(subprocess.run([str(Path.home() / "Repo" / "weightspace" / ".venv" / "bin" / "pip"), "freeze"], capture_output=True, text=True).stdout)
+    (run_dir / "env.txt").write_text(subprocess.run([str(Path(_venv_python()).with_name("pip")), "freeze"], capture_output=True, text=True).stdout)
     print(run_dir)
     print("sandbox:", sandbox_command(run_dir))
     return run_dir
@@ -228,6 +294,13 @@ class RunSession(Session):
             self.subject.save(self.run_dir / f"current{_ext(self.subject)}")
         return kept
 
+    def keep_unmeasured(self, reason: str = "") -> None:
+        """Persisted like any kept state. Until 14.11.2026 a budget-0 edit lived in memory only, and
+        ``python -m wsp.run freeze`` from another process froze the original weights under a summary
+        that counted one kept edit."""
+        super().keep_unmeasured(reason)
+        self.subject.save(self.run_dir / f"current{_ext(self.subject)}")
+
     def revert(self, reason: str = "") -> None:
         if self._replay is not None and self._last_edit is not None:
             self._replayed("revert", reason)
@@ -248,10 +321,14 @@ class RunSession(Session):
 
 def open_session(run_dir: str | Path = ".", device: str = "cpu") -> RunSession:
     run_dir = Path(run_dir).resolve()
+    if is_frozen(run_dir):
+        raise SessionClosed("the run is frozen; `python -m wsp.run reopen <run> --reason ...` reopens it and records a deviation")
     meta = json.loads((run_dir / "session.json").read_text())
     s = _subject(meta["subject"], device=device, meta=meta, run_dir=run_dir)
     if s.digest() != meta["subject_digest"]:
         raise RuntimeError("subject digest differs from session.json; the artefact changed")
+    if sha256_file(meta["practice"]) != meta["practice_sha256"]:
+        raise RuntimeError("practice list differs from the sha256 in session.json; the registered set changed")
     items = load(meta["practice"])
     sess = RunSession(s, items, run_dir, budget=meta["budget"], seed=meta["seed"], practice_id=meta["practice_sha256"],
                       unit=meta.get("unit", "line"), min_effect=meta.get("min_effect", 0.0), cluster_rule=meta.get("cluster_rule", False))
@@ -309,25 +386,67 @@ def score_adapter_on_draw(adapter: Path | None, side: Path, out: Path, chunk: in
             "wsp": {k: v for k, v in own.items() if k != "per_page"}, "per_page": own["per_page"], "keys": keys}
 
 
+def heldout_sets_read(run_dir: Path, summary: dict) -> set[str]:
+    """Every held-out set this run has been scored on, from the summary and from the log, across reopens."""
+    sets = set(summary.get("heldout_by_set") or {})
+    records = [summary] + list(summary.get("heldout_before_reopen") or [])
+    for rec in records:
+        sets |= set(rec.get("heldout_by_set") or {})
+        if rec.get("heldout"):
+            sets.add(rec["heldout"].get("set"))
+    sets |= {r.get("set") for r in summary.get("heldout_reads") or []}
+    sets |= {e.get("set") for e in _log_events(run_dir) if e.get("kind") == "heldout"}
+    return sets - {None}
+
+
+def record_heldout(run_dir: Path, set_name: str, result: dict) -> bool:
+    """Write one held-out score into the run's record; returns whether it is the first on that set.
+
+    The first score per set is the result (``heldout_by_set``; the first set stays the headline
+    ``heldout``). Any later score on a set already read — also one read before a reopen — goes to
+    ``heldout_repeats`` with a deviation: recorded as such, not a result (PROTOCOL §3). Every read is
+    appended to ``heldout_reads`` and to ``log.jsonl`` with its time, set hash and size, so the record
+    shows that a read came after the freeze and how often (until 14.11.2026 the log held no such event)."""
+    run_dir = Path(run_dir)
+    if not is_frozen(run_dir):
+        raise RuntimeError("freeze the session first: a held-out read comes after the freeze")
+    summary_path = run_dir / "summary.json"
+    summary = json.loads(summary_path.read_text())
+    first = set_name not in heldout_sets_read(run_dir, summary)
+    by_set = summary.setdefault("heldout_by_set", {})
+    if summary.get("heldout") is not None and summary["heldout"].get("set") not in by_set:
+        by_set[summary["heldout"]["set"]] = summary["heldout"]          # records written before 07.11.2026
+    if first:
+        by_set[set_name] = result                                       # once per held-out set (PROTOCOL)
+        if summary.get("heldout") is None:
+            summary["heldout"] = result                                 # the first set stays the headline score
+    else:
+        summary.setdefault("heldout_repeats", []).append(result)
+        summary.setdefault("deviations", []).append(f"second held-out evaluation on {set_name}: not a result")
+    read = {"t": time.time(), "set": set_name, "repeat": not first, "set_sha256": result.get("set_sha256"),
+            "n": result.get("lines", result.get("pages")),
+            "final": result.get("final_digest", result.get("final_sha256")),
+            "scored_from_cache": result.get("scored_from_cache")}
+    summary.setdefault("heldout_reads", []).append(read)
+    summary_path.write_text(json.dumps(summary, indent=2))
+    with (run_dir / "log.jsonl").open("a") as fh:
+        fh.write(json.dumps({"t": read["t"], "kind": "heldout", "budget_used": summary.get("used"),
+                             **{k: v for k, v in read.items() if k != "t"}}) + "\n")
+    return first
+
+
 def heldout_adapter(run_dir: Path, set_name: str) -> dict:
     """Score a frozen adapter once on a frozen trainer draw with the trainer's own scorer
     (transformers, greedy, cap 3,072), and with ``wsp.pages`` on the same readings."""
-    summary_path = run_dir / "summary.json"
-    summary = json.loads(summary_path.read_text())
     final = run_dir / "final.adapter"
-    if not final.is_dir():
-        raise RuntimeError("freeze the session first (no final.adapter)")
+    if not final.is_dir() or not is_frozen(run_dir):
+        raise RuntimeError("freeze the session first (no final.adapter, or the run was reopened)")
     t = time.time()
     res = score_adapter_on_draw(final, ADAPTER_HELDOUT[set_name], run_dir / "readings" / f"heldout_{set_name}")
     result = {"set": set_name, **{k: v for k, v in res.items() if k != "keys"},
               "final_sha256": _file_sha(final), "when": datetime.now(timezone.utc).isoformat(),
               "wall_s": round(time.time() - t, 1)}
-    if summary.get("heldout") is None:
-        summary["heldout"] = result
-    else:
-        summary.setdefault("heldout_repeats", []).append(result)
-        summary.setdefault("deviations", []).append(f"second held-out evaluation on {set_name}: not a result")
-    summary_path.write_text(json.dumps(summary, indent=2))
+    record_heldout(run_dir, set_name, result)
     print(f"held-out {set_name}: trainer CER {result['trainer']['cer']:.4f}, at cap {result['trainer']['truncated_at_cap']} "
           f"of {result['pages']}; wsp CER {result['wsp']['cer']:.4f}, truncated {result['wsp']['truncated_cer']:.4f}")
     return result
@@ -339,11 +458,9 @@ def heldout(run_dir: str, set_name: str) -> dict:
     run_dir = Path(run_dir).resolve()
     if set_name in ADAPTER_HELDOUT:
         return heldout_adapter(run_dir, set_name)
-    summary_path = run_dir / "summary.json"
-    summary = json.loads(summary_path.read_text())
     final = next((p for p in (run_dir / "final.mlmodel", run_dir / "final.trocr") if p.exists()), run_dir / "final.mlmodel")
-    if not final.exists():
-        raise RuntimeError("freeze the session first (no final.mlmodel / final.trocr)")
+    if not final.exists() or not is_frozen(run_dir):
+        raise RuntimeError("freeze the session first (no final.mlmodel / final.trocr, or the run was reopened)")
     set_path = HELDOUT / f"{set_name}.jsonl"
     if not set_path.exists():
         raise FileNotFoundError(f"{set_path}: held-out sets are built outside phase 0 (none exist yet)")
@@ -368,17 +485,7 @@ def heldout(run_dir: str, set_name: str) -> dict:
     result = {"set": set_name, "set_sha256": set_sha, "scored_from_cache": bool(cached), "lines": len(items), "metrics": m.as_dict(),
               "per_line": per_line_edits(hyps, refs), "final_digest": s.digest(), "when": datetime.now(timezone.utc).isoformat(),
               "wall_s": round(time.time() - t, 1)}
-    by_set = summary.setdefault("heldout_by_set", {})
-    if summary.get("heldout") is not None and summary["heldout"].get("set") not in by_set:
-        by_set[summary["heldout"]["set"]] = summary["heldout"]          # records written before 07.11.2026
-    if set_name not in by_set:
-        by_set[set_name] = result                                       # once per held-out set (PROTOCOL)
-        if summary.get("heldout") is None:
-            summary["heldout"] = result                                 # the first set stays the headline score
-    else:
-        summary.setdefault("heldout_repeats", []).append(result)
-        summary.setdefault("deviations", []).append(f"second held-out evaluation on {set_name}: not a result")
-    summary_path.write_text(json.dumps(summary, indent=2))
+    record_heldout(run_dir, set_name, result)
     (run_dir / "readings").mkdir(exist_ok=True)
     (run_dir / "readings" / f"heldout_{set_name}.jsonl").write_text(
         "".join(json.dumps({"key": i["key"], "hyp": h, "ref": r}, ensure_ascii=False) + "\n" for i, h, r in zip(items, hyps, refs)))
@@ -460,6 +567,8 @@ def main(argv=None):
     f = sub.add_parser("freeze"); f.add_argument("run")
     h = sub.add_parser("heldout"); h.add_argument("run"); h.add_argument("--set", required=True)
     e = sub.add_parser("export"); e.add_argument("run"); e.add_argument("--as", dest="model_id", required=True)
+    r = sub.add_parser("reopen", help="reopen a frozen run; logged, and a deviation in the next summary")
+    r.add_argument("run"); r.add_argument("--reason", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "new":
         new(a.subject, a.practice, a.budget, a.id, a.seed, a.data_root, a.spool)
@@ -469,6 +578,9 @@ def main(argv=None):
         heldout(a.run, a.set)
     elif a.cmd == "export":
         export(a.run, a.model_id)
+    elif a.cmd == "reopen":
+        reopen(Path(a.run), a.reason)
+        print(f"{a.run}: reopened; the next freeze records the deviation")
 
 
 if __name__ == "__main__":

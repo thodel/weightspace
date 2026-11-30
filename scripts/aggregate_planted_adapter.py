@@ -3,6 +3,7 @@ import glob, json
 from pathlib import Path
 from wsp import plant_adapter as P
 from wsp.metrics import bootstrap_delta
+from wsp.runselect import pick
 
 REPO = Path(__file__).resolve().parent.parent
 B = json.loads((REPO / "docs/baselines/a3-baselines.json").read_text())
@@ -16,8 +17,13 @@ for cid in ("p1-scale3", "p2-zeroB", "p3-alpha2", "p4-randdir", "p5-alpha05", "p
     cor = P.score(P.OUT / cid, H)
     d = (cor["metrics"]["cer"] - clean["metrics"]["cer"]) * 100
     row = {"cid": cid, "corrupted": cor["metrics"], "damage_points": d, "class": "null corruption (below pass noise)" if d < max(NOISE, 3) else "defect", "arms": {}}
-    for run in sorted(glob.glob(str(REPO / f"runs/*planted-adapter-{cid}-*/summary.json"))):
-        s = json.loads(Path(run).read_text()); arm = run.split(f"{cid}-")[1][0]
+    for arm in "abc":
+        # the pinned first-generation run (docs/controls/planted_runs.json), not every folder the glob matches:
+        # the -f1- reruns would overwrite the cell of their arm
+        r = pick("planted_adapter", f"{cid}/{arm}", f"*planted-adapter-{cid}-{arm}-b*", root=REPO / "runs")
+        if r is None:
+            continue
+        s = json.loads((r / "summary.json").read_text())
         h = s["heldout"]; fin = h["metrics"]
         gain = (cor["metrics"]["cer"] - fin["cer"]) * 100
         bd = bootstrap_delta(cor["per_page"], h["per_page"]) if len(h["per_page"]) == len(cor["per_page"]) else None

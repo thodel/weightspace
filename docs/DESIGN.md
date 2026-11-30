@@ -62,7 +62,7 @@ Session(subject, practice_set, budget=25, seed=…)
 `runs/<session>/log.jsonl`, one JSON object per event:
 `{"t": …, "kind": "hypothesis|edit|pass|decision|note", "budget_used": n, …}`.
 A pass records the full metrics; a decision records `kept: bool` and the
-metric delta it was based on. `freeze()` writes `diff.safetensors` (sparse:
+metric delta it was based on. `freeze()` writes `diff.json` (sparse:
 names, indices, values against the starting digest, like the published
 Exp-8 diffs) and `summary.json`. The budget counter is in-process **and** in a
 file in the run folder, so a restarted sandbox cannot forget it.
@@ -77,6 +77,30 @@ and only two paths visible: the run folder and the read-only `models/` and
 `data/practice/` trees. Held-out data is **not mounted** in the sandbox;
 `wsp.heldout` scores a frozen artefact from outside, once, and writes the
 number into `summary.json` with the held-out set's identity hash.
+
+**What was built, as of 14.11.2026** (docs/AUDIT_2026-11-14.md B3). The paragraph
+above is the design; the sandbox never restricted the file system to two paths,
+and until this date it did not hide held-out data at all (a user and a network
+namespace only). `wsp.run.sandbox_command` now runs the program in a mount
+namespace in which the paths of `wsp.run.hidden_paths` are empty read-only
+directories: `data/heldout/` of the checkout, the held-out crop folders and
+cached held-out readings under `~/atr-cache/wsp/`, and the adapter test draw (a
+crop folder the session's own practice list reads from stays visible). The
+program runs under the caller's uid in an inner user namespace and cannot
+unmount them. Everything else on the machine stays readable, and the run folder
+stays writable, so the budget counter and the log are protected by the session
+API and by `python -m wsp.sandbox_check` after the fact, not by the sandbox
+(PROTOCOL.md §3). The held-out score is computed by `python -m wsp.run heldout`
+from outside.
+
+Since TrOCR stage 4 a session made with `restrict_files` also starts under a
+Landlock allow-list (`wsp/landlock.py`: interpreter, `wsp/`, subject, practice
+list and images, its run folder; donors only for arms that have them). That is
+the two-path design above for those sessions, and it needs no mount namespace.
+The mount namespace is the layer for all other sessions (kraken, adapters);
+where a machine refuses it, `session.json` says so and only the allow-list
+sessions have their held-out data hidden. Both layers in one command are tested
+on h1 (merge of 29.11.2026).
 
 GPU: the subject chooses the device; on asteraix `CUDA_VISIBLE_DEVICES=0` is
 set by the runner and never card 1.

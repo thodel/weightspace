@@ -29,6 +29,9 @@ class LoraSubject(Subject):
 
         self.dir = Path(adapter_dir)
         self.config = json.loads((self.dir / "adapter_config.json").read_text())
+        if self.config.get("use_rslora") or self.config.get("use_dora"):
+            # ``scale`` and ``delta`` below assume peft's plain alpha / r; rsLoRA scales by alpha / sqrt(r)
+            raise ValueError("rsLoRA and DoRA adapters are not supported: the update is not (alpha / r)·B·A")
         self._state = {k: v.astype(np.float32) for k, v in load_file(str(self.dir / "adapter_model.safetensors")).items()}
         self._dtypes = {k: v.dtype for k, v in load_file(str(self.dir / "adapter_model.safetensors")).items()}
         self._forward = forward
@@ -54,7 +57,7 @@ class LoraSubject(Subject):
 
     @property
     def scale(self) -> float:
-        """peft's ``lora_alpha / r`` (no rsLoRA here; refused in ``describe`` if set)."""
+        """peft's ``lora_alpha / r`` (no rsLoRA here; refused when the adapter is loaded)."""
         return float(self.config["lora_alpha"]) / float(self.config["r"])
 
     def modules(self) -> list[str]:

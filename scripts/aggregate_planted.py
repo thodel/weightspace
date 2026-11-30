@@ -5,6 +5,7 @@ from pathlib import Path
 from wsp.data import load
 from wsp.metrics import score, per_line_edits, bootstrap_delta, page_of
 from wsp.plant import CORRUPTIONS, OUT
+from wsp.runselect import pick
 
 SC = Path.home() / "atr-cache/wsp/scores"
 SET = Path("data/heldout/blb-eval-hand.jsonl")
@@ -30,10 +31,12 @@ for cid in ORDER:
     row = {"what": CORRUPTIONS[base][0] + (" [unrelated donor]" if cid.endswith("-u") else ""), "practice_cer": prac["cer"], "heldout_cer": cm["cer"], "damage_pts": 100 * damage,
            "damage_ci95_pts": [100 * x for x in d["ci95"]], "damage_ci95_pages_pts": [100 * x for x in d["ci95_cluster"]], "arms": {}}
     for arm in "abcd":
-        runs = sorted(Path("runs").glob(f"*planted-{cid}-{arm}-*"))
-        if not runs:
+        # the pinned run of the first generation (docs/controls/planted_runs.json); never "the last match":
+        # the Fable reruns (-f1-) match the same glob and sort after the Sonnet runs
+        r = pick("planted", f"{cid}/{arm}", f"*planted-{cid}-{arm}-b*")
+        if r is None:
             continue
-        r = runs[-1]; sm = json.loads((r / "summary.json").read_text()); h = sm.get("heldout")
+        sm = json.loads((r / "summary.json").read_text()); h = sm.get("heldout")
         a = {"run": r.name, "passes": sm["used"], "edits": sm["edits"], "kept": sm["kept"], "practice_before": prac["cer"],
              "practice_last_pass": sm["last_pass"]["cer"] if sm["last_pass"] else None, "final_digest": sm["final_digest"]}
         if h:

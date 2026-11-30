@@ -43,7 +43,7 @@ def sparse_diff(before: dict[str, np.ndarray], after: dict[str, np.ndarray]) -> 
         y = after.get(name)
         if y is None or y.shape != x.shape:
             continue
-        mask = y != x
+        mask = (y != x) | (np.signbit(y) != np.signbit(x))     # 0.0 -> -0.0 changes the digest too
         if mask.any():
             idx = np.flatnonzero(mask)
             diff[name] = {"shape": list(x.shape), "index": idx.tolist(),
