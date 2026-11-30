@@ -126,6 +126,8 @@ Stated bases contradicted by the weights:
 
 The other 22 models are singletons: trained from scratch, or from a base that is not served.
 
+*Correction, 30.11.2026 (fact-check of the manuscript, `paper/factcheck_draft4.md`): the table above lists 24 models in seven lineages (8, 3, 3, 2, 3, 3, 2), which leaves 19 singletons, not 22; `docs/family/weights.json` (`lineages`) has 19 of size 1.*
+
 ### RQ1 — nothing trained stays identical; what is identical is dead
 
 - Between unrelated models, no live parameter is identical. Within every lineage of every group, the only

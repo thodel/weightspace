@@ -2,7 +2,7 @@
 
 State: 30 November 2026.
 
-- **Draft:** draft 3 of `manuscript.md`, about 22,900 words in the main text, 5 `[TODO]`; build with `./build.sh`. Draft 1 is `manuscript_v1_draft.md`.
+- **Draft:** draft 4 of `manuscript.md` (30 Nov, after audit phase 4), about 28,500 words in the file, 15 `[TODO]`; build with `./build.sh` (needs pandoc 2.11 or later; this server has 2.9). Draft 1 is `manuscript_v1_draft.md`. What changed is in the last update of this file; the record of the check is `factcheck_draft4.md`.
 - **Fact-check:** a second-instance fact-check of draft 3 (`factcheck_draft3.md`, 10 November) found five main problems, all fixed in `24d2102`:
   - page intervals in Table 10;
   - the RQ2 sentence on retraining;
@@ -88,8 +88,8 @@ Draft 3 adds the experiments the internal review (`review/internal_review_2026-1
 No TeX and no SVG converter are installed on this server, so figures stay as SVG links in the Word
 build; convert them (`rsvg-convert`) on a machine that has the tools, or let `build.sh` do it there.
 
-## Open TODO markers (11)
-Authors; BLB and archival signatures; the 5,441 versus 5,243 line count (trainer to answer); "many public models use the default setup" (now supported by the survey, wording to adjust); data and code availability (three places); AI statement confirmation; competing interests; funding; acknowledgements. Resolved in draft 3: the 9.55 % duplicate (two different line sets, 9.554 % and 9.551 %, coincidence), zoo survey, blank bias relative form, positive control, validation-based practice.
+## Open TODO markers (15)
+For the authors (10): authors; holding institutions and archival signatures; data and code availability (three places: repository, the four unpublished model files, the two datasets); the AI statement (two: personal check of the numbers, wording and journal policy); competing interests; funding; acknowledgements. Numbers to recompute on asteraix (5, see the last update): blank bias on shared rows for the five seed runs (6.3) and for seven survey pairs (6.4); the probes and the atlas with the corrected alignment (6.7); the abbreviation counts of the incunabula candidates on 2,614 lines (7.10); the clean and the corrupted adapter on 61 pages (9.3). Resolved in draft 3: the 9.55 % duplicate (two different line sets, 9.554 % and 9.551 %, coincidence), zoo survey, blank bias relative form, positive control, validation-based practice.
 
 ## Update 11 Nov 2026 (CET)
 
@@ -123,4 +123,25 @@ The analysis code behind four statements of the manuscript was corrected (docs/A
 - **Seed null (6.x and conclusion point 1):** do not cite "3 and 2 of 10 seed pairs (chance)"; the criteria (a) and (b) are 7 and 8 of 10 in the other orientation. The sizes carry the result (norm ratio 0.99–1.00 against 1.23; bias change −0.02 to +0.03 against −0.73 to −0.77). "+0.53 to +0.55" for the relative blank bias of the five runs is the all-rows figure; the shared-row figure is open (for `hertwig-v2` it is +0.538 against +0.520).
 - **9.x, adapter: "a logit-lens reading names directions that lower the end-of-turn token":** the sign is arbitrary. Say that the end-of-turn token loads strongly on these directions; the edits (removing or scaling a direction) are unaffected.
 - Not affected: every CER, interval, keep decision and held-out read. The output-geometry figure (if used) has two redrawn classes (docs/viz/README.md, correction of 30 Nov); the TrOCR C0 token column is not cited in the manuscript.
+
+## Update 30 Nov 2026 (CET), third: draft 4 (audit phase 4)
+
+Draft 4 carries out phase 4 of `docs/AUDIT_2026-11-14.md`. The two updates above ("manuscript not yet changed", "manuscript not changed") are now applied to the text.
+
+- **Contradictions removed (E3):** controls "open" in 3.2; page resampling "has not been done" in 7.1; "absence of a kept edit" in 7.6; "retraining was not run" in A.1; the freezability result of 9.1 is now reported in 7.10 and limited to the one model it rests on.
+- **Superseded numbers (E4, A1, C2, C4, C7, C3):** the zoo counts; Reichenau totals on 2,614 lines in 7.10 (4.72 against 4.74 percent; the second candidate no longer reads its own collection worse, and its small loss of abbreviation signs is open); blank bias on shared rows in 6.3 and 6.4 (0.40 to 0.59 for three in-house pairs; confirmed for 7 of 14 survey pairs); the seed-pair counts replaced by the sizes; 11 of 12 pairs without the Arabic-script ones; the adapter's directions without a sign; 0.531 on 61 pages.
+- **Disclosures (E7, B3, D5):** preregistrations of the first two sessions in the same commit as their results, and two records of Session 2's expectations; the held-out files were not hidden from the sandbox in the kraken and adapter sessions (scan of 305 programs); the rule list was written by the session that planted the defects; training-side practice lines in the positive control; the sibling donor trained on 216 of 513 validation lines; 9 of 10 documents of the Fraktur ground-truth set also supply practice lines; the 134-page adapter subset; the reruns of Session 2 ran in rounds, one first attempt was set aside, and the readings named the interpolation; held-out reuse counts in Section 10; Appendix B has 15 more rows.
+- **Results folded in (E6):** v3 through the serving path (7.10); everything else of E6 was already in the text by 30 Nov. The Reichenau finding (39 of 59 validation pages identical to training pages) is still only in `docs/RESULTS.md` R4; it belongs in Appendix A if the data findings stay in this article.
+- **Fact-check (step 6):** the sections never checked were read against the reports by five separate instances; about 150 findings, all applied or listed as open in `factcheck_draft4.md`. Larger ones: Table 3 mixed two definitions in its Kurrent row; "22 singletons" is 19; the sweep of 7.2 ran after Session 1; GPT's repair of the diffuse noise was not an interpolation; Gemini and GPT kept blends in which the sibling outweighs the parent; two of 13 TrOCR models have another decoder configuration; the decoder moves five to seven times more than the encoder.
+- **Abstract and conclusion rewritten:** the abstract is about 490 words (was about 760), the conclusion three paragraphs. RQ2, 9.1, 9.2 and 10 are corrected in place, not rewritten.
+- **Front matter, figures, references:** "Draft 4 of 30 November 2026"; Figures 1 to 6 are cited in the text; four entries of `references.bib` corrected by hand (a re-export from the reference manager would undo this: Chagué; the publisher of `terras_inviting_2021`; `howpublished` in three `@misc` entries).
+
+**Not done, and why:**
+
+- **Length (audit step 7, decision 4):** the text is not cut. With the disclosures it grew to about 28,500 words. Cut to about 7,000, or split off the data findings and the harness report: to decide.
+- **Title:** still "on a family of kraken models"; to decide.
+- **Five recomputations on asteraix** (list under "Open TODO markers"). The run order is in `docs/AUDIT_2026-11-14.md`, phases 1 and 3.
+- **The author-side TODOs** (10).
+- **Before submission:** recheck the novelty claim of 5.4 against the databases the search could not reach; read `amirgaliyev_comparative_2026` in full; check two bibliography entries against their sources (`factcheck_draft4.md`, section E).
+- The edits of this pass have not been read by a second instance.
 
