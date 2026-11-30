@@ -70,3 +70,27 @@ Qualifying makes a candidate *eligible*, nothing more: nothing is registered, up
 fell to −0.40 (`schluss-conf-300`, page interval includes 0), and on `bern-val` it costs +0.82 on the Hertwig lines for −1.10 on
 the Schlussredaktion lines (`docs/family/ood-confirm-bern-hertwig-v2-from-catmus_medieval.json`): a one-for-one trade, which fails
 rule 2's margin. No candidate, so `schluss-heldout` and `bern-eval-hertwig` stay unread.
+
+---
+
+## Note of 30.11.2026 (added after the fact; the text above is unchanged)
+
+docs/AUDIT_2026-11-14.md A2. Two statements above are not accurate for the own-material set, `blb-eval-hand-b`:
+
+- "**before any held-out line below was read** by any model in this study" and "none read before" hold for
+  `federal-minutes-heldout` and `basel-grundbuch-heldout`. They do not hold for `blb-eval-hand-b`. It was the held-out side
+  of the global-interpolation control of 7 November (docs/CONTROLS_REPORT.md §7, `docs/controls/global_interp.json`, commit
+  `98d2563`, one day before this pre-registration), which read it with `C_0` moved to the parent alone at several strengths.
+  The two candidates here are among those states: A (`C_0` half-way) was +0.05 points on it, B (`C_0` transplanted) +0.11.
+  (The set is the family-2 held-out set for studies that practise on `blb-val-300`.)
+- So the own-material criterion (rule 2: upper end of the page interval at most +0.5) was fixed with both candidates'
+  own-material results already on record, and both met it there. The held-out read of 8 November repeated those numbers
+  (+0.05 [−0.02, +0.13] and +0.11 [−0.01, +0.25]).
+
+The decision does not depend on it: neither candidate qualifies, on rule 1 (the federal minutes), whose set was unread. What
+changes is the description: this pre-registration preceded every read of the two out-of-domain sets, not of the own-material
+set.
+
+On the statistic: "page = `page_<id>` in the key for the federal minutes" gives 533 clusters for 545 lines, because that
+source stores one line per page image. The interval is the pre-registered one and stays the basis of the decision; it is
+close to a line-level interval. Clustered by source document (30 clusters) it has not been computed yet.

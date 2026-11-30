@@ -8,6 +8,10 @@ Rule and sets: ``runs/20261107-latin_incunabula-exchange-2/preregistration.md`` 
 ``runs/20261108-latin_incunabula-exchange-3/preregistration.md`` (R12, plan ``latin_incunabula-v3``: minimum
 effects, page-clustered intervals). Every interval comes in two kinds: line level (``ci95``) and page-clustered
 (``ci95_cluster`` / ``ci95_share_cluster``, pages = ``wsp.metrics.page_of`` of the line key).
+
+The plans ending in ``-unique`` are the erratum of docs/AUDIT_2026-11-14.md A1: the same stored readings,
+re-aggregated on ``reichenau-heldout-unique`` (every line once; the list the sessions were scored on holds
+42 of its 58 pages twice). Same rule, same candidates, no new read of any model.
 """
 from __future__ import annotations
 
@@ -39,11 +43,37 @@ PLANS = {
         "rule": "r12",
     },
 }
+# The erratum plans: as above, with the own-material readings re-aggregated on the list without duplicates.
+for _name in ("latin_incunabula", "latin_incunabula-v3"):
+    PLANS[f"{_name}-unique"] = {**PLANS[_name], "lines": {"reichenau-heldout": "data/heldout/reichenau-heldout-unique.jsonl"}}
 
 
 def _read(path: Path):
     rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
     return [r["key"] for r in rows], [r["hyp"] for r in rows], [r["ref"] for r in rows]
+
+
+def on_list(keys, hb, hc, refs, list_path: Path):
+    """Stored readings of a set, re-aggregated on a list of the same lines without repeats (a subset of the
+    scored list: same keys, same references). Each line of the list takes its first reading; a key read
+    twice must have been read the same way both times, by both models, or this is not a re-aggregation."""
+    first: dict[str, int] = {}
+    for i, k in enumerate(keys):
+        j = first.setdefault(k, i)
+        if j != i and (hb[i], hc[i], refs[i]) != (hb[j], hc[j], refs[j]):
+            raise SystemExit(f"{k}: read twice with different results; the readings cannot be re-aggregated on {list_path}")
+    rows = [json.loads(l) for l in Path(list_path).read_text(encoding="utf-8").splitlines() if l.strip()]
+    want = [r["key"] for r in rows]
+    if len(set(want)) != len(want):
+        raise SystemExit(f"{list_path} lists a line twice")
+    missing = [k for k in want if k not in first]
+    if missing:
+        raise SystemExit(f"{list_path}: {len(missing)} lines have no stored reading (first: {missing[0]})")
+    idx = [first[k] for k in want]
+    wrong = [r["key"] for r, i in zip(rows, idx) if r["text"] != refs[i]]
+    if wrong:
+        raise SystemExit(f"{list_path}: {len(wrong)} references differ from the ones the readings were scored against (first: {wrong[0]})")
+    return [keys[i] for i in idx], [hb[i] for i in idx], [hc[i] for i in idx], [refs[i] for i in idx]
 
 
 def _strata(parquet: Path) -> dict[str, str]:
@@ -73,6 +103,8 @@ def run(name: str) -> dict:
             kc, hc, rc = _read(REPO / run_dir / "readings" / f"heldout_{s}.jsonl")
             if kb != kc or rb != rc:
                 raise SystemExit(f"{cid} {s}: readings are not on the same lines")
+            if s in plan.get("lines", {}):
+                kb, hb, hc, rb = on_list(kb, hb, hc, rb, REPO / plan["lines"][s])
             res[s] = compare(kb, hb, hc, rb)
             if s in plan["strata"]:
                 st = _strata(plan["strata"][s])
@@ -153,6 +185,9 @@ def render(res: dict) -> str:
                              f"({b['errors_before']}→{b['errors_after']})")
             L.append(f"| {cid} | {scope} ({r['lines']} lines) | " + " | ".join(cells) + " |")
     L += ["", f"**Choice by the pre-registered rule:** {res['choice'] or 'none'}."]
+    for s, lst in (plan.get("lines") or {}).items():
+        L += ["", f"Erratum (docs/AUDIT_2026-11-14.md A1): the stored readings of `{s}` are re-aggregated on `{lst}`, every line once. "
+                  f"No model was read again. The table with the duplicated rows is `candidates-{res.get('name', '').replace('-unique', '')}.md`."]
     return "\n".join(L) + "\n"
 
 
@@ -160,6 +195,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="wsp.candidates"); ap.add_argument("name", choices=list(PLANS))
     a = ap.parse_args(argv)
     res = run(a.name)
+    res["name"] = a.name
     out = REPO / "docs" / "family" / f"candidates-{a.name}.json"
     out.write_text(json.dumps(res, indent=1, default=float))
     md = render(res); (out.with_suffix(".md")).write_text(md)

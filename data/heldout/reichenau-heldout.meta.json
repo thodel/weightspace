@@ -27,5 +27,7 @@
     "licence": "CC BY-SA 4.0",
     "upstream": "https://doi.org/10.5281/zenodo.11046062",
     "upstream_owner": "Badische Landesbibliothek"
-  }
+  },
+  "superseded_by": "reichenau-heldout-unique",
+  "superseded_note": "1760 of 4374 rows repeat a line: 42 of 58 pages are in the source under two document ids. Kept unchanged because the sessions of 7 and 8 November 2026 were scored on it (docs/AUDIT_2026-11-14.md A1); new scores use the unique list."
 }

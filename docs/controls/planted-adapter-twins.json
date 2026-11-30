@@ -1,0 +1,180 @@
+{
+ "score_set": "kurrent-val-holdout-64",
+ "without": [
+  "006295_114263_0001_4179103",
+  "013881_084699_0009_3527412",
+  "016113_114252_0001_4179080"
+ ],
+ "runs": {
+  "20261107-planted-adapter-p1-scale3-c-b4-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.5292523419548695
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.543473632990694
+   }
+  },
+  "20261107-planted-adapter-p2-zeroB-c-b4-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.5310640428916514
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.5452679277416216
+   }
+  },
+  "20261107-planted-adapter-p3-alpha2-a-b6-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.5171154186060213
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.5309135697342011
+   }
+  },
+  "20261107-planted-adapter-p3-alpha2-b-b0-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.5171154186060213
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.5309135697342011
+   }
+  },
+  "20261107-planted-adapter-p3-alpha2-c-b4-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.5171154186060213
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.5309135697342011
+   }
+  },
+  "20261107-planted-adapter-p6-scale3-late-c-b4-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.7483061332704884
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.7696460069338849
+   }
+  },
+  "20261111-planted-adapter-p3-alpha2-a-f1-b6-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.5171154186060213
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.5309135697342011
+   }
+  },
+  "20261111-planted-adapter-p3-alpha2-b-f1-b0-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.5171154186060213
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.5309135697342011
+   }
+  },
+  "20261113-planted-adapter-p3-alpha2-a-f1-b6-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.5171154186060213
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.5309135697342011
+   }
+  },
+  "20261113-planted-adapter-p3-alpha2-b-f1-b0-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.5171154186060213
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.5309135697342011
+   }
+  },
+  "20261126-planted-adapter-p3-alpha2-a-g1-b6-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.5171154186060213
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.5309135697342011
+   }
+  },
+  "20261126-planted-adapter-p3-alpha2-a-o1-b6-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.5171154186060213
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.5309135697342011
+   }
+  },
+  "20261126-planted-adapter-p3-alpha2-b-g1-b0-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.5171154186060213
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.5309135697342011
+   }
+  },
+  "20261126-planted-adapter-p3-alpha2-b-o1-b0-1": {
+   "as_scored": {
+    "pages": 64,
+    "chars": 67892,
+    "cer": 0.5171154186060213
+   },
+   "without_twins": {
+    "pages": 61,
+    "chars": 65764,
+    "cer": 0.5309135697342011
+   }
+  }
+ },
+ "adapters_from_score_cache": {},
+ "note": "clean and corrupted adapters: their per-page counts are in ~/atr-cache/wsp/scores, not in the repository; run this where they are"
+}

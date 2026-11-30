@@ -1,0 +1,24 @@
+{
+ "heldout_lines": 2614,
+ "heldout_pages": 58,
+ "practice_conf_pages": 58,
+ "shared_pages": 0,
+ "shared_line_keys": 0,
+ "shared_line_crops_sha256": 0,
+ "duplicates": [],
+ "duplicates_in_source_list": [
+  {
+   "kind": "duplicate_keys",
+   "n": 1760,
+   "rows": 1760,
+   "examples": [
+    "reichenau-inkunabeln/7474186/line_1687095797447_11287",
+    "reichenau-inkunabeln/7474186/region_1687095310571_10950_tl_1",
+    "reichenau-inkunabeln/7474186/region_1687095310571_10950_tl_10",
+    "reichenau-inkunabeln/7474186/region_1687095310571_10950_tl_11",
+    "reichenau-inkunabeln/7474186/region_1687095310571_10950_tl_12"
+   ]
+  }
+ ],
+ "checked": "page ids, line keys and line-crop sha256 against reichenau-val-300 and reichenau-val-conf-300, from the committed lists; the page-level image comparison of reichenau-heldout.audit.json holds for a subset of its lines"
+}

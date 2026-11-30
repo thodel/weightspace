@@ -25,6 +25,8 @@ two of the three shams.
   - peft LoRA, r 64, α 128, 128 language-tower modules;
   - only the adapter's work copy in the run folder was edited.
 - **Practice:** `data/practice/kurrent-val-64.jsonl`, 64 val pages, sha256 `2cc5278e…`.
+  *Note, 30.11.2026:* one of these pages has a note to the transcribers as its reference, not a transcription
+  (docs/PHASE5_REPORT.md §1, docs/AUDIT_2026-11-14.md A3); sessions from now on use `kurrent-val-63`.
   C0 reads CER 0.4515, `truncated_cer` 0.2564, 9 pages at the cap.
 - **Held-out:** `kurrent-test`, 733 pages from 70 documents (`c56698a7…`), scored once after
   freeze with `wsp.run heldout`.

@@ -1,0 +1,23 @@
+{
+  "set": "kurrent-val-holdout-61",
+  "source": "data/practice/kurrent-val-holdout-64.jsonl",
+  "source_sha256": "6300181905a39a800e7227494ad621236e6b17ed10a2b912ba47cb0c440fa886",
+  "n": 61,
+  "seed": 20261108,
+  "docs": 53,
+  "sha256": "c7a53f1faf15103766e30c2dfc9f916ced921ae8c6698db884a8365da26bc06f",
+  "role": "A3 score set only; never practice; test side untouched",
+  "excluded": [
+    "006295_114263_0001_4179103",
+    "013881_084699_0009_3527412",
+    "016113_114252_0001_4179080"
+  ],
+  "selection": "kurrent-val-holdout-64 minus the pages whose reference text is that of a kurrent-val-64 page (scripts/kurrent_twins.py)",
+  "disjoint_from": "kurrent-val-64 (page keys and reference texts; pixels not compared, the list carries no image hashes)",
+  "ref_chars_median": 425,
+  "provenance": {
+    "dataset": "german-kurrent-xvi-xix-v1 evaluation set (validation pages)",
+    "visibility": "not public",
+    "licence": "in-house compilation; not redistributed beyond the lines here"
+  }
+}
