@@ -223,11 +223,23 @@ edit −2.06 [−2.86, −1.31], arm I −7.36 [−9.19, −5.47]. **Gate 4 not 
 
 ## R19 — TrOCR stage 5: retraining beats interpolation { #r19 }
 
-Discovery half only. Continued training on the 1,194 practice lines: A −5.45 [−6.22, −4.66], B −5.53
+Continued training on the 1,194 practice lines: A −5.45 [−6.22, −4.66], B −5.53
 [−6.77, −4.35]; one epoch on the whole BLB train side: A −9.38, B −11.28; all beat arm I and every
 programmer. An average with six same-recipe siblings reaches about 60 % of arm I (A −2.40). On these
 models weight-space programming is beaten by retraining on the practice material at every setting run.
+These numbers are from the discovery half.
+
+**Confirmation half**, 12 objects, 1,125 lines, one read per model:
+
+| subject | arm I | C4-big (picked by the rule) | C4-big vs arm I |
+|---|---|---|---|
+| A (28 Nov) | −3.57 [−4.40, −2.72] | −10.00 [−11.36, −8.51] | −6.43 [−7.76, −5.03] |
+| B (29 Nov) | −7.36 [−9.19, −5.47] (stage 4) | −15.87 [−18.75, −12.89] | −8.51 [−9.93, −6.97] |
+
+Arm I and the class "beats" replicate on both subjects. B's half is used a second time: it had already
+seen the stage-4 edit and arm I. No further read of either half is planned.
 [Journal](journal/2026-11-26-b-trocr-stage5.md).
+
 ## Controls
 
 - **C2 average, C5 sham, global interpolation:** R7, R8.
