@@ -321,7 +321,7 @@ Important about the test: the observations were *formulated on six in-house pair
 ![Parent-child pairs: which stack moved, and the blank bias](zoo/figures/zoo-pairs.svg#only-light)
 ![Parent-child pairs: which stack moved, and the blank bias](zoo/figures/zoo-pairs-dark.svg#only-dark)
 
-*Figure 4. Pooled relative L2 by stack (left) and the change of the blank bias, raw and relative to the other biases (right).*
+*Figure 4. Pooled relative L2 by stack (left) and the change of the blank bias, raw and relative to the other biases (right). The relative value drawn is the one over all rows of each model; see the correction under T6 (30.11.2026).*
 
 ### T5. Observation 1 — rows of rare characters (proxy: characters outside basic Latin letters, digits, space and ASCII punctuation)
 
@@ -334,8 +334,8 @@ Important about the test: the observations were *formulated on six in-house pair
 | `tridis_v2` → `textualis_inzigkofen` | 199 | 125 | 186 | 1.02 / 1.06 | -0.80 / +0.04 | 0.10 / 0.17 | 14 of 27 / 0.73 | ✓✓✗✗ |
 | `catmus_print_large` → `french_vietnamese` | 145 | 142 | 133 | 1.09 / 1.19 | -0.20 / -0.02 | 0.17 / 0.38 | 10 of 22 / 0.66 | ✓✓✗✗ |
 | `catmus_print_large` → `latin_incunabula` | 51 | 15 | 32 | 0.85 / 1.17 | -0.06 / -0.02 | 0.71 / 0.45 | 6 of 12 / 0.42 | ✗✓✓✓ |
-| `openiti_arabic_print` → `openiti_persian_print` | 125 | 125 | 74 | 1.52 / 1.64 | -0.06 / +0.14 | 0.63 / 0.73 | 6 of 19 / 0.64 | ✓✓✗✗ |
-| `openiti_arabic_print` → `openiti_ottoman_print` | 125 | 125 | 78 | 1.56 / 1.72 | -0.07 / -0.31 | 0.70 / 0.83 | 8 of 19 / 0.64 | ✓✓✗✗ |
+| `openiti_arabic_print` → `openiti_persian_print` † | 125 | 125 | 74 | 1.52 / 1.64 | -0.06 / +0.14 | 0.63 / 0.73 | 6 of 19 / 0.64 | ✓✓✗✗ |
+| `openiti_arabic_print` → `openiti_ottoman_print` † | 125 | 125 | 78 | 1.56 / 1.72 | -0.07 / -0.31 | 0.70 / 0.83 | 8 of 19 / 0.64 | ✓✓✗✗ |
 | `bohemian_19th` → `german-xix-v1` | 61 | 46 | 45 | 1.06 / 0.88 | -2.02 / +0.05 | 0.54 / 0.39 | 13 of 13 / 0.45 | ✓✓✓✓ |
 | `cursive_inzigkofen` → `bern-hertwig-v1` | 188 | 181 | 182 | 1.15 / 0.97 | -0.41 / +0.03 | 0.27 / 0.16 | 26 of 26 / 0.72 | ✓✓✓✓ |
 | `cursive_inzigkofen` → `bern-hertwig-v2` | 188 | 182 | 179 | 1.23 / 1.03 | -0.72 / +0.01 | 0.40 / 0.26 | 26 of 26 / 0.72 | ✓✓✓✓ |
@@ -348,32 +348,36 @@ Important about the test: the observations were *formulated on six in-house pair
 
 Tally over the 14 documented pairs with related weights: (a) 13, (b) 14, (c) 7, (d) 9; all four in 5. Zoo pairs only (7): all four in 1.
 
+† Arabic-script codec, read with the Latin proxy, which is inverted here: the codec's own letters count as special and its few Latin letters as common. The row is the reading as first reported; `wsp.zoo` now takes the proxy from the codec's script, and the row changes when the survey is run again. Without these 2 documented pair(s), over the 12 with a Latin codec: (a) 11, (b) 12, (c) 7, (d) 9; all four in 5. Zoo pairs only (5): all four in 1.
+
 The companion claim — the ten frequent letters have the smallest row norms — can be read on every model without a pair: mean norm of the ten frequent rows over the mean of all other rows is below 1 in 40 of 43 models (median 0.56; zoo only 30 of 33, median 0.61); at least five of the ten weakest non-blank rows are frequent letters in 29 of 43. 4 models (non-Latin codecs) lack one of the ten letters and are not counted.
 
 ### T6. Observation 2 — the blank bias
 
-Δ raw = change of `bias[blank]`; Δ rel = change of (`bias[blank]` − mean of the other biases); `Δ mean other` = change of the mean of the other biases.
+Δ raw = change of `bias[blank]`; Δ rel = change of (`bias[blank]` − mean of the other biases); `Δ mean other` = change of the mean of the other biases. **Shared rows**: the mean is taken over the characters both codecs have, the same rows on both sides. **All rows**: over every row of each model, the figure this table gave before 30.11.2026; where the child's codec grew, the biases of its new rows enter one side only.
 
-| pair | Δ raw | Δ mean other | Δ rel | blank row, relative L2 |
-|---|---:|---:|---:|---:|
-| `catmus_medieval` → `bastarda_inzigkofen` | +0.210 | -0.523 | +0.734 | 0.52 |
-| `catmus_medieval` → `cursive_inzigkofen` | +0.241 | -0.604 | +0.845 | 0.50 |
-| `tridis_v2` → `textualis_inzigkofen` | +0.151 | -0.478 | +0.629 | 0.21 |
-| `catmus_print_large` → `french_vietnamese` | -0.009 | -0.114 | +0.105 | 0.34 |
-| `catmus_print_large` → `latin_incunabula` | +0.116 | -0.190 | +0.305 | 0.52 |
-| `openiti_arabic_print` → `openiti_persian_print` | +0.263 | +0.053 | +0.210 | 0.64 |
-| `openiti_arabic_print` → `openiti_ottoman_print` | +0.228 | -0.100 | +0.328 | 0.78 |
-| `bohemian_19th` → `german-xix-v1` | +0.419 | -0.842 | +1.261 | 0.62 |
-| `cursive_inzigkofen` → `bern-hertwig-v1` | +0.062 | -0.258 | +0.320 | 0.18 |
-| `cursive_inzigkofen` → `bern-hertwig-v2` | +0.064 | -0.456 | +0.520 | 0.29 |
-| `bern-hertwig-v1` → `bern-hertwig-v2` | +0.002 | -0.198 | +0.200 | 0.21 |
-| `bern-hertwig-v2` → `bern-schlussredaktion-v1` | +0.056 | -0.335 | +0.391 | 0.20 |
-| `bern-hertwig-v2` → `bern-combined-v1` | +0.118 | -0.456 | +0.574 | 0.25 |
-| `german-xix-v1` → `german-xix-blb-v1` | +0.113 | -0.050 | +0.163 | 0.23 |
-| `mccatmus` → `prima` (inferred) | +0.036 | -0.048 | +0.084 | 0.17 |
-| `hebrew_sephardi` → `glagolitic_print` (inferred) | +0.253 | +0.174 | +0.079 | 0.74 |
+| pair | new rows in the child | Δ raw | Δ mean other, shared rows | Δ rel, shared rows | Δ mean other, all rows | Δ rel, all rows | blank row, relative L2 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `catmus_medieval` → `bastarda_inzigkofen` | 6 | +0.210 | open | open | -0.523 | +0.734 | 0.52 |
+| `catmus_medieval` → `cursive_inzigkofen` | 10 | +0.241 | open | open | -0.604 | +0.845 | 0.50 |
+| `tridis_v2` → `textualis_inzigkofen` | 5 | +0.151 | open | open | -0.478 | +0.629 | 0.21 |
+| `catmus_print_large` → `french_vietnamese` | 20 | -0.009 | open | open | -0.114 | +0.105 | 0.34 |
+| `catmus_print_large` → `latin_incunabula` | 102 | +0.116 | open | open | -0.190 | +0.305 | 0.52 |
+| `openiti_arabic_print` → `openiti_persian_print` | 0 | +0.263 | +0.053 | +0.210 | +0.053 | +0.210 | 0.64 |
+| `openiti_arabic_print` → `openiti_ottoman_print` | 0 | +0.228 | -0.100 | +0.328 | -0.100 | +0.328 | 0.78 |
+| `bohemian_19th` → `german-xix-v1` | 89 | +0.419 | open | open | -0.842 | +1.261 | 0.62 |
+| `cursive_inzigkofen` → `bern-hertwig-v1` | 5 | +0.062 | open | open | -0.258 | +0.320 | 0.18 |
+| `cursive_inzigkofen` → `bern-hertwig-v2` | 5 | +0.064 | -0.474 | +0.538 | -0.456 | +0.520 | 0.29 |
+| `bern-hertwig-v1` → `bern-hertwig-v2` | 0 | +0.002 | -0.198 | +0.200 | -0.198 | +0.200 | 0.21 |
+| `bern-hertwig-v2` → `bern-schlussredaktion-v1` | 2 | +0.056 | -0.343 | +0.399 | -0.335 | +0.391 | 0.20 |
+| `bern-hertwig-v2` → `bern-combined-v1` | 3 | +0.118 | -0.469 | +0.588 | -0.456 | +0.574 | 0.25 |
+| `german-xix-v1` → `german-xix-blb-v1` | 72 | +0.113 | -0.458 | +0.570 | -0.050 | +0.163 | 0.23 |
+| `mccatmus` → `prima` (inferred) | 30 | +0.036 | open | open | -0.048 | +0.084 | 0.17 |
+| `hebrew_sephardi` → `glagolitic_print` (inferred) | 84 | +0.253 | open | open | +0.174 | +0.079 | 0.74 |
 
-Tally over the 14 documented related pairs: Δ raw > 0 in 13, Δ rel > 0 in 14; the mean of the other biases fell in 13.
+Tally over the 14 documented related pairs: Δ raw > 0 in 13; over all rows Δ rel > 0 in 14 and the mean of the other biases fell in 13. On shared rows the value is known for 7 of 14 pairs so far (Δ rel > 0 in 7, the mean of the other biases fell in 6); `open` needs the weight files (`python -m wsp.zoo survey`), which are not on the machine this table was written on.
+
+**Correction of 30.11.2026 (audit C2).** Until this date Δ rel in this table and in Figure 4 was computed over all rows of each model. Where the child's codec grew, the child's mean then includes rows the parent does not have, so the two means are over different characters. The table now gives both. The shared-row value could be worked out without the weight files for 7 of the 14 documented pairs (`scripts/zoo_blank_shared.py` → `zoo/blank_shared_rows.json`): three pairs with identical codecs, and four in-house pairs from the rows committed in `docs/readings/describe_*.json` and `docs/viz/outgeom-*.json`, whose all-rows figures reproduce this table to 1e-6. The largest change is `german-xix-v1` → `german-xix-blb-v1` (72 new rows): +0.163 over all rows, **+0.570** on the 224 shared rows; there the other biases fell by 0.458, not by 0.050. The other three move by 0.01 to 0.02 (+0.520 → +0.538, +0.391 → +0.399, +0.574 → +0.588). The seven pairs marked `open` are the five zoo pairs with a grown codec, `bohemian_19th` → `german-xix-v1` and `cursive_inzigkofen` → `bern-hertwig-v1`; they need `python -m wsp.zoo survey` on the machine that has the weights, which now writes both figures. "Δ rel > 0 in 14 of 14" is confirmed on shared rows for 7 pairs and not yet checked for the other 7.
 
 Without pairs, over all 47 models: the blank has the highest bias in 28, blank bias − mean of the others is positive in 45 (raw bias positive in 45), and the blank's row norm is below the mean of the other rows in 47. Zoo only: 21 of 37 with the highest bias, relative value median 0.98; in-house 10: median 1.90.
 
@@ -408,12 +412,14 @@ Tally over the 14 documented related pairs: conv < BiLSTM in 11; conv < output r
 **(2) The blank bias — holds, and is stronger than the raw value shows.** Relative to the mean of the other biases the blank bias rises in 14 of 14 documented pairs (7 of 7 zoo pairs); the raw bias rises in 13 of 14 (6 of 7; `french_vietnamese` −0.009).
 The relative value is mostly larger because *the other biases fall*: their mean dropped in 13 of 14 pairs, by 0.05–0.84 (0.10–0.60 in the zoo pairs), so in the in-house readings "blank bias +0.06…+0.12" is, for the softmax, a rise of +0.16…+0.57. The exception is `openiti_persian_print`, where the other biases rose by 0.05 and the relative rise (+0.21) is smaller than the raw (+0.26).
 For the editing sessions this matters: setting `bias[0]` back by its raw Δ undoes only part of the change in the quantity that decides the outputs. Across the 47 models without pairs: relative blank bias > 0 in 45; **the two negative ones are the two models with a 48-pixel input**, `estournelles_typewritten` (−1.10, blank last of 106 by bias) and `english_print` (−0.67); the blank has the highest bias in 28.
+**Correction, 30.11.2026.** The counts "14 of 14" and "13 of 14", the range 0.05–0.84 for the fall of the other biases and "a rise of +0.16…+0.57" in this paragraph are over all rows of each model (see the correction under T6). On the rows both codecs share, the rise is known for five of the six in-house pairs and lies between +0.20 and +0.59: the lower end, +0.163 for `xix-blb-v1`, becomes +0.570, the others change by at most 0.02; `hertwig-v1` (+0.32 over all rows) is open. The statement that the relative rise exceeds the raw one stands for those five pairs and is stronger for `xix-blb-v1` than this paragraph says.
 The in-house relative values (T1): `hertwig-v1` +1.80, `hertwig-v2` +2.00, `schlussredaktion` +2.39, `combined` +2.58, `xix-v1` +2.99, `xix-blb` +3.15, `shard00-std` +0.33 and the parent `cursive_inzigkofen` +1.48 (the zoo median is 0.98, the in-house median 1.90). Whether a pair's rise *causes* deletions is not something weights show.
 
 **(1) Rare rows — holds in direction, not in selectivity, and fails for one pair.** With the proxy, among the special rows the norm grew in 13 of 14 pairs (6 of 7 zoo pairs; the exception `latin_incunabula` has only 51 shared special rows) and the bias fell in a majority in 14 of 14; the median bias change of special rows is negative in every pair (−0.06 to −2.02; −0.06 to −0.84 in the zoo pairs), that of the frequent letters ranges −0.31 to +0.14.
 But "the rows that moved most are the rare ones" holds in only 7 of 14 by median movement (3 of 7 zoo pairs) and in 9 of 14 by the top decile (2 of 7), and all four criteria hold in 5 of 14 (**zoo 1 of 7**). In `tridis_v2` → `textualis_inzigkofen`, `catmus_print_large` → `french_vietnamese` and both OpenITI pairs the frequent letters moved *more* than the special rows.
 The median norm ratio of special rows is 0.85–1.56 over the 14 pairs (1.41 and 1.52 for the two Inzigkofen models); the 30–110 % growth of the first readings concerned the rows that moved most and is not tabulated here. The companion claim, that frequent letters have the weakest rows, holds without any pair: the mean norm of the ten frequent rows is below that of all others in 40 of 43 models that contain the ten letters (median ratio 0.56);
 the three exceptions are the OpenITI models (printed Arabic-script models, where Latin letters are the rare ones), and at least five of the ten weakest non-blank rows are frequent letters in 29 of 43. The proxy is crude; Section 4b repeats the test with measured frequencies where text exists.
+**Note, 30.11.2026 (audit C7).** For the two OpenITI pairs the proxy is inverted: with "outside basic Latin" every Arabic letter is a special row (125 of 196) and the few Latin letters are the common ones, so their T5 rows, and "the frequent letters moved more" for them above, do not test the observation. They are marked † in T5. Without them the tallies are, over the 12 documented pairs with a Latin codec: (a) 11, (b) 12, (c) 7, (d) 9, all four in 5; zoo pairs only: all four in 1 of 5 (not 1 of 7). `wsp.zoo` now takes the proxy from the script of the parent's codec (for a non-Latin codec: outside that script's letters, digits, space and ASCII punctuation, with no frequent letters defined) and keeps the Latin-proxy reading beside it; the two rows change when the survey is run again where the weights are.
 
 **(3) Conv moves less than the recurrent stack and the output layer — not supported as stated.** Pooled over weights, the conv stack moved less than the BiLSTMs in 11 of 14 pairs (zoo 4 of 7) and less than the output rows in 4 of 14 (zoo 2 of 7); in the heavy `catmus_medieval` retrainings the three are about equal (0.90, 0.88–0.90, 0.70–0.81),
 in `textualis_inzigkofen` the conv is highest of the three, and in `glagolitic_print` (inferred) the BiLSTMs moved most. **What does hold is a depth pattern**: the first conv block moves least of the four in 12 of 14 pairs (6 of 7 zoo pairs; relative L2 0.05–0.26, and 0.66 for the two OpenITI children), the exceptions being `openiti_persian_print` and `bohemian_19th` → `german-xix-v1` (1.29), and the conv blocks increase with depth in 10 of 14.
@@ -491,7 +497,7 @@ The collapse probe (+0.02) is the collapsed run of the readings (val accuracy 0.
 Section 6.4 can say, and the tables above support, the following. **First**, the standard stack is the zoo's majority: 27 of the 37 third-party models (73 %) have exactly the architecture of the article's models and 36 of 37 fall into three families; the survey covers all 37 models the gateway lists (the first run had 30; Zenodo refused the rest at the time).
 **Second**, the weights agree with the documented lineage where it can be tested (14 of 16 documented pairs, one clear contradiction, one architecture mismatch); in a group of 34 models only a few clusters are related at all, and with ≈ 1.41 as the null, lineage is recoverable for fine-tunes that did not move far (0.1–0.3) and visible but less clean for heavy retrainings (0.7–0.9).
 The weights also found two relations that no record names and one (`german-xix-v1`) that the trainer's record then confirmed. A shared name, project or partial codec overlap does not predict lineage (1 of 17 name-sharing pairs is related); a near-identical codec does (26 of 26). **Third**, the blank-bias observation generalises when stated relative to the other biases (14 of 14 pairs, 7 of 7 independent zoo pairs; raw 13 of 14);
-the article's raw "+0.06 … +0.12" understates it. **Fourth**, the other two must be weakened: rare-row inflation holds in direction with the proxy (norm up in 13 of 14, bias down in 14 of 14) but not as "the rows that moved most" (all four criteria in 1 of 7 independent pairs); with measured frequencies it is a step at characters that never occur in the child's text, not a gradient by frequency;
+the article's raw "+0.06 … +0.12" understates it. *(30.11.2026: these counts are over all rows of each model; on shared rows 7 of 7 pairs checked so far rise, 7 are open, of which 5 are independent zoo pairs. See T6.)* **Fourth**, the other two must be weakened: rare-row inflation holds in direction with the proxy (norm up in 13 of 14, bias down in 14 of 14) but not as "the rows that moved most" (all four criteria in 1 of 7 independent pairs; 1 of 5 without the two Arabic-script pairs, for which the proxy is inverted); with measured frequencies it is a step at characters that never occur in the child's text, not a gradient by frequency;
 and the claim that the conv stack moves less than the recurrent stack and the output layer is not supported (conv < BiLSTM in 4 of 7 independent pairs, conv < output in 2 of 7), while the first conv block moves least in 12 of 14, which the seed null shows to occur between seeds as well.
 What the survey cannot say: that the zoo's models were trained the way the in-house ones were, that "rare" is measured for the zoo pairs (it is a proxy there), that any weight pattern predicts CER (nothing here was scored), or what happened to the models' training data.
 

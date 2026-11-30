@@ -3,6 +3,7 @@
     python scripts/zoo_report.py docs/zoo/survey.json > docs/zoo/tables.md
 """
 import json
+import os
 import sys
 from collections import Counter
 
@@ -112,12 +113,19 @@ P("`special` = such rows among the characters both codecs share. Frequent = the 
 P("| pair | special rows | norm up | bias down | median norm ratio (special / frequent) | median bias Δ (special / frequent) | median rel. move (special / frequent) | top decile special / share | a b c d |")
 P("|---|---:|---:|---:|---|---|---|---|---|")
 obs1 = []
+ARABIC = ("kraken-openiti_arabic_print",)       # parents with an Arabic-script codec: a survey.json written before 30.11.2026 does not say so
+other_script = []
 for p in all_pairs:
     o = p["reading"]["obs1"]; n = o["special_rows"]
     c = [o["special_norm_up"] > n / 2, o["special_bias_down"] > n / 2, None if o["frequent_median_rel"] is None else o["special_median_rel"] > o["frequent_median_rel"],
          o["top_decile_special"] / o["top_decile_rows"] >= o["special_share_of_rows"]]
     obs1.append((p, c))
     tag = " (inferred)" if p["status"] == "inferred" else ""
+    if "script" in o:
+        if o["script"] != "LATIN":
+            tag += f" ‡ {o['script'].capitalize()}"; other_script.append((p, True))
+    elif p["parent"] in ARABIC:
+        tag += " †"; other_script.append((p, False))
     fz = lambda x, f="{:.2f}": "–" if x is None else f.format(x)
     P(f"| {lab(p)}{tag} | {n} | {o['special_norm_up']} | {o['special_bias_down']} | {fz(o['special_median_norm_ratio'])} / {fz(o['frequent_median_norm_ratio'])} | "
       f"{fz(o['special_median_bias_delta'], '{:+.2f}')} / {fz(o['frequent_median_bias_delta'], '{:+.2f}')} | {fz(o['special_median_rel'])} / {fz(o['frequent_median_rel'])} | "
@@ -127,6 +135,19 @@ P(f"\nTally over the {len(rel_obs)} documented pairs with related weights: (a) {
   f"(c) {sum(c[2] for _, c in rel_obs)}, (d) {sum(c[3] for _, c in rel_obs)}; all four in {sum(all(x is not False for x in c) for _, c in rel_obs)}. "
   f"Zoo pairs only ({sum(1 for p, _ in rel_obs if not p['child'].startswith(('bern', 'german')))}): "
   f"all four in {sum(all(x is not False for x in c) for p, c in rel_obs if not p['child'].startswith(('bern', 'german')))}.")
+flagged = {id(q) for q, _ in other_script}
+lat = [(p, c) for p, c in rel_obs if id(p) not in flagged]
+if other_script:
+    done = all(ok for _, ok in other_script)
+    P(("\n‡ The codec of the parent is not Latin: `special` = outside the letters of that script, digits, space and ASCII punctuation; "
+       "no frequent letters are defined, so (c) is not evaluated." if done else
+       "\n† Arabic-script codec, read with the Latin proxy, which is inverted here: the codec's own letters count as special and its few Latin letters as common. "
+       "The row is the reading as first reported; `wsp.zoo` now takes the proxy from the codec's script, and the row changes when the survey is run again.")
+      + f" Without {'these' if len(other_script) != 1 else 'this'} {len([1 for p, _ in other_script if p['status'] == 'tested'])} documented pair(s), "
+      f"over the {len(lat)} with a Latin codec: (a) {sum(c[0] for _, c in lat)}, (b) {sum(c[1] for _, c in lat)}, (c) {sum(c[2] for _, c in lat)}, "
+      f"(d) {sum(c[3] for _, c in lat)}; all four in {sum(all(x is not False for x in c) for _, c in lat)}. "
+      f"Zoo pairs only ({sum(1 for p, _ in lat if not p['child'].startswith(('bern', 'german')))}): "
+      f"all four in {sum(all(x is not False for x in c) for p, c in lat if not p['child'].startswith(('bern', 'german')))}.")
 fm = [m for m in M.values() if "frequent" in m["output"]]
 fz = [m for m in Z.values() if "frequent" in m["output"]]
 P(f"\nThe companion claim — the ten frequent letters have the smallest row norms — can be read on every model without a pair: "
@@ -137,16 +158,43 @@ P(f"\nThe companion claim — the ten frequent letters have the smallest row nor
   f"{len(M) - len(fm)} models (non-Latin codecs) lack one of the ten letters and are not counted.")
 
 P("\n### T6. Observation 2 — the blank bias\n")
-P("Δ raw = change of `bias[blank]`; Δ rel = change of (`bias[blank]` − mean of the other biases); `Δ mean other` = change of the mean of the other biases.\n")
-P("| pair | Δ raw | Δ mean other | Δ rel | blank row, relative L2 |")
-P("|---|---:|---:|---:|---:|")
+bs_path = os.path.join(os.path.dirname(sys.argv[1]), "blank_shared_rows.json")
+BS = json.load(open(bs_path))["pairs"] if os.path.exists(bs_path) else {}
+
+
+def blank_cols(p):
+    """(Δ mean other, Δ rel) on the shared rows and over all rows; None where the shared-row value is not known."""
+    k = p["reading"]["blank"]
+    if "delta_rel_all" in k:                                   # survey written by the corrected wsp.zoo
+        return (k["mean_other_delta"], k["delta_rel"]), (k["mean_other_delta_all"], k["delta_rel_all"]), "survey"
+    e = BS.get(f"{p['parent']}->{p['child']}")
+    if e and e.get("delta_rel") is not None:                   # worked out from committed rows (scripts/zoo_blank_shared.py)
+        return (e["mean_other_delta"], e["delta_rel"]), (k["mean_other_delta"], k["delta_rel"]), e["source"]
+    return None, (k["mean_other_delta"], k["delta_rel"]), None
+
+
+P("Δ raw = change of `bias[blank]`; Δ rel = change of (`bias[blank]` − mean of the other biases); `Δ mean other` = change of the mean of the other biases. "
+  "**Shared rows**: the mean is taken over the characters both codecs have, the same rows on both sides. **All rows**: over every row of each model, "
+  "the figure this table gave before 30.11.2026; where the child's codec grew, the biases of its new rows enter one side only.\n")
+P("| pair | new rows in the child | Δ raw | Δ mean other, shared rows | Δ rel, shared rows | Δ mean other, all rows | Δ rel, all rows | blank row, relative L2 |")
+P("|---|---:|---:|---:|---:|---:|---:|---:|")
+cols = {}
 for p in all_pairs:
     k = p["reading"]["blank"]
     tag = " (inferred)" if p["status"] == "inferred" else ""
-    P(f"| {lab(p)}{tag} | {k['delta_raw']:+.3f} | {k['mean_other_delta']:+.3f} | {k['delta_rel']:+.3f} | {k['row_rel']:.2f} |")
-P(f"\nTally over the {len(tested)} documented related pairs: Δ raw > 0 in {sum(p['reading']['blank']['delta_raw'] > 0 for p in tested)}, "
-  f"Δ rel > 0 in {sum(p['reading']['blank']['delta_rel'] > 0 for p in tested)}; "
-  f"the mean of the other biases fell in {sum(p['reading']['blank']['mean_other_delta'] < 0 for p in tested)}.")
+    sh, al, src = blank_cols(p); cols[(p["parent"], p["child"])] = (sh, al, src)
+    shc = "open | open" if sh is None else f"{sh[0]:+.3f} | {sh[1]:+.3f}"
+    P(f"| {lab(p)}{tag} | {p['reading']['codec']['added']} | {k['delta_raw']:+.3f} | {shc} | {al[0]:+.3f} | {al[1]:+.3f} | {k['row_rel']:.2f} |")
+known = [p for p in tested if cols[(p["parent"], p["child"])][0] is not None]
+P(f"\nTally over the {len(tested)} documented related pairs: Δ raw > 0 in {sum(p['reading']['blank']['delta_raw'] > 0 for p in tested)}; "
+  f"over all rows Δ rel > 0 in {sum(cols[(p['parent'], p['child'])][1][1] > 0 for p in tested)} and the mean of the other biases fell in "
+  f"{sum(cols[(p['parent'], p['child'])][1][0] < 0 for p in tested)}. "
+  + (f"On shared rows: Δ rel > 0 in {sum(cols[(p['parent'], p['child'])][0][1] > 0 for p in known)} of {len(known)}, the mean of the other biases fell in "
+     f"{sum(cols[(p['parent'], p['child'])][0][0] < 0 for p in known)} of {len(known)}."
+     if len(known) == len(tested) else
+     f"On shared rows the value is known for {len(known)} of {len(tested)} pairs so far (Δ rel > 0 in {sum(cols[(p['parent'], p['child'])][0][1] > 0 for p in known)}, "
+     f"the mean of the other biases fell in {sum(cols[(p['parent'], p['child'])][0][0] < 0 for p in known)}); `open` needs the weight files "
+     f"(`python -m wsp.zoo survey`), which are not on the machine this table was written on."))
 P(f"\nWithout pairs, over all {len(M)} models: the blank has the highest bias in {sum(m['output']['blank_rank_by_bias'] == 1 for m in M.values())}, "
   f"blank bias − mean of the others is positive in {sum(m['output']['blank_bias_rel'] > 0 for m in M.values())} "
   f"(raw bias positive in {sum(m['output']['blank_bias'] > 0 for m in M.values())}), and the blank's row norm is below the mean of the other rows in "
@@ -194,8 +242,9 @@ if os.path.exists(lp):
 
     def row(p):
         ix = "—" if p["codec_same_index"] is None else f"{p['codec_same_index']:.2f}"
+        dist = "—" if p["distance"] is None else f"{p['distance']:.2f}"
         return (f"| `{nm(p['a'])}` – `{nm(p['b'])}` | {', '.join(p['shared_name_family']) or '—'} | {'yes' if p['same_architecture'] else 'no'} | "
-                f"{p['codec_jaccard']:.2f} | {ix} | {'—' if p['distance'] is None else f'{p['distance']:.2f}'} |")
+                f"{p['codec_jaccard']:.2f} | {ix} | {dist} |")
     head = ["| pair | shared name / project | same architecture | codec overlap | shared characters at same row index | weight distance |", "|---|---|---|---:|---:|---:|"]
     P("\n### T9. What looks related, and what is related\n")
     groups = [

@@ -184,7 +184,7 @@ def table(per_line: Sequence[dict[str, dict]]) -> dict:
 
 
 def per_line_counts(hyps: Sequence[str], refs: Sequence[str]) -> list[dict[str, dict]]:
-    return [line_counts(r, h) for h, r in zip(hyps, refs)]
+    return [line_counts(r, h) for h, r in zip(hyps, refs, strict=True)]
 
 
 def _matrix(per_line: Sequence[dict[str, dict]], names: list[str]) -> tuple[np.ndarray, np.ndarray]:
@@ -207,7 +207,10 @@ def bootstrap_blocks(before: Sequence[dict[str, dict]], after: Sequence[dict[str
     * ``delta_block_cer``: change of the block's own error rate (errors_b / ref chars of b).
 
     The same resampled lines serve every block (one index draw per resample), as in
-    ``wsp.metrics.bootstrap_delta``; with the same seed the corpus interval is reproduced.
+    ``wsp.metrics.bootstrap_delta``. The corpus interval of that function is NOT reproduced digit for digit:
+    it draws with ``random.Random(seed)``, this one with ``numpy.random.default_rng(seed)``, so the two see
+    different resamples of the same lines. The blocks' point estimates add up to the corpus delta exactly;
+    their intervals and the corpus interval agree only up to resampling noise.
 
     With ``clusters`` (one id per line, the page) each block also gets ``ci95_share_cluster``: the
     two-stage cluster bootstrap of ``wsp.metrics.bootstrap_delta`` (pages with replacement, then lines

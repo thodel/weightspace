@@ -6,7 +6,7 @@ Uses wsp.zoo.pair_reading (the readings of docs/READINGS.md and the criteria of 
 import argparse, itertools, json
 from pathlib import Path
 from wsp.kraken_subject import KrakenSubject
-from wsp.zoo import pair_reading
+from wsp.zoo import criteria, pair_reading
 
 M = Path.home() / "Repo/weightspace/models/kraken"
 FIXED = {"parent": M / "kraken-cursive_inzigkofen.mlmodel", "v1": M / "kraken-bern-hertwig-v1.mlmodel",
@@ -20,9 +20,8 @@ def summarize(r):
         k = n.split(".")[0]
         if k[0] in "CL":
             blk.setdefault(k, []).append(0.0 if e["zero"] else e["rel"])
-    o = r["obs1"]; n = o["special_rows"]
-    crit = [o["special_norm_up"] > n / 2, o["special_bias_down"] > n / 2, o["special_median_rel"] > o["frequent_median_rel"],
-            o["top_decile_special"] / o["top_decile_rows"] >= o["special_share_of_rows"]]
+    o = r["obs1"]
+    crit = criteria(o)
     bl = r["blank"]
     sm = {"blocks": {k: sum(v) / len(v) for k, v in blk.items()},
           "conv_pooled": b["conv_w"], "lstm_pooled": b["lstm_w"], "out_rows_pooled": b["out_rows"], "out_row_mean": b["out_row_mean"],
@@ -55,11 +54,18 @@ def main():
         if y == "parent":
             x, y = "parent", x
         out[f"{x}->{y}"] = summarize(pair_reading(subj[x], subj[y]))
+        if x != "parent":
+            # Two runs of one recipe, or two siblings of one parent, have no direction: "first → second" is the order of the
+            # names. Criteria (a) and (b) are antisymmetric, so they are read both ways (audit C4).
+            rv = summarize(pair_reading(subj[y], subj[x]))
+            out[f"{x}->{y}"]["reverse"] = {k: rv[k] for k in ("obs1", "criteria_abcd", "all_four", "blank")}
     Path(a.out).write_text(json.dumps({"models": {k: str(p) for k, p in paths.items()}, "pairs": out}, indent=1))
     for k, v in out.items():
         b = v["blank"]
         print(f"{k:20s} conv {v['conv_range'][0]:.2f}-{v['conv_range'][1]:.2f} lstm {v['lstm_range'][0]:.2f}-{v['lstm_range'][1]:.2f} "
-              f"rows {v['out_row_mean']:.3f} blankΔraw {b['delta_raw']:+.3f} Δrel {b['delta_rel']:+.3f} abcd {''.join('✓' if c else '✗' for c in v['criteria_abcd'])}")
+              f"rows {v['out_row_mean']:.3f} blankΔraw {b['delta_raw']:+.3f} Δrel {b['delta_rel']:+.3f} abcd {''.join('✓' if c else '✗' for c in v['criteria_abcd'])}"
+              + (f" reversed {''.join('✓' if c else '✗' for c in v['reverse']['criteria_abcd'])}" if "reverse" in v else ""))
 
 
-main()
+if __name__ == "__main__":
+    main()

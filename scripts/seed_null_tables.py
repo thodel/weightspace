@@ -1,6 +1,7 @@
 """docs/seed-null/tables.md from readings.json, heldout.json, runs.json."""
-import json, statistics as st
+import json, statistics as st, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 D = Path("docs/seed-null")
 R = json.load(open(D / "readings.json"))["pairs"]; H = json.load(open(D / "heldout.json")); RUNS = json.load(open(D / "runs.json"))
 seeds = [f"seed{i}" for i in range(1, 6)]
@@ -42,9 +43,59 @@ for name, f, fmt in [("output rows, mean", lambda v: v["out_row_mean"], "{:.3f}"
                      ("median rel. move, special rows", lambda v: v["obs1"]["special_median_rel"], "{:.2f}"), ("median rel. move, frequent rows", lambda v: v["obs1"]["frequent_median_rel"], "{:.2f}"),
                      ("median norm ratio, special rows", lambda v: v["obs1"]["special_median_norm_ratio"], "{:.2f}"), ("median bias Δ, special rows", lambda v: v["obs1"]["special_median_bias_delta"], "{:+.2f}")]:
     P(f"| {name} | {cell(rr, f, fmt)} | {cell(vr, f, fmt)} | {cell(v1r, f, fmt)} | {fmt.format(f(R['v1->v2']))} | {cell(pr, f, fmt)} | {fmt.format(f(R['parent->v1']))} | {fmt.format(f(R['parent->v2']))} |")
+# Criteria (a) and (b) are antisymmetric: a row whose norm is larger in the second model is smaller in the first. From the
+# parent the direction is given. Between two runs, or two siblings, it is the order of the names, so both orientations are
+# shown: "x and y" = holding as listed and holding with the two models swapped (audit C4, 30.11.2026).
+from wsp.zoo import reverse_ab  # noqa: E402
+
+
+def rev(k, idx):
+    """Criterion idx with the pair swapped: stored by seed_null_compare.py, else (a)/(b) from the counts, (c)/(d) unknown."""
+    if "reverse" in R[k]:
+        return R[k]["reverse"]["criteria_abcd"][idx]
+    return reverse_ab(R[k]["obs1"])[0][idx] if idx < 2 else None
+
+
+def both(keys, idx):
+    f = sum(R[k]["criteria_abcd"][idx] for k in keys); r = [rev(k, idx) for k in keys]
+    return f"{f} and {'open' if None in r else sum(r)} of {len(keys)}"
+
+
+def one(k, idx, ordered=False):
+    f = "✓" if R[k]["criteria_abcd"][idx] else "✗"
+    if ordered:
+        return f
+    r = rev(k, idx)
+    return f"{f} and {'open' if r is None else '✓' if r else '✗'}"
+
+
+def all4(k, swap=False):
+    if not swap:
+        return R[k]["all_four"]
+    if "reverse" in R[k]:
+        return R[k]["reverse"]["all_four"]
+    ab = reverse_ab(R[k]["obs1"])[0]
+    return False if not all(ab) else None          # (a) or (b) failing settles it; otherwise (c) and (d) are needed
+
+
+def all4_cell(keys):
+    r = [all4(k, True) for k in keys]
+    return f"{sum(all4(k) for k in keys)} and {'open' if None in r else sum(r)} of {len(keys)}"
+
+
 for name, idx in [("criterion (a) norm up", 0), ("(b) bias down", 1), ("(c) special moved more", 2), ("(d) top decile", 3)]:
-    P(f"| {name} (pairs holding) | {sum(R[k]['criteria_abcd'][idx] for k in rr)} / 10 | {sum(R[k]['criteria_abcd'][idx] for k in vr)} / 5 | {sum(R[k]['criteria_abcd'][idx] for k in v1r)} / 5 | {'✓' if R['v1->v2']['criteria_abcd'][idx] else '✗'} | {sum(R[k]['criteria_abcd'][idx] for k in pr)} / 5 | {'✓' if R['parent->v1']['criteria_abcd'][idx] else '✗'} | {'✓' if R['parent->v2']['criteria_abcd'][idx] else '✗'} |")
-P(f"| all four | {sum(R[k]['all_four'] for k in rr)} / 10 | {sum(R[k]['all_four'] for k in vr)} / 5 | {sum(R[k]['all_four'] for k in v1r)} / 5 | {'✓' if R['v1->v2']['all_four'] else '✗'} | {sum(R[k]['all_four'] for k in pr)} / 5 | {'✓' if R['parent->v1']['all_four'] else '✗'} | {'✓' if R['parent->v2']['all_four'] else '✗'} |")
+    P(f"| {name} (pairs holding: as listed and swapped) | {both(rr, idx)} | {both(vr, idx)} | {both(v1r, idx)} | {one('v1->v2', idx)} | {sum(R[k]['criteria_abcd'][idx] for k in pr)} / 5 | {one('parent->v1', idx, True)} | {one('parent->v2', idx, True)} |")
+r12 = all4("v1->v2", True)
+P(f"| all four (as listed and swapped) | {all4_cell(rr)} | {all4_cell(vr)} | {all4_cell(v1r)} | {'✓' if R['v1->v2']['all_four'] else '✗'} and {'open' if r12 is None else '✓' if r12 else '✗'} | {sum(R[k]['all_four'] for k in pr)} / 5 | {'✓' if R['parent->v1']['all_four'] else '✗'} | {'✓' if R['parent->v2']['all_four'] else '✗'} |")
+either = lambda keys, idx: sum(bool(R[k]["criteria_abcd"][idx]) or bool(rev(k, idx)) for k in keys)
+ab_same = lambda keys: (sum(R[k]["criteria_abcd"][0] and R[k]["criteria_abcd"][1] for k in keys), sum(bool(rev(k, 0)) and bool(rev(k, 1)) for k in keys))
+exact = all("reverse" in R[k] or reverse_ab(R[k]["obs1"])[1] for k in rr + vr + v1r + ["v1->v2"])
+P(f"\nOrientation. For the columns without a parent the pair has no direction, and (a) and (b) each hold in one of the two orientations "
+  f"by construction (seed vs seed: (a) in {either(rr, 0)} of 10 pairs one way or the other, (b) in {either(rr, 1)} of 10). "
+  f"(a) and (b) hold together in {ab_same(rr)[0]} of 10 seed pairs as listed and in {ab_same(rr)[1]} of 10 swapped, "
+  f"{ab_same(vr)[0]} and {ab_same(vr)[1]} of 5 for v2 vs seed, {ab_same(v1r)[0]} and {ab_same(v1r)[1]} of 5 for v1 vs seed. "
+  + ("" if exact else "The swapped (a) and (b) are computed from the stored counts as n − count, exact unless a row is tied; "
+     "the swapped (c) and (d) need the weights and are `open` until `scripts/seed_null_compare.py` is run again."))
 P("\nTop rows by relative move (first of each group): " + "; ".join(f"{k}: " + " ".join(c for c, _ in R[k]["top_rows"][:6]) for k in ("seed1->seed2", "v2->seed1", "parent->seed1", "parent->v2")))
 P("\n### T4. Held-out `bern-eval` (545 lines; Hertwig 287; CPU; each model scored once)\n\n| model | CER all | collapsed | CER Hertwig | collapsed (Hertwig) | CER Schlussredaktion | Δ CER vs v2, all [95 % paired] | Δ vs v2, Hertwig [95 % paired] |\n|---|---:|---:|---:|---:|---:|---|---|")
 for k, v in H["results"].items():

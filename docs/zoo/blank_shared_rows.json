@@ -1,0 +1,181 @@
+{
+ "note": "Blank bias relative to the mean of the other biases, on the rows both codecs share. Written by scripts/zoo_blank_shared.py from committed files only; pairs with delta_rel null need the weights (python -m wsp.zoo survey).",
+ "known": 7,
+ "open": 10,
+ "pairs": {
+  "kraken-catmus_medieval->kraken-bastarda_inzigkofen": {
+   "added": 6,
+   "shared": 251,
+   "delta_raw": 0.21011948585510254,
+   "delta_rel_all": 0.7336027773165154,
+   "mean_other_delta_all": -0.5234832914614129,
+   "delta_rel": null,
+   "mean_other_delta": null,
+   "source": null
+  },
+  "kraken-catmus_medieval->kraken-cursive_inzigkofen": {
+   "added": 10,
+   "shared": 251,
+   "delta_raw": 0.2412409782409668,
+   "delta_rel_all": 0.8454011774016567,
+   "mean_other_delta_all": -0.60416019916069,
+   "delta_rel": null,
+   "mean_other_delta": null,
+   "source": null
+  },
+  "kraken-catmus_medieval->kraken-bifrost_old_norse": {
+   "added": 36,
+   "shared": 224,
+   "delta_raw": -0.23846563696861267,
+   "delta_rel_all": -0.0773130266802633,
+   "mean_other_delta_all": -0.1611526102883494,
+   "delta_rel": null,
+   "mean_other_delta": null,
+   "source": null
+  },
+  "kraken-tridis_v2->kraken-textualis_inzigkofen": {
+   "added": 5,
+   "shared": 274,
+   "delta_raw": 0.15121661126613617,
+   "delta_rel_all": 0.6292473532758978,
+   "mean_other_delta_all": -0.4780307420097616,
+   "delta_rel": null,
+   "mean_other_delta": null,
+   "source": null
+  },
+  "kraken-catmus_print_large->kraken-french_vietnamese": {
+   "added": 20,
+   "shared": 220,
+   "delta_raw": -0.008781671524047852,
+   "delta_rel_all": 0.10539915643806164,
+   "mean_other_delta_all": -0.11418082796210938,
+   "delta_rel": null,
+   "mean_other_delta": null,
+   "source": null
+  },
+  "kraken-catmus_print_large->kraken-latin_incunabula": {
+   "added": 102,
+   "shared": 121,
+   "delta_raw": 0.11559545993804932,
+   "delta_rel_all": 0.3051058364480421,
+   "mean_other_delta_all": -0.18951037650999278,
+   "delta_rel": null,
+   "mean_other_delta": null,
+   "source": null
+  },
+  "kraken-openiti_arabic_print->kraken-openiti_persian_print": {
+   "added": 0,
+   "shared": 196,
+   "delta_raw": 0.2631566524505615,
+   "delta_rel_all": 0.2096978935748054,
+   "mean_other_delta_all": 0.053458758875756164,
+   "delta_rel": 0.2096978935748054,
+   "mean_other_delta": 0.053458758875756164,
+   "source": "identical codecs: all rows are shared"
+  },
+  "kraken-openiti_arabic_print->kraken-openiti_ottoman_print": {
+   "added": 0,
+   "shared": 196,
+   "delta_raw": 0.22823089361190796,
+   "delta_rel_all": 0.3280837014656067,
+   "mean_other_delta_all": -0.09985280785369877,
+   "delta_rel": 0.3280837014656067,
+   "mean_other_delta": -0.09985280785369877,
+   "source": "identical codecs: all rows are shared"
+  },
+  "kraken-bohemian_19th->german-xix-v1": {
+   "added": 89,
+   "shared": 135,
+   "delta_raw": 0.41884511709213257,
+   "delta_rel_all": 1.2613444317851359,
+   "mean_other_delta_all": -0.8424993146930035,
+   "delta_rel": null,
+   "mean_other_delta": null,
+   "source": null
+  },
+  "kraken-cursive_inzigkofen->bern-hertwig-v1": {
+   "added": 5,
+   "shared": 261,
+   "delta_raw": 0.06205719709396362,
+   "delta_rel_all": 0.32026735666910966,
+   "mean_other_delta_all": -0.2582101595751458,
+   "delta_rel": null,
+   "mean_other_delta": null,
+   "source": null
+  },
+  "kraken-cursive_inzigkofen->bern-hertwig-v2": {
+   "added": 5,
+   "shared": 261,
+   "delta_raw": 0.0640178918838501,
+   "delta_rel_all": 0.5199981143227808,
+   "mean_other_delta_all": -0.45598022243893055,
+   "delta_rel": 0.5381593791361169,
+   "mean_other_delta": -0.4741414872522668,
+   "source": "rows of docs/readings/describe_cursive_inzigkofen.json and describe_bern-hertwig-v2.json, paired by character; the all-rows figure equals the survey's",
+   "shared_rows": 261
+  },
+  "bern-hertwig-v1->bern-hertwig-v2": {
+   "added": 0,
+   "shared": 266,
+   "delta_raw": 0.0019606947898864746,
+   "delta_rel_all": 0.1997307576536711,
+   "mean_other_delta_all": -0.19777006286378473,
+   "delta_rel": 0.1997307576536711,
+   "mean_other_delta": -0.19777006286378473,
+   "source": "identical codecs: all rows are shared"
+  },
+  "bern-hertwig-v2->bern-schlussredaktion-v1": {
+   "added": 2,
+   "shared": 266,
+   "delta_raw": 0.056381821632385254,
+   "delta_rel_all": 0.3910036798985259,
+   "mean_other_delta_all": -0.3346218582661409,
+   "delta_rel": 0.39946934627369046,
+   "mean_other_delta": -0.3430875246413052,
+   "source": "rows of docs/readings/describe_bern-hertwig-v2.json and describe_bern-schlussredaktion-v1.json, paired by character; the all-rows figure equals the survey's",
+   "shared_rows": 266
+  },
+  "bern-hertwig-v2->bern-combined-v1": {
+   "added": 3,
+   "shared": 266,
+   "delta_raw": 0.11841470003128052,
+   "delta_rel_all": 0.5743282648668004,
+   "mean_other_delta_all": -0.4559135648355199,
+   "delta_rel": 0.5877006673114025,
+   "mean_other_delta": -0.46928596728012195,
+   "shared_rows": 266,
+   "source": "rows of docs/viz/outgeom-kraken-bern-combined-v1.json; its all-rows figure equals the survey's; docs/readings/describe_bern-hertwig-v2.json and describe_bern-combined-v1.json give the same"
+  },
+  "german-xix-v1->german-xix-blb-v1": {
+   "added": 72,
+   "shared": 224,
+   "delta_raw": 0.11284375190734863,
+   "delta_rel_all": 0.16290981388712877,
+   "mean_other_delta_all": -0.05006606197977992,
+   "delta_rel": 0.5704583812091315,
+   "mean_other_delta": -0.45761462930178287,
+   "shared_rows": 224,
+   "source": "rows of docs/viz/outgeom-kraken-german-xix-blb-v1.json; its all-rows figure equals the survey's"
+  },
+  "kraken-mccatmus->kraken-prima": {
+   "added": 30,
+   "shared": 116,
+   "delta_raw": 0.03601491451263428,
+   "delta_rel_all": 0.08431698004975252,
+   "mean_other_delta_all": -0.048302065537118216,
+   "delta_rel": null,
+   "mean_other_delta": null,
+   "source": null
+  },
+  "kraken-hebrew_sephardi->kraken-glagolitic_print": {
+   "added": 84,
+   "shared": 70,
+   "delta_raw": 0.2532525807619095,
+   "delta_rel_all": 0.07892177227745434,
+   "mean_other_delta_all": 0.17433080848445515,
+   "delta_rel": null,
+   "mean_other_delta": null,
+   "source": null
+  }
+ }
+}

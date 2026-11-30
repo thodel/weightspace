@@ -31,6 +31,46 @@ excludes 0; v2 is then disqualified by one abbreviation interval alone.
 candidates' readings and are being recomputed. Until then the decision on v2
 is open; v3's choice stands on the criteria recomputed so far.
 
+## E2 — Erratum: four readings that depended on an arbitrary choice { #e2 }
+
+**Date:** 2026-11-30. An erratum to results, not a change of the rules. No
+held-out score, keep decision or final model is affected.
+
+**What was wrong,** found by the audit of 14 November and corrected in the
+analysis code on this date:
+
+- **Blank bias "relative to the other biases"** ([R5](results.md#r5),
+  [R6](results.md#r6)) was the blank's bias minus the mean over all other rows
+  of each model. A child whose alphabet grew has rows its parent lacks, so the
+  two means were over different characters. It is now taken over the shared
+  rows, with the old figure beside it.
+- **"Rare rows grow and lose bias in 3 and 2 of 10 seed pairs"**
+  ([R6](results.md#r6)): the two criteria compare the second model with the
+  first, and two seeds have no order. Swapped, the counts are 7 and 8 of 10.
+- **"This direction lowers the end-of-turn token"** (adapter readings of
+  phase 5, [R10](results.md#r10)): the sign of a singular vector is arbitrary,
+  so the weights say how strongly a token loads on a direction, not whether
+  the direction raises or lowers it.
+- **The rare-character proxy** ("outside basic Latin") is inverted for the two
+  Arabic-script pairs of the survey: every Arabic letter counted as rare.
+
+**Corrected:** 7 of the 14 pairs have their shared-row value from committed
+files (all rise; `german-xix-v1` → `german-xix-blb-v1` is +0.57, not +0.16);
+the seed-null table shows both orientations; the adapter readings list
+directions by size in a stated orientation; the two Arabic-script pairs are
+marked, and the tallies are given without them (all four criteria in 1 of 5
+public pairs, not 1 of 7).
+
+**Still open:** the shared-row value of the other 7 pairs and of the five
+seed runs against their parent, the swapped criteria (c) and (d), and the
+Arabic-script pairs with a proxy of their own script. All need the weight
+files and one run of the survey.
+
+**Also corrected, without effect on a reported result:** a token count in the
+TrOCR baseline table that counted padding; character classes of one figure
+that were counted in the wrong Unicode normal form (five rows of 567 change
+class); five places where two lists were paired by position without a check.
+
 ## A5 — A sham noise floor for page-level sessions { #a5 }
 
 **Date:** 2026-11-11. **Status:** *proposed, not adopted.*

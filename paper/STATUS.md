@@ -113,3 +113,14 @@ Abstract, 7.11 (new paragraph "Control on the uncorrected pairs"), RQ2, item 5 o
 - Wherever the abstract, RQ2 or the conclusion say that neither of the first two candidates qualified: v1's case is not in doubt; v2's is open until the MUFI interval is recomputed.
 
 Also from the audit: the adapter planted-defect score set shares three pages with the practice draw by reference text (docs/ADAPTER_REPORT.md A3, correction of 30 Nov); the reported 0.517 becomes 0.531 on the 61 other pages, clean and corrupted values still to be recomputed. "0 of 27 edits" is already in the manuscript; docs/CONTROLS_REPORT.md now agrees, and its "10 within 0.01 point" is 9.
+
+## Update 30 Nov 2026 (CET), second: audit phase 3 (analysis code), manuscript not changed
+
+The analysis code behind four statements of the manuscript was corrected (docs/AUDIT_2026-11-14.md C2 to C7; protocol amendment E2). The manuscript text is **not** changed. Sentences to revise in draft 4:
+
+- **6.4, "Relative to the other biases the blank bias rises in 14 of 14 documented parent-child pairs (7 of 7 public ones)":** the count is over all rows of each model. On the rows both codecs share it is confirmed for 7 pairs (docs/ZOO_SURVEY.md T6) and open for 7, among them 5 of the public pairs, until the survey is run again on asteraix. Any in-house range quoted as +0.16 to +0.57 becomes +0.20 to +0.59 on shared rows for the five pairs known (`xix-blb-v1` +0.570, not +0.163).
+- **6.4, "all four criteria" for the public pairs:** 1 of 5, not 1 of 7; the two Arabic-script pairs cannot be judged with the Latin proxy. "13 of 14" for the growth of special rows becomes 11 of 12 without them.
+- **Seed null (6.x and conclusion point 1):** do not cite "3 and 2 of 10 seed pairs (chance)"; the criteria (a) and (b) are 7 and 8 of 10 in the other orientation. The sizes carry the result (norm ratio 0.99–1.00 against 1.23; bias change −0.02 to +0.03 against −0.73 to −0.77). "+0.53 to +0.55" for the relative blank bias of the five runs is the all-rows figure; the shared-row figure is open (for `hertwig-v2` it is +0.538 against +0.520).
+- **9.x, adapter: "a logit-lens reading names directions that lower the end-of-turn token":** the sign is arbitrary. Say that the end-of-turn token loads strongly on these directions; the edits (removing or scaling a direction) are unaffected.
+- Not affected: every CER, interval, keep decision and held-out read. The output-geometry figure (if used) has two redrawn classes (docs/viz/README.md, correction of 30 Nov); the TrOCR C0 token column is not cited in the manuscript.
+

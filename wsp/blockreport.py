@@ -44,6 +44,8 @@ def read_pairs(path: Path, refs_by_key: dict[str, str] | None = None) -> tuple[l
         d = json.loads(l)
         keys.append(d["key"]); hyps.append(d.get("hyp", d.get("text", "")))
         refs.append(d["ref"] if "ref" in d else refs_by_key[d["key"]])
+    if len(set(keys)) != len(keys):
+        raise ValueError(f"{path}: a key occurs twice")
     return keys, hyps, refs
 
 
@@ -133,9 +135,12 @@ def session_passes(name: str) -> dict:
     log = [json.loads(l) for l in (rdir / "log.jsonl").read_text().splitlines() if l.strip()]
     labels = [e["label"] for e in log if e["kind"] == "pass"]
     decisions = [e for e in log if e["kind"] == "decision"]
-    passes = []
+    passes, pass_keys = [], None
     for i, f in enumerate(sorted((rdir / "readings").glob("pass_*.jsonl"))):
         keys, hyps, refs = read_pairs(f, refs_by_key)
+        if pass_keys is not None and keys != pass_keys:        # the paired comparison below is by position
+            raise ValueError(f"{f}: not the same lines in the same order as the first pass")
+        pass_keys = keys
         passes.append({"label": labels[i] if i < len(labels) else f.stem, "per_line": per_line_counts(hyps, refs),
                        "cer": score(hyps, refs, blocks=False).cer})
     # kept state before each pass: pass 1 is C0; after a kept decision the measured pass becomes the kept state

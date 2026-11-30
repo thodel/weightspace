@@ -378,8 +378,8 @@ Bern held-out sets stay unread.
 
 ### Part 3 — cross-lineage exchange after aligning units
 
-`wsp/permute.py`, `scripts/align_exchange.py`. Per layer, units of S and G are matched by activation correlation on the 120
-Track C probe lines (Hungarian assignment; conv channels over all positions, LSTM units per direction), G's weights are
+`wsp/permute.py`, `scripts/align_exchange.py`. Per layer, units of S and G are matched by activation correlation on 120
+probe lines from Track C's three sets (40 each, the same seed; not the same 120 lines as Track C's CKA, because the script draws them with another generator: correction of 30.11.2026) (Hungarian assignment; conv channels over all positions, LSTM units per direction), G's weights are
 permuted consistently (conv rows and next-layer input channels; `L_12`'s 960 inputs as `h·64 + c`, checked numerically;
 LSTM gate rows, recurrent columns and next-layer inputs per direction; output columns), and **the permuted G reads every line
 of every set exactly as G does** (899 of 899 and 599 of 599 lines identical). Then S takes G's aligned conv blocks up to `C_k`

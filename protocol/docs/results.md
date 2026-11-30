@@ -103,6 +103,14 @@ lineage in 11 of 13 pairs; a shared name predicts relatedness in 1 of 17
 pairs, a near-identical codec in 23 of 23. Blank-bias rise relative to the
 other biases in 11 of 11 parent → child pairs. [Journal](journal/2026-11-07-c-zoo-survey.md).
 
+*Erratum, 30 Nov 2026.* "Relative to the other biases" was computed over all
+rows of each model; where the child's alphabet grew, the two means are over
+different characters. On the rows both models share the rise is checked for 7
+of the 14 pairs of the completed survey so far (7 of 7 rise; one in-house pair
+moves from +0.16 to +0.57), the other 7 need the weight files. Two of the
+seven public pairs are Arabic-script models for which the rare-character proxy
+is inverted. See [E2](amendments.md#e2).
+
 ## R6 — Seed-variance null { #r6 }
 
 Five seeds of one recipe. Seed noise is about a third of the output rows'
@@ -111,6 +119,14 @@ relative blank-bias rise (+0.53 to +0.55 vs −0.02 to +0.01 between seeds),
 rare rows growing and losing bias. Held-out spread between seeds sd 0.18
 points; differences under about one point between two runs are not
 distinguishable from seed. [Journal](journal/2026-11-07-d-seed-null.md).
+
+*Erratum, 30 Nov 2026.* The journal's count "rare rows grow and lose bias in 3
+and 2 of 10 seed pairs (chance)" read an unordered pair in one arbitrary
+order; in the other order it is 7 and 8 of 10. The counts do not separate
+seeds from fine-tuning. The sizes do (median norm ratio of the rare rows
+0.99–1.00 between seeds against 1.23 from the parent; median bias change
+−0.02 to +0.03 against −0.73 to −0.77), so "survives" stands on the sizes.
+See [E2](amendments.md#e2).
 
 ## R7 — Planted defects and unseen practice { #r7 }
 

@@ -139,7 +139,7 @@ def score(hyps: Sequence[str], refs: Sequence[str], top_confusions: int = 10,
     collapsed = 0
     conf: Counter = Counter()
     block_lines = []
-    for h, r in zip(hyps, refs):
+    for h, r in zip(hyps, refs, strict=True):
         h, r = normalise(h), normalise(r)
         char_edits += levenshtein(r, h)
         ref_chars += len(r)
@@ -174,8 +174,28 @@ def score(hyps: Sequence[str], refs: Sequence[str], top_confusions: int = 10,
 
 
 def per_line_edits(hyps: Sequence[str], refs: Sequence[str]) -> list[tuple[int, int]]:
-    """(edits, ref_chars) per line, the unit the bootstrap resamples."""
-    return [(levenshtein(normalise(r), normalise(h)), len(normalise(r))) for h, r in zip(hyps, refs)]
+    """(edits, ref_chars) per line, the unit the bootstrap resamples. Hypotheses and references are paired by
+    position: the caller has to put them in the same order (``paired_by_key`` does it from keyed rows). Lists of
+    different length are refused instead of being cut to the shorter one."""
+    return [(levenshtein(normalise(r), normalise(h)), len(normalise(r))) for h, r in zip(hyps, refs, strict=True)]
+
+
+def paired_by_key(readings: Sequence[dict], items: Sequence[dict], field: str = "text") -> tuple[list[str], list[str]]:
+    """(hypotheses, references) in the order of ``items``, from reading rows that carry a ``key``.
+
+    Refuses a readings file that does not cover exactly the lines of the list: a missing, extra or repeated key.
+    A reordered file is put in the list's order. Rows without a key cannot be checked and are refused."""
+    if any("key" not in r for r in readings):
+        raise ValueError("a reading row has no key: it cannot be paired with its reference safely")
+    by = {r["key"]: r[field] for r in readings}
+    keys = [x["key"] for x in items]
+    if len(by) != len(readings):
+        raise ValueError("a key occurs twice in the readings")
+    if len(set(keys)) != len(keys):
+        raise ValueError("a key occurs twice in the list")
+    if set(by) != set(keys):
+        raise ValueError(f"readings and list differ: {len(set(keys) - set(by))} lines not read, {len(set(by) - set(keys))} readings not in the list")
+    return [by[k] for k in keys], [x["text"] for x in items]
 
 
 #: Corpora whose "page" in the key is one line snippet: the cluster is the source document named in it.

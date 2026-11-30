@@ -35,6 +35,7 @@ h = {k: safe_open(str(CACHE / v / "model.safetensors"), framework="np") for k, v
 names = {k: {canonical_name(n): n for n in x.keys()} for k, x in h.items()}
 pooler = {}
 acc = {((p, q), g): [0.0, 0.0, 0.0] for (p, q) in PAIRS for g in GROUPS}
+sq = {(m, g): 0.0 for m in MOVES for g in GROUPS}          # squared norm of every move, per group
 for cn in sorted(names["kurrent"]):
     comp = component(cn)
     if comp == "enc.pooler":
@@ -46,6 +47,10 @@ for cn in sorted(names["kurrent"]):
             cache[k] = h[k].get_tensor(names[k][cn]).astype(np.float64).ravel()
         return cache[k]
     disp = {m: get(b) - get(a) for m, (a, b) in MOVES.items()}
+    for g, f in GROUPS.items():
+        if f(comp):
+            for m in MOVES:
+                sq[(m, g)] += float(disp[m] @ disp[m])
     for (p, q) in PAIRS:
         for g, f in GROUPS.items():
             if f(comp):
@@ -53,7 +58,9 @@ for cn in sorted(names["kurrent"]):
                 v[0] += float(disp[p] @ disp[q]); v[1] += float(disp[p] @ disp[p]); v[2] += float(disp[q] @ disp[q])
 res = {"cosines": {f"{p} | {q}": {g: acc[((p, q), g)][0] / np.sqrt(acc[((p, q), g)][1] * acc[((p, q), g)][2]) for g in GROUPS}
                    for (p, q) in PAIRS},
-       "norm_of_move": {f"{p}": {g: float(np.sqrt(acc[((p, q), g)][1])) for g in GROUPS} for (p, q) in PAIRS}}
+       # every move once. Until 30.11.2026 this was keyed on the first move of each pair, which left out the two moves
+       # that only ever come second (base->medieval, xvi-xvii->full-v1).
+       "norm_of_move": {m: {g: float(np.sqrt(sq[(m, g)])) for g in GROUPS} for m in MOVES}}
 pool = {}
 ks = [k for k in MODELS if all(k in v for v in pooler.values())]
 for a in ks:

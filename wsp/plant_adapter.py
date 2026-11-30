@@ -59,6 +59,16 @@ def corrupt(src: Path, cid: str, rel_norm: float = 1.0) -> LoraSubject:
     return s
 
 
+def planted_module(cid: str):
+    """What ``plant.json`` records as the place of a defect. p6 scales eight modules; until 30.11.2026 it fell through
+    to the label of the two config defects, "all (config)"."""
+    if cid == "p6-scale3-late":
+        return [f"{PFX}{L}.mlp.down_proj" for L in range(24, 32)]
+    if cid in ("p3-alpha2", "p5-alpha05"):
+        return "all (config)"
+    return {"p1-scale3": MOD_SCALE, "p2-zeroB": MOD_ZERO, "p4-randdir": MOD_RAND}[cid]
+
+
 def write(s: LoraSubject, path: Path) -> Path:
     path = s.save(path)
     (path / "adapter_config.json").write_text(json.dumps(s.config, indent=2))  # alpha edits live here
@@ -80,7 +90,7 @@ def make(src: Path, out: Path = OUT, ids=("p1-scale3", "p2-zeroB", "p3-alpha2", 
     for cid in ids:
         s = corrupt(src, cid, rel_norm)
         p = write(s, out / cid)
-        meta[cid] = {"module": {"p1-scale3": MOD_SCALE, "p2-zeroB": MOD_ZERO, "p4-randdir": MOD_RAND}.get(cid, "all (config)"),
+        meta[cid] = {"module": planted_module(cid),
                      "lora_alpha": s.config["lora_alpha"], "digest": digest(p)}
         print(cid, meta[cid]["digest"][:12])
     (out / "plant.json").write_text(json.dumps(meta, indent=2))

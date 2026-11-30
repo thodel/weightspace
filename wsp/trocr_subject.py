@@ -105,6 +105,19 @@ def component(name: str) -> str:
 UNUSED = ("enc.pooler",)
 
 
+def generated_tokens(ids: Sequence[int], eos: set[int]) -> tuple[int, bool]:
+    """(tokens generated, an end token was generated) for one row of ``generate``'s output.
+
+    ``ids[0]`` is the decoder start token (for TrOCR the same id as the end token, so it is skipped). The count runs
+    up to and including the first end token. A row that ended early is padded to the longest row of its batch; until
+    30.11.2026 the count was ``len(ids) - 1``, the padded length, so every line of a batch got the token count of its
+    longest line (audit C6). A row without an end token ran to the cap and has no padding: its count is its length."""
+    for k, i in enumerate(ids[1:], 1):
+        if i in eos:
+            return k, True
+    return len(ids) - 1, False
+
+
 class TrocrSubject(Subject):
     """``path``: a hub-format TrOCR directory. ``model`` / ``tokenizer`` / ``image_processor`` may be passed instead
     (tests build a tiny random model from a config, no download)."""
@@ -255,10 +268,8 @@ class TrocrSubject(Subject):
                 seqs = res.sequences.cpu()
                 texts = self.tokenizer.batch_decode(seqs, skip_special_tokens=True)
                 scores = res.sequences_scores.cpu().tolist() if getattr(res, "sequences_scores", None) is not None else [None] * len(chunk)
-                for it, t, s, row in zip(chunk, texts, scores, seqs):
-                    ids = row.tolist()
-                    n = len(ids) - 1                                   # without the decoder start token
-                    has_eos = any(i in eos for i in ids[1:])
+                for it, t, s, row in zip(chunk, texts, scores, seqs, strict=True):
+                    n, has_eos = generated_tokens(row.tolist(), eos)
                     out.append(Prediction(key=it["key"], text=t.strip() if isinstance(t, str) else t,
                                           extra={"tokens": n, "at_cap": (not has_eos) and n >= g["max_new_tokens"],
                                                  "score": s}))

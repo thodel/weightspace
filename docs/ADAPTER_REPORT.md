@@ -68,13 +68,14 @@ Free memory on card 0 varied between 11 and 36 GB (a `ketos` job of a sibling se
 - **Healthy siblings are tight:** per module, v2's norm is 0.80–0.93 of the median of v1 and blb-v1 (v1/blb1 0.90–1.00), uniformly smaller (v2 trained 5,946 steps against 7,571). **No module is an outlier by norm.** A scale defect of the planted kind would stand out at once (§A3).
 - **Adapters of one base are nearly orthogonal:** cosine of ΔW between v2 and v1 0.109 globally (median 0.057 per module, max 0.335), v2–blb1 0.100, anything–throughput 0.03; no A matrix is shared (0 of 128 modules identical). Different training runs write different low-rank subspaces. **Consequence: there is no donor** — a module of a sibling cannot be transplanted, averaged or interpolated; only statistics transfer. The donor rule of the proposed PROTOCOL amendment is therefore moot for adapters, and PLAN.md's "transplant one module from a sibling adapter" and "averaging of sibling adapters" are not available.
 - **Logit lens (no pass):** the output directions of `down_proj`/`o_proj` that most lower the end-of-turn token (`<|im_end|>`): layer 31 `o_proj` direction 0 (z −3.60; also suppresses newline −5.5 and `¬` −8.1), layer 31 `down_proj` direction 0 (−3.32), layer 27 `down_proj` direction 0 (−2.80); the ones that raise it: layer 30 `down_proj` directions 0 (+2.85) and 2 (+2.27). The promoted/suppressed tokens are mostly multilingual noise tokens, not text characters, so the lens is a weak reading.
+  *Correction, 30.11.2026 (audit C3).* "Lower", "raise", "suppress" and "promote" in this bullet, and in the rows marked ‡ below, are the signs an SVD happened to return. ΔW = Σ σ·u·vᵀ is the same when u and v both change sign, and what a direction does to a token's score depends on the sign of v·x for the inputs that reach the module, which no reading without a pass gives. What the lens supports: the end-of-turn token loads on these five directions with |z| of 3.60, 3.32, 2.80, 2.85 and 2.27, and in layer 31 `o_proj` direction 0 the newline and `¬` sit on the same side as the end-of-turn token (z of the same sign). The edits themselves, projecting a direction out (E1) and scaling one (E2), do not depend on the sign; the magnitudes, the energy shares and the module scalings are unaffected. `docs/readings/adapter_kurrent-page-v*.md` now list the directions by |z| in a fixed orientation and say so (`python -m wsp.adapter_read --reorient`).
 - **What the trainer records as the symptom:** `cer` vs `truncated_cer` (the gap is text written past the page), `length_ratio`, and the count of answers that ran to `max_new_tokens` (`at_cap`, "the CER is a floor"). On the page models: v2 0.418 / 0.250 / 1.18 / 49 of 733; blb-v1 0.215 / 0.199 on 168 pages and 8 loops of 157 pages (dashes or full stops to the ceiling; one page carries the weighted figure of the undetermined pages from 11.7 % to 82 %).
 
 **Candidate defects, with predicted effects (written before any A2/A4 pass; the programmer of A4 refined them, `runs/20261107-adapter-v2-b10-1/preregistration.md`):**
 
 | # | candidate | edit | prediction |
 |---|---|---|---|
-| D1 | a direction that lowers the stop token (layers 31, 27) | `project_out` of direction 0 from `B` of layer 31 / 27 `down_proj` | pages at the cap fall by 2–3 of 8 on practice, CER −0.1; risk: not the cause, or the directions also carry reading |
+| D1 | a direction that lowers the stop token ‡ (layers 31, 27) | `project_out` of direction 0 from `B` of layer 31 / 27 `down_proj` | pages at the cap fall by 2–3 of 8 on practice, CER −0.1; risk: not the cause, or the directions also carry reading |
 | D2 | the stop direction of layer 30 is too weak | add 0.5·uuᵀB (×1.5) for direction 2 | cap −1 to −3, CER −0.03 to −0.10 |
 | D3 | the update overshoots as a whole | whole adapter ×0.9 | little net change; truncated CER up a little (loses reading) |
 | D4 | late MLP group writes the loop | layers 24–31 MLP ×0.9 | flat to slightly better |
@@ -127,8 +128,8 @@ Programmer: Claude Sonnet 5.5 (`claude-sonnet-5-5`) as a fresh subagent, shown t
 | pass | edit (hypothesis) | practice CER | truncated | at cap | loops | 95 % interval of Δ CER vs last kept | decision |
 |---|---|---:|---:|---:|---:|---|---|
 | 1 | C0 | 0.729 | 0.333 | 8 | 9 | | |
-| 2 | E1: remove direction 0 of layers 31 and 27 `down_proj` (lowers `<|im_end|>`) | 0.707 | 0.342 | 5 | 7 | [−0.196, +0.124] | reverted: interval contains 0 |
-| 3 | E2: layer-30 `down_proj` direction 2 ×1.5 (raises `<|im_end|>`) | 0.669 | 0.366 | 7 | 8 | [−0.211, +0.083] | reverted |
+| 2 | E1: remove direction 0 of layers 31 and 27 `down_proj` (lowers `<|im_end|>` ‡) | 0.707 | 0.342 | 5 | 7 | [−0.196, +0.124] | reverted: interval contains 0 |
+| 3 | E2: layer-30 `down_proj` direction 2 ×1.5 (raises `<|im_end|>` ‡) | 0.669 | 0.366 | 7 | 8 | [−0.211, +0.083] | reverted |
 | 4 | E3: late MLP (layers 24–31) ×0.9 | 0.641 | 0.319 | 5 | 6 | [−0.271, +0.067] | reverted |
 | 5 | E4: whole adapter ×0.9 | 0.657 | 0.345 | 6 | 8 | [−0.215, +0.021] | reverted |
 | 6 | E5: whole adapter ×1.1 (branch: E4 not kept) | 0.602 | 0.315 | 3 | 7 | [−0.350, +0.071] | reverted |

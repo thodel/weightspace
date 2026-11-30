@@ -39,36 +39,33 @@
 | 30 |  |  |  |  | 1.73 | 1.25 | 0.54 |
 | 31 | 0.95 | 0.08 | 0.09 | 0.21 | 1.62 | 1.02 | 0.28 |
 
-## Residual-writing directions that lower the end-of-turn token most (logit lens)
+## Residual-writing directions on which the end-of-turn token loads most (logit lens)
 
-| module | dir | σ | z(<\|im_end\|>) | z(\n) | z(¬) | promotes | suppresses |
+The sign of a direction is arbitrary: an SVD returns u and v or −u and −v for the same ΔW, and whether the direction raises or lowers a token depends on the inputs. Each row is shown in the orientation that makes z(`<|im_end|>`) positive; the newline and `¬` columns then say whether those tokens sit on the same side (+) or the opposite side (−). Nothing here says that a direction lowers or raises the end-of-turn token in use.
+
+| module | dir | σ | \|z(<\|im_end\|>)\| | z(\n), same side + | z(¬), same side + | tokens on the end-of-turn side | tokens on the opposite side |
 |---|---:|---:|---:|---:|---:|---|---|
-| layers.31.self_attn.o_proj | 0 | 2.226 | -3.60 | -5.52 | -8.06 | ` Nhan` `่ง` `_WH` `unami` ` Vej` | `Ġâľ` `¬` `ù` `âĤ` `Ë` |
-| layers.31.mlp.down_proj | 0 | 2.612 | -3.32 | -1.95 | -0.93 | `暴` ` الأ` `霍` `å` `恐怖` | ` diser` ` fry` `惯` ` hatt` `âĤ` |
-| layers.27.mlp.down_proj | 0 | 2.678 | -2.80 | -0.87 | -1.08 | `令和` `chief` `טים` `avail` `čuje` | `هن` `卷` `alis` `viz` `扩散` |
-| layers.14.mlp.down_proj | 2 | 2.001 | -2.67 | -3.20 | +0.33 | `оро` `rž` `生物学` `騰` `职` | `chia` ` Av` ` impair` `/h` `-pr` |
-| layers.3.mlp.down_proj | 0 | 2.696 | -2.48 | -1.91 | +0.94 | ` scomparsa` `真的好` `棲` `isku` `RAFT` | ` écl` ` Addison` `เ` `内在` ` *` |
-| layers.8.mlp.down_proj | 0 | 3.281 | -2.29 | -1.16 | +0.42 | `emann` `amakan` `伟业` `缘` ` cánh` | ` Giovan` `星` `живает` `rots` `比较多` |
-| layers.26.mlp.down_proj | 2 | 1.939 | -2.10 | -2.20 | +1.70 | `积` ` conlle` `GH` `unge` `ange` | `斗` `èĿ` `分项` `ساء` `بين` |
-| layers.2.mlp.down_proj | 0 | 2.714 | -1.86 | +1.70 | +1.34 | `活动等` `uvent` `字第` `ncer` ` tranquil` | ` Gone` `reed` `usun` `led` `ebi` |
-| layers.22.mlp.down_proj | 0 | 2.617 | -1.82 | -0.52 | -2.16 | `涉` ` Zuletzt` ` altid` `渉` `싱` | ` —` `åĨ` `直` `æĳ` ` mal` |
-| layers.3.self_attn.o_proj | 0 | 2.753 | -1.76 | +0.20 | -1.15 | `رخ` `人类社会` `eltas` `َض` `月出生` | ` numbering` ` opér` `晴` `交替` `参考` |
-| layers.1.mlp.down_proj | 1 | 2.935 | -1.74 | -1.73 | -2.87 | `底层` `版` `阶层` `怪` ` والآ` | `ungeons` `บาย` `数目` `amas` `三者` |
-| layers.7.mlp.down_proj | 2 | 2.286 | -1.72 | -1.50 | +2.35 | `宜` `yst` `aman` ` elk` `issippi` | `导` `ORI` `nTo` `legt` ` Gewalt` |
-
-## Residual-writing directions that raise it most (logit lens)
-
-| module | dir | σ | z(<\|im_end\|>) | z(\n) | z(¬) | promotes | suppresses |
-|---|---:|---:|---:|---:|---:|---|---|
-| layers.30.mlp.down_proj | 0 | 3.705 | +2.85 | +2.05 | +0.98 | `Ë` `Ġâľ` ` bù` `âľ` `âĤ` | `成药` `iage` `的情怀` `дра` ` excer` |
-| layers.30.mlp.down_proj | 2 | 2.250 | +2.27 | -2.23 | +2.44 | `Ë` `闸` `医科大学` `霖` `訳` | `每名` `珑` `每项` `Ao` ` #` |
-| layers.4.mlp.down_proj | 1 | 2.874 | +2.13 | -0.23 | +0.79 | `ipl` `挑` `第三` `"/></` ` tre` | `萤` `之交` `urat` `ًا` `ول` |
-| layers.9.mlp.down_proj | 0 | 3.805 | +1.99 | +3.24 | +1.92 | `ao` `__` `;` ` __` `…` | `bev` `utilise` `effectu` `fäh` ` podremos` |
-| layers.14.mlp.down_proj | 1 | 2.190 | +1.92 | +1.84 | +0.61 | `速` `yre` `ypy` ` wil` `依法追究` | `udiant` `往届` `卧` `Ưu` `ogat` |
-| layers.31.mlp.down_proj | 1 | 1.558 | +1.90 | +0.44 | -1.38 | `ieu` `̀` `opat` ` sit` `ターン` | `ùng` `oving` `ichtig` `正大` `ùn` |
-| layers.8.mlp.down_proj | 1 | 3.068 | +1.77 | +2.26 | -0.08 | `ty` ` rest` `ract` `ank` `ajos` | `IKE` ` sugges` ` Fully` `提` `抬` |
-| layers.13.mlp.down_proj | 2 | 2.275 | +1.72 | +1.87 | +0.57 | `iment` ` ​​` `段的` ` extern` `aal` | `stor` `历` `척` `רון` `weichen` |
-| layers.16.mlp.down_proj | 3 | 1.853 | +1.69 | +3.46 | +0.49 | `sp` `oph` ` top` ` e` `ême` | `لان` `edly` `городе` `orada` `cich` |
-| layers.20.mlp.down_proj | 1 | 2.088 | +1.64 | -0.13 | +0.11 | ` *` `份` ` thought` ` course` ` Yard` | `upati` `новь` `退票` `celet` ` anda` |
-| layers.10.mlp.down_proj | 2 | 2.377 | +1.63 | -0.71 | -3.90 | `ajib` ` спис` `eman` `avs` `书院` | ` automat` `懂得` `otor` `acking` `illion` |
-| layers.8.mlp.down_proj | 2 | 2.408 | +1.55 | +1.33 | +2.68 | `-` `ias` `S` `t` `za` | `uyu` `vegli` `CLUDING` `덩` `зум` |
+| layers.31.self_attn.o_proj | 0 | 2.226 | 3.60 | +5.52 | +8.06 | `Ġâľ` `¬` `ù` `âĤ` `Ë` | ` Nhan` `่ง` `_WH` `unami` ` Vej` |
+| layers.31.mlp.down_proj | 0 | 2.612 | 3.32 | +1.95 | +0.93 | ` diser` ` fry` `惯` ` hatt` `âĤ` | `暴` ` الأ` `霍` `å` `恐怖` |
+| layers.30.mlp.down_proj | 0 | 3.705 | 2.85 | +2.05 | +0.98 | `Ë` `Ġâľ` ` bù` `âľ` `âĤ` | `成药` `iage` `的情怀` `дра` ` excer` |
+| layers.27.mlp.down_proj | 0 | 2.678 | 2.80 | +0.87 | +1.08 | `هن` `卷` `alis` `viz` `扩散` | `令和` `chief` `טים` `avail` `čuje` |
+| layers.14.mlp.down_proj | 2 | 2.001 | 2.67 | +3.20 | -0.33 | `chia` ` Av` ` impair` `/h` `-pr` | `оро` `rž` `生物学` `騰` `职` |
+| layers.3.mlp.down_proj | 0 | 2.696 | 2.48 | +1.91 | -0.94 | ` écl` ` Addison` `เ` `内在` ` *` | ` scomparsa` `真的好` `棲` `isku` `RAFT` |
+| layers.8.mlp.down_proj | 0 | 3.281 | 2.29 | +1.16 | -0.42 | ` Giovan` `星` `живает` `rots` `比较多` | `emann` `amakan` `伟业` `缘` ` cánh` |
+| layers.30.mlp.down_proj | 2 | 2.250 | 2.27 | -2.23 | +2.44 | `Ë` `闸` `医科大学` `霖` `訳` | `每名` `珑` `每项` `Ao` ` #` |
+| layers.4.mlp.down_proj | 1 | 2.874 | 2.13 | -0.23 | +0.79 | `ipl` `挑` `第三` `"/></` ` tre` | `萤` `之交` `urat` `ًا` `ول` |
+| layers.26.mlp.down_proj | 2 | 1.939 | 2.10 | +2.20 | -1.70 | `斗` `èĿ` `分项` `ساء` `بين` | `积` ` conlle` `GH` `unge` `ange` |
+| layers.9.mlp.down_proj | 0 | 3.805 | 1.99 | +3.24 | +1.92 | `ao` `__` `;` ` __` `…` | `bev` `utilise` `effectu` `fäh` ` podremos` |
+| layers.14.mlp.down_proj | 1 | 2.190 | 1.92 | +1.84 | +0.61 | `速` `yre` `ypy` ` wil` `依法追究` | `udiant` `往届` `卧` `Ưu` `ogat` |
+| layers.31.mlp.down_proj | 1 | 1.558 | 1.90 | +0.44 | -1.38 | `ieu` `̀` `opat` ` sit` `ターン` | `ùng` `oving` `ichtig` `正大` `ùn` |
+| layers.2.mlp.down_proj | 0 | 2.714 | 1.86 | -1.70 | -1.34 | ` Gone` `reed` `usun` `led` `ebi` | `活动等` `uvent` `字第` `ncer` ` tranquil` |
+| layers.22.mlp.down_proj | 0 | 2.617 | 1.82 | +0.52 | +2.16 | ` —` `åĨ` `直` `æĳ` ` mal` | `涉` ` Zuletzt` ` altid` `渉` `싱` |
+| layers.8.mlp.down_proj | 1 | 3.068 | 1.77 | +2.26 | -0.08 | `ty` ` rest` `ract` `ank` `ajos` | `IKE` ` sugges` ` Fully` `提` `抬` |
+| layers.3.self_attn.o_proj | 0 | 2.753 | 1.76 | -0.20 | +1.15 | ` numbering` ` opér` `晴` `交替` `参考` | `رخ` `人类社会` `eltas` `َض` `月出生` |
+| layers.1.mlp.down_proj | 1 | 2.935 | 1.74 | +1.73 | +2.87 | `ungeons` `บาย` `数目` `amas` `三者` | `底层` `版` `阶层` `怪` ` والآ` |
+| layers.13.mlp.down_proj | 2 | 2.275 | 1.72 | +1.87 | +0.57 | `iment` ` ​​` `段的` ` extern` `aal` | `stor` `历` `척` `רון` `weichen` |
+| layers.7.mlp.down_proj | 2 | 2.286 | 1.72 | +1.50 | -2.35 | `导` `ORI` `nTo` `legt` ` Gewalt` | `宜` `yst` `aman` ` elk` `issippi` |
+| layers.16.mlp.down_proj | 3 | 1.853 | 1.69 | +3.46 | +0.49 | `sp` `oph` ` top` ` e` `ême` | `لان` `edly` `городе` `orada` `cich` |
+| layers.20.mlp.down_proj | 1 | 2.088 | 1.64 | -0.13 | +0.11 | ` *` `份` ` thought` ` course` ` Yard` | `upati` `новь` `退票` `celet` ` anda` |
+| layers.10.mlp.down_proj | 2 | 2.377 | 1.63 | -0.71 | -3.90 | `ajib` ` спис` `eman` `avs` `书院` | ` automat` `懂得` `otor` `acking` `illion` |
+| layers.7.self_attn.o_proj | 0 | 1.547 | 1.62 | +0.65 | +2.82 | `和解` `ton` `down` `.mon` `monic` | `CCC` `غة` `规模的` `襟` `盈` |

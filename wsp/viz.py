@@ -642,7 +642,12 @@ def plot_zoo_pairs(data: dict, th: dict):
     for yi, p in zip(y, rows):
         k = p["reading"]["blank"]
         b.scatter(k["delta_raw"], yi + 0.07, s=30, color=th["muted"], label="raw Δ bias[blank]")
-        b.scatter(k["delta_rel"], yi - 0.07, s=30, color=th["hi"], marker="D", label="Δ (blank − mean of other biases)")
+        if "delta_rel_all" in k:       # survey of the corrected wsp.zoo: the relative value on shared rows, the all-rows value hollow
+            b.scatter(k["delta_rel_all"], yi - 0.07, s=30, facecolors="none", edgecolors=th["hi"], marker="D",
+                      label="the same over all rows of each model")
+            b.scatter(k["delta_rel"], yi - 0.07, s=30, color=th["hi"], marker="D", label="Δ (blank − mean of other biases), shared rows")
+        else:
+            b.scatter(k["delta_rel"], yi - 0.07, s=30, color=th["hi"], marker="D", label="Δ (blank − mean of other biases), all rows")
     h_, l_ = b.get_legend_handles_labels(); u = dict(zip(l_, h_)); b.legend(u.values(), u.keys(), frameon=False, fontsize=8, loc="lower right")
     b.axvline(0, color=th["muted"], linewidth=0.8); b.grid(axis="x", linewidth=0.5); b.set_axisbelow(True)
     b.set_xlabel("change of the blank bias, child − parent"); b.set_title("blank bias", loc="left", fontsize=9)

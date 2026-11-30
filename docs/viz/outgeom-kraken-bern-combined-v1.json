@@ -1202,7 +1202,7 @@
    "char": "a",
    "name": "LATIN SMALL LETTER A",
    "class": "frequent",
-   "count": 448,
+   "count": 441,
    "parent_row": 57,
    "norm_child": 4.746384016217357,
    "bias_child": -0.09988270699977875,
@@ -1496,7 +1496,7 @@
    "char": "o",
    "name": "LATIN SMALL LETTER O",
    "class": "frequent",
-   "count": 280,
+   "count": 272,
    "parent_row": 71,
    "norm_child": 5.125252671903715,
    "bias_child": -0.21307477355003357,
@@ -1622,7 +1622,7 @@
    "char": "u",
    "name": "LATIN SMALL LETTER U",
    "class": "frequent",
-   "count": 280,
+   "count": 271,
    "parent_row": 77,
    "norm_child": 5.041275105892891,
    "bias_child": -0.13241061568260193,
@@ -2419,8 +2419,8 @@
    "row": 115,
    "char": "̈",
    "name": "COMBINING DIAERESIS",
-   "class": "other",
-   "count": 24,
+   "class": "rare",
+   "count": 0,
    "parent_row": 115,
    "norm_child": 6.994762922264847,
    "bias_child": -0.6055973768234253,
@@ -5339,7 +5339,7 @@
    "char": "ä",
    "name": "LATIN SMALL LETTER A WITH DIAERESIS",
    "class": "rare",
-   "count": 0,
+   "count": 7,
    "parent_row": 254,
    "norm_child": 13.881930595351042,
    "bias_child": -1.4705417156219482,
@@ -5360,7 +5360,7 @@
    "char": "ö",
    "name": "LATIN SMALL LETTER O WITH DIAERESIS",
    "class": "rare",
-   "count": 0,
+   "count": 8,
    "parent_row": 255,
    "norm_child": 14.259543316693284,
    "bias_child": -1.5286777019500732,
@@ -5381,7 +5381,7 @@
    "char": "ü",
    "name": "LATIN SMALL LETTER U WITH DIAERESIS",
    "class": "rare",
-   "count": 0,
+   "count": 9,
    "parent_row": 256,
    "norm_child": 13.69369301325065,
    "bias_child": -1.6093252897262573,
@@ -5675,20 +5675,20 @@
    "median_moved": 1.1302952781889206
   },
   "other": {
-   "rows": 23,
-   "median_norm_child": 7.753000837958557,
-   "median_norm_ratio": 0.9956755490966297,
-   "share_grown": 0.4782608695652174,
-   "median_bias_change": -0.03730931878089905,
-   "median_moved": 1.410498070276537
+   "rows": 22,
+   "median_norm_child": 7.828811896878856,
+   "median_norm_ratio": 0.9913007597460239,
+   "share_grown": 0.45454545454545453,
+   "median_bias_change": -0.031831130385398865,
+   "median_moved": 1.404948455687475
   },
   "rare": {
-   "rows": 223,
-   "median_norm_child": 15.841343962519746,
-   "median_norm_ratio": 1.0783986588188648,
-   "share_grown": 0.8699551569506726,
-   "median_bias_change": -0.7183512449264526,
-   "median_moved": 2.120153741116233
+   "rows": 224,
+   "median_norm_child": 15.841316275923255,
+   "median_norm_ratio": 1.0780471737905648,
+   "share_grown": 0.8705357142857143,
+   "median_bias_change": -0.7173701524734497,
+   "median_moved": 2.1163009601773375
   },
   "new": {
    "rows": 3,
@@ -5709,5 +5709,11 @@
  },
  "parent": "kraken-bern-hertwig-v2",
  "child": "kraken-bern-combined-v1",
- "practice": "bern-train-300"
+ "practice": "bern-train-300",
+ "count_form": "NFC",
+ "reclassed": {
+  "date": "2026-11-30",
+  "from": "counts on NFD text",
+  "rows_changed": 1
+ }
 }
