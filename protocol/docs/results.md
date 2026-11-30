@@ -92,6 +92,10 @@ pages, median page 4.16 % → 4.05 % (−0.19 [−0.27, −0.10]). Abbreviation 
 get worse: MUFI characters 532 → 731 errors (+0.11 points, interval excluding
 0). [Journal](journal/2026-11-07-b-model-family.md).
 
+*Erratum, 30.11.2026:* the held-out list held 42 of its 58 pages twice (4,374
+rows, 2,614 lines). On every line once: 4.74 % → 4.72 % (−0.02 [−0.07,
++0.04]). See [E1](amendments.md#e1).
+
 ## R5 — Weight survey of the kraken zoo { #r5 }
 
 30 public models read, no forward pass. Weights agree with the documented
@@ -136,6 +140,11 @@ Preregistered rule. Both read held-out Fraktur better (v1 −2.04 / −0.44, v2
 −1.08 / −0.19 points) and both lose abbreviations; v2 also +0.04 on its own
 collection. Neither enabled. [Journal](journal/2026-11-07-g-candidate-decision.md).
 
+*Erratum, 30.11.2026:* on the 2,614 unique lines v2's change on its own
+collection is +0.04 [−0.01, +0.08], no longer excluding 0. Whether v2 still
+loses abbreviations on the unique lines is being recomputed; until then the
+decision on v2 is open. See [E1](amendments.md#e1).
+
 ## R10 — Adapter session A4 { #r10 }
 
 `qwen3.5-4b-german-kurrent-xvi-xix-page-v2`, budget 10, one edit kept
@@ -175,6 +184,10 @@ Abbreviation rows spared. Held-out: NewsEye −1.66 [−2.02, −1.30] (pages),
 GT-Fraktur −0.21, own collection −0.02; MUFI share +0.014 (v1 +0.110). Serving
 path: median page −0.09 [−0.16, −0.03]. Registered and disabled.
 [Journal](journal/2026-11-08-d-incunabula-v3.md).
+
+*Erratum, 30.11.2026:* on the 2,614 unique lines of its own collection v3 is
+−0.01 [−0.06, +0.03]. The abbreviation shares are being recomputed on the
+unique lines. See [E1](amendments.md#e1).
 
 ## R13 — Exchange on out-of-domain material and across lineages { #r13 }
 

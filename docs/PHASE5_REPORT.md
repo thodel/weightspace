@@ -28,6 +28,11 @@ fix that transfers.
   `german-kurrent-xvi-xix-v1`, one per document, three from each 160-page
   document (`data/practice/kurrent-val-64.*`). On it v2 reads like on the
   held-out set: CER 0.4515, `truncated_cer` 0.2564, 9 pages at the cap.
+  *Note, 30.11.2026 (docs/AUDIT_2026-11-14.md A3):* one of the 64 practice pages
+  (`016163_114263_0001_4179103`) has a note to the transcribers as its reference
+  ("Noch nicht transkribieren! …"), not a transcription. The audit puts its effect
+  on the practice delta of this session at 0.0001. Sessions from now on use
+  `kurrent-val-63`, the same list without that page.
 - **Held-out:** the 733 test pages (70 documents), scored once for the frozen
   adapter. Unedited v2 was scored on the same card with the same engine, so the
   comparison is paired.

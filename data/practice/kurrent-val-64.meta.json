@@ -77,5 +77,7 @@
     "dataset": "german-kurrent-xvi-xix-v1 evaluation set (validation pages)",
     "visibility": "not public",
     "licence": "in-house compilation; not redistributed beyond the lines here"
-  }
+  },
+  "superseded_by": "kurrent-val-63",
+  "placeholder_note": "['016163_114263_0001_4179103']: the reference is a note to the transcribers ('Noch nicht transkribieren! …'), not a transcription (docs/AUDIT_2026-11-14.md A3)"
 }

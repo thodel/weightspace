@@ -277,12 +277,17 @@ Reichenau lines (60 train-shard pages no practice or confirmation line came from
 within noise; through the serving path (58 pages, gateway segmentation): median page CER 4.05 % against 4.16 %,
 better on 40 pages and worse on 17, −0.19 points, interval excluding 0. The block statistics show what the flat
 total hides: abbreviation signs (MUFI) get worse, lowercase letters better.
+*Erratum, 30.11.2026 (docs/RESULTS.md R4, docs/AUDIT_2026-11-14.md A1):* the 4,374 rows hold 2,614 lines, 42 of the 58
+pages being listed twice. On every line once: 4.72 % against 4.74 %, Δ −0.017 [−0.071, +0.038]; still within noise.
 
 **Which candidate to enable (docs/RESULTS.md R9, pre-registered).** On held-out Fraktur pages both candidates read
 better than latin_incunabula (v1: NewsEye −2.04, GT-Fraktur −0.44 points; v2 with the group norms only: −1.08,
 −0.19): the stabilisation holds beyond the lines it was chosen on. Both also lose abbreviation signs on the
 Latin-German Reichenau pages (v1 clearly, 523 → 719 MUFI errors; v2 narrowly, 523 → 541), and v2's Reichenau CER
 rises by 0.04 points. By the rule fixed beforehand neither qualifies; neither is enabled.
+*Erratum, 30.11.2026 (docs/RESULTS.md R9):* on the 2,614 unique Reichenau lines v2's rise is +0.035 [−0.006, +0.076],
+no longer excluding 0. v2 is then disqualified by the MUFI interval alone, which has still to be recomputed on the unique
+lines from the candidates' readings; until then the decision on v2 is open.
 
 **Answer so far:** the shared front end (RQ2) is where exchange can stabilise without cost (RQ3): half-way
 in the default architecture, fully in the group-norm architecture, where the front end is functionally the

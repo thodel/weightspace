@@ -1,0 +1,154 @@
+{
+ "set": "reichenau-heldout",
+ "set_sha256": "bc58cb742b97b6a510d41ff5aad0992cc446730a20e84b467e25e16e26950255",
+ "unique": "reichenau-heldout-unique",
+ "unique_sha256": "d52ec8d2608614974419ce7eb6ac89758a369d811704b4de05eb940d6e6bece4",
+ "unedited": "reichenau_lat_cat_099218",
+ "source": "per-line counts of summary.json and docs/baselines; no reading, no model",
+ "candidates": {
+  "v1": {
+   "run": "runs/20261107-latin_incunabula-exchange-1",
+   "result": "R4",
+   "as_scored": {
+    "lines": 4374,
+    "pages": 58,
+    "cer_unedited": 0.050134243760151145,
+    "cer_candidate": 0.049858022031445084,
+    "total": {
+     "delta_cer": -0.0002762217287060609,
+     "ci95": [
+      -0.0007018765371096178,
+      0.00016646690637901057
+     ],
+     "resamples": 2000,
+     "seed": 20261106,
+     "lines": 4374,
+     "ci95_cluster": [
+      -0.0011644260287023422,
+      0.0005326779780028268
+     ],
+     "clusters": 58
+    },
+    "own_worse": false
+   },
+   "unique": {
+    "lines": 2614,
+    "pages": 58,
+    "cer_unedited": 0.04735813953488372,
+    "cer_candidate": 0.04719069767441861,
+    "total": {
+     "delta_cer": -0.00016744186046511317,
+     "ci95": [
+      -0.0007126858073712092,
+      0.00038440262893895544
+     ],
+     "resamples": 2000,
+     "seed": 20261106,
+     "lines": 2614,
+     "ci95_cluster": [
+      -0.00108826615880913,
+      0.0006889181335617972
+     ],
+     "clusters": 58
+    },
+    "own_worse": false
+   }
+  },
+  "v2": {
+   "run": "runs/20261107-latin_incunabula-exchange-2",
+   "result": "R9",
+   "as_scored": {
+    "lines": 4374,
+    "pages": 58,
+    "cer_unedited": 0.050134243760151145,
+    "cer_candidate": 0.050576198526080855,
+    "total": {
+     "delta_cer": 0.0004419547659297099,
+     "ci95": [
+      0.00012800249326595792,
+      0.0007525942528167351
+     ],
+     "resamples": 2000,
+     "seed": 20261106,
+     "lines": 4374,
+     "ci95_cluster": [
+      -9.520830216394605e-05,
+      0.0009593741928342128
+     ],
+     "clusters": 58
+    },
+    "own_worse": true
+   },
+   "unique": {
+    "lines": 2614,
+    "pages": 58,
+    "cer_unedited": 0.04735813953488372,
+    "cer_candidate": 0.04771162790697674,
+    "total": {
+     "delta_cer": 0.0003534883720930221,
+     "ci95": [
+      -5.586280096084306e-05,
+      0.0007648896973088959
+     ],
+     "resamples": 2000,
+     "seed": 20261106,
+     "lines": 2614,
+     "ci95_cluster": [
+      -0.0002640891564992323,
+      0.0009406100817218252
+     ],
+     "clusters": 58
+    },
+    "own_worse": false
+   }
+  },
+  "v3": {
+   "run": "runs/20261108-latin_incunabula-exchange-3",
+   "result": "R12",
+   "as_scored": {
+    "lines": 4374,
+    "pages": 58,
+    "cer_unedited": 0.050134243760151145,
+    "cer_candidate": 0.049902217508038055,
+    "total": {
+     "delta_cer": -0.00023202625211309058,
+     "ci95": [
+      -0.0006018940335183187,
+      0.00014334309168995835
+     ],
+     "resamples": 2000,
+     "seed": 20261106,
+     "lines": 4374,
+     "ci95_cluster": [
+      -0.0009104370097646822,
+      0.00041158943084718125
+     ],
+     "clusters": 58
+    },
+    "own_worse": false
+   },
+   "unique": {
+    "lines": 2614,
+    "pages": 58,
+    "cer_unedited": 0.04735813953488372,
+    "cer_candidate": 0.04721860465116279,
+    "total": {
+     "delta_cer": -0.00013953488372093342,
+     "ci95": [
+      -0.0006252566351860819,
+      0.00034309134575261774
+     ],
+     "resamples": 2000,
+     "seed": 20261106,
+     "lines": 2614,
+     "ci95_cluster": [
+      -0.0008730819793872358,
+      0.0005107159142726872
+     ],
+     "clusters": 58
+    },
+    "own_worse": false
+   }
+  }
+ }
+}

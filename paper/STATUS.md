@@ -99,3 +99,15 @@ Authors; BLB and archival signatures; the 5,441 versus 5,243 line count (trainer
 ## Update 14 Nov 2026 (CET): C4 control on the uncorrected pairs folded in
 
 Abstract, 7.11 (new paragraph "Control on the uncorrected pairs"), RQ2, item 5 of Section 9, the practitioner paragraph, "Open controls" and the conclusion now report the control (docs/RESULTS.md R14, docs/C4_UNCORRECTED.md): no gain on uncorrected pairs (−0.07 and −0.03 against −0.55 and −0.99), so the C4 gain is attributed to the correction, with the limits stated (fully broken pairing, one subject, three seeds, two learning rates). The sentences are not yet fact-checked against the sources. Length about 19,950 words; 5 `[TODO` markers.
+
+## Update 30 Nov 2026 (CET): erratum for the Reichenau held-out numbers, manuscript not yet changed
+
+`reichenau-heldout` listed 42 of its 58 pages twice (docs/AUDIT_2026-11-14.md A1; docs/RESULTS.md, errata to R4, R9 and R12). The manuscript text is **not** changed yet, because only the totals are recomputed; the abbreviation counts and intervals need the candidates' readings. Section 7.10 has to change as follows once they are in:
+
+- "scored once on 4,374 held-out lines on 58 pages" → 2,614 held-out lines on 58 pages.
+- First candidate on its own collection: "4.99 against 5.01 percent, Δ −0.03, interval [−0.07, +0.02]" → 4.72 against 4.74 percent, Δ −0.02, interval [−0.07, +0.04] (final, from the stored per-line counts).
+- Second candidate: "reads the incunabula slightly worse (+0.04 points)" → +0.04 points with an interval that includes zero ([−0.01, +0.08]); it is no longer worse by the rule (final).
+- Pending: the MUFI counts and intervals (532 → 731, +0.11; 532 → 551, +0.01 "interval excluding zero"), the lowercase share (−0.08), and with them whether the second candidate is still disqualified. The serving-path numbers and the two Fraktur sets are not affected.
+- Wherever the abstract, RQ2 or the conclusion say that neither of the first two candidates qualified: v1's case is not in doubt; v2's is open until the MUFI interval is recomputed.
+
+Also from the audit: the adapter planted-defect score set shares three pages with the practice draw by reference text (docs/ADAPTER_REPORT.md A3, correction of 30 Nov); the reported 0.517 becomes 0.531 on the 61 other pages, clean and corrupted values still to be recomputed. "0 of 27 edits" is already in the manuscript; docs/CONTROLS_REPORT.md now agrees, and its "10 within 0.01 point" is 9.

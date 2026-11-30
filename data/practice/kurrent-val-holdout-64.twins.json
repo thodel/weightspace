@@ -1,0 +1,44 @@
+{
+ "score_set": "kurrent-val-holdout-64",
+ "practice_set": "kurrent-val-64",
+ "compared": "reference text after wsp.metrics.normalise; the score list carries no image hashes",
+ "twins": [
+  {
+   "score_key": "013881_084699_0009_3527412",
+   "practice_keys": [
+    "013867_082673_0007_3461215"
+   ],
+   "ref_chars": 1353,
+   "same_transkribus_page": false,
+   "placeholder": false,
+   "practice_key_in_kurrent-val-32": [
+    "013867_082673_0007_3461215"
+   ]
+  },
+  {
+   "score_key": "016113_114252_0001_4179080",
+   "practice_keys": [
+    "006241_114252_0001_4179080"
+   ],
+   "ref_chars": 693,
+   "same_transkribus_page": true,
+   "placeholder": false,
+   "practice_key_in_kurrent-val-32": [
+    "006241_114252_0001_4179080"
+   ]
+  },
+  {
+   "score_key": "006295_114263_0001_4179103",
+   "practice_keys": [
+    "016163_114263_0001_4179103"
+   ],
+   "ref_chars": 82,
+   "same_transkribus_page": true,
+   "placeholder": true,
+   "practice_key_in_kurrent-val-32": []
+  }
+ ],
+ "placeholder_pages_in_practice": [
+  "016163_114263_0001_4179103"
+ ]
+}

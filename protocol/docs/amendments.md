@@ -4,6 +4,33 @@ Every change to [the rules](method.md), newest first. A session is judged by
 the rules in force when it was preregistered; sessions affected by a change
 are named.
 
+## E1 — Erratum: a held-out list held 42 of its 58 pages twice { #e1 }
+
+**Date:** 2026-11-30. An erratum to results, not a change of the rules.
+
+**What was wrong:** `reichenau-heldout`, the own-material held-out set of the
+`latin_incunabula` candidates, listed 4,374 rows for 2,614 lines. 42 of its 58
+pages are in the source under two document ids, with the same line keys, texts
+and crops, so every score on the list counted those pages twice. An audit of
+the whole project found it on 14 November; no check of the list itself had
+looked for repeated lines.
+
+**Corrected:** a list with every line once (`reichenau-heldout-unique`, its own
+hash); the old list is kept unchanged and marked superseded, because the
+sessions of 7 and 8 November were scored on it. The stored per-line counts are
+re-aggregated on the unique lines; no model is read again. Building a list
+now refuses repeated line keys, and the overlap audit reports them.
+
+**Results affected:** [R4](results.md#r4) 5.01 % → 4.99 % becomes 4.74 % →
+4.72 % (−0.02 [−0.07, +0.04]), still within noise. [R9](results.md#r9): v2's
+change on its own collection becomes +0.04 [−0.01, +0.08] and no longer
+excludes 0; v2 is then disqualified by one abbreviation interval alone.
+[R12](results.md#r12): v3 −0.01 [−0.06, +0.03], unchanged in direction.
+
+**Still open:** the abbreviation-block intervals of R9 and R12 need the
+candidates' readings and are being recomputed. Until then the decision on v2
+is open; v3's choice stands on the criteria recomputed so far.
+
 ## A5 — A sham noise floor for page-level sessions { #a5 }
 
 **Date:** 2026-11-11. **Status:** *proposed, not adopted.*

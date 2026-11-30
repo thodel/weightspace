@@ -11,5 +11,7 @@
     "dataset": "german-kurrent-xvi-xix-v1 evaluation set (validation pages)",
     "visibility": "not public",
     "licence": "in-house compilation; not redistributed beyond the lines here"
-  }
+  },
+  "superseded_by": "kurrent-val-holdout-61",
+  "twins_note": "3 pages carry the reference text of a kurrent-val-64 page under another key (kurrent-val-holdout-64.twins.json); 'disjoint_from' above is true of page keys only (docs/AUDIT_2026-11-14.md A3)"
 }

@@ -111,6 +111,15 @@ training pages.
 | serving path, 58 pages through the gateway, median page CER | 4.16 % | 4.05 % | −0.19 (median of page deltas) | [−0.27, −0.10] |
 | serving path, character-weighted | 15.40 % | 15.17 % | −0.23 | [−0.34, −0.13] |
 
+**Erratum (30.11.2026; docs/AUDIT_2026-11-14.md A1).** `reichenau-heldout.jsonl` lists 42 of its 58 pages twice, under
+the two document ids of the source shard: 4,374 rows, 2,614 lines, each repeated row with the same key, text and crop.
+The line-level row above counted those pages twice. On every line once (`data/heldout/reichenau-heldout-unique.jsonl`,
+sha256 `d52ec8d2…`; re-aggregated from the stored per-line counts, no model read again): unedited **4.74 %**, candidate
+**4.72 %**, Δ **−0.017** [−0.071, +0.038], pages [−0.109, +0.069]. The reading is the same (within noise) and the interval
+is wider. The serving-path rows read each of the 58 pages once and are not affected. The audit line above (0 pages, lines
+and crops shared with practice and confirmation) holds for the unique list (`reichenau-heldout-unique.audit.json`); the
+old list stays in the repository unchanged and is marked superseded. Numbers: `docs/family/reichenau-heldout-unique-totals.md`.
+
 Serving path: registered on the share (`registry/trained/kraken-latin_incunabula-wsp-v1.yaml`, weights under
 `training_folder/trained/`), enabled for the evaluation only, read with `start_batch` (run
 `wsp-reichenau-heldout-v1`, source `datasets:reichenau-incunabula-wsp/reichenau_eval`, smoke run of 3 pages
@@ -196,6 +205,25 @@ Abbreviation blocks on `reichenau-heldout`, change of the block's share of CER i
 
 (Numbers: `docs/family/candidates-latin_incunabula.json`, from `python -m wsp.candidates latin_incunabula`, which reads
 the stored readings only.)
+
+**Erratum (30.11.2026; docs/AUDIT_2026-11-14.md A1).** The `reichenau-heldout` column and the abbreviation table above
+are computed on 4,374 rows that hold 2,614 lines (see the erratum to R4). Totals on every line once, from the stored
+per-line counts (`docs/family/reichenau-heldout-unique-totals.md`):
+
+| candidate | `reichenau-heldout-unique` CER | Δ, line interval | page interval | was (4,374 rows) |
+|---|---|---|---|---|
+| unedited | 4.74 % | | | 5.01 % |
+| v1 | 4.72 % | −0.017 [−0.071, +0.038] | [−0.109, +0.069] | −0.028 [−0.070, +0.017] |
+| v2 | 4.77 % | +0.035 [−0.006, +0.076] | [−0.026, +0.094] | **+0.044** [+0.013, +0.075] |
+
+- **v2's Reichenau CER is not worse by the rule.** The lower bound of its interval is −0.006 points; "its Reichenau CER
+  rises by 0.04 points (interval excluding 0)" in the reading below does not hold on the unique lines.
+- **Not recomputed yet:** the abbreviation-block intervals and the sub-collection rows need the candidates' readings, which are not in the repository (`python -m wsp.candidates latin_incunabula-unique` and `latin_incunabula-v3-unique` where the readings are). v2 then rests on one
+  criterion: MUFI, +0.010 [+0.003, +0.019] on the duplicated rows, a lower bound of 0.003 points. If that interval reaches
+  0 on the unique lines, v2 qualifies under R9's rule and the choice is v2, not "none". v1's abbreviation loss (MUFI
+  +0.110, lower bound +0.092) is far from 0.
+- **Until that is run, R9's decision on v2 is open.** No model was enabled on the strength of R9, and R12 chose v3 under
+  its own rule, so nothing in use depends on it.
 
 **Reading.**
 
@@ -292,6 +320,16 @@ Block statistics, all blocks that moved (share of CER, line level; pages):
 **Choice by the pre-registered rule: v3** (`docs/family/candidates-latin_incunabula-v3.json`, from
 `python -m wsp.candidates latin_incunabula-v3`, which reads stored readings only).
 
+**Erratum (30.11.2026; docs/AUDIT_2026-11-14.md A1).** The `reichenau-heldout` numbers above are on 4,374 rows that hold
+2,614 lines (see the erratum to R4). On every line once, from the stored per-line counts: unedited 4.74 %, v3 **4.72 %**,
+Δ **−0.014** [−0.063, +0.034], pages [−0.087, +0.051] (was −0.023 [−0.060, +0.014], pages [−0.091, +0.041]). "Reichenau
+worse" needs a line-level lower bound above +0.05 and is not met on either list. The comparison rows: v1 −0.017
+[−0.071, +0.038], pages [−0.109, +0.069]; v2 +0.035 [−0.006, +0.076], pages [−0.026, +0.094]. **Not recomputed yet:**
+the abbreviation-block intervals and the sub-collection rows need the candidates' readings, which are not in the repository (`python -m wsp.candidates latin_incunabula-unique` and `latin_incunabula-v3-unique` where the readings are). v3 qualifies
+as long as no abbreviation block's line-level lower bound exceeds +0.02; on the duplicated rows the largest was +0.014
+(Combining Diacritical Marks, Latin-German pages). The Fraktur sets and the serving-path read are not affected. v3's
+choice stands on the criteria recomputed so far; the abbreviation criterion is to be confirmed.
+
 **Reading.**
 
 - **Sparing the abbreviation rows keeps most of the Fraktur gain and most of the abbreviations.** NewsEye −1.66 points
@@ -335,6 +373,8 @@ gain is about four fifths of v1's on NewsEye and half on GT-Fraktur.
 Pre-registered (`docs/family/PREREG-ood-exchange.md`, commit `517606e`) before any held-out read. Subject `kraken-german-xix-blb-v1`, donor its parent `kraken-german-xix-v1`. Out-of-domain material the subject reads at 15–30 % and was never trained on: Swiss Federal Council minutes 1848–1903 (18.2 %; parent 11.3 %) and the Basel land register (28.2 %; parent 25.1 %), split by document before any reading; held-out `federal-minutes-heldout` (545 lines, 30 source documents), `basel-grundbuch-heldout` (1,888 lines, 111 pages), own `blb-eval-hand-b` (1,718 lines, 70 pages), each read once on CPU. Candidates from practice and line-disjoint confirmation: A = `C_0` half-way (confirmation: federal −2.31, own −0.02), B = `C_0` transplanted (−2.84, own +0.27). Rule: federal Δ ≤ −1.0 with page-clustered upper end ≤ −0.5; own and Basel upper ends ≤ +0.5.
 
 Held-out, Δ CER in points (page-clustered 95 % interval): A federal −0.35 [−0.57, −0.14], own +0.05 [−0.02, +0.13], Basel −0.50 [−0.74, −0.24]; B −0.46 [−0.75, −0.17], +0.11 [−0.01, +0.25], −1.07 [−1.40, −0.74]. **Neither qualifies (minimum effect on the federal minutes not met); neither is registered.** The stabilisation holds on held-out documents at no own-material cost, but is a sixth of the practice estimate; post hoc, the practice gain sat in a few source documents the held-out side does not contain, so confirmation sets should be document-disjoint, not only line-disjoint. Combined conv moves (`C_0`+`C_6`, `C_0`+`C_3`+`C_6`, all four) add own-material cost (+0.28 to +0.87). Bern lineage (`bern-hertwig-v2` on the A V 1447 Schlussredaktion hand, 29.6 %): its parent reads that hand worse (65.5 %); no conv move helps, the suggested `C_3`+`C_9` half-way costs +1.41; towards catmus_medieval a one-for-one trade; no candidate, held-out unread. Cross-lineage (`wsp/permute.py`): unit permutation by activation correlation is exactly function-preserving (every line identical) and recovers the identity within a lineage, but unrelated pairs (blb-v1 and hertwig-v2 ← McCATMuS) match at unit correlation 0.2–0.4 and every front-end transplant breaks the specific model (+2.6 to +92 points); no candidate, nothing read held-out.
+
+**Correction (30.11.2026; docs/AUDIT_2026-11-14.md A2).** "Before any held-out read" above is true of the two out-of-domain sets, not of the own-material set: `blb-eval-hand-b` had been read on 7 November by the global-interpolation control (docs/CONTROLS_REPORT.md §7), which includes both candidates' states (`C_0` half-way +0.05 points, transplanted +0.11). The own-material criterion was therefore fixed with those results on record. The decision rests on rule 1 (federal minutes, unread until then) and does not change. The "page-clustered" interval of the federal minutes uses the pre-registered unit, `page_<id>`: 533 clusters for 545 lines, close to a line-level interval; by source document (30 clusters) it is not computed yet. Dated note in `docs/family/PREREG-ood-exchange.md`.
 
 ## R14 — C4 control on the uncorrected 25.10 pairs: the gain of R11 depends on the correction (14.11.2026; docs/C4_UNCORRECTED.md, data docs/c4u/)
 
