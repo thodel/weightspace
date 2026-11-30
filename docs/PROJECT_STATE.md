@@ -8,7 +8,7 @@ One page for anyone who opens the repository cold. Details are in the files it n
   - kraken session 2 rerun with a Fable 5.2 programmer (#44);
   - cross-vendor replicates, E1 and E2, with Gemini 4 Argon and GPT-6.2 Astra as programmers (plan #43; runs and report #53, #54, #55; `docs/XVENDOR_REPORT.md`), and E3, the planted-defect controls (#60);
   - kraken session 2 repeated by three more Fable 5.2 runs (#57, `docs/S2_REPEATS.md`) and the parent step at fixed sizes (#58, `docs/S2_PARENT_SWEEP.md`);
-  - TrOCR stage 3, the planted-defect control (R17), and stage 4 with its preregistration, harness and results (R18, `3f75d8f`; B's confirmation read #59), and stage 5 with its preregistration, harness and discovery-half results (R19);
+  - TrOCR stage 3, the planted-defect control (R17), and stage 4 with its preregistration, harness and results (R18, `3f75d8f`; B's confirmation read #59), and stage 5 with its preregistration, harness, discovery-half results and the confirmation reads of A (28 Nov) and B (29 Nov, a second use of B's half; R19, Amendment 4);
   - the atlas synthesis and manuscript Section 6.6 (#42), the atlas explorer (#45, #48);
   - the public Quarto site (#46, #52), licences (#47, #49), dataset provenance (#50) and public model identifiers (#51).
 - **Running:** nothing of this project.
@@ -108,7 +108,7 @@ Planning happens on h1, which has no GPU and no kraken; runs happen on asteraix.
    - the open fact-check items listed in `paper/STATUS.md` (update of 11 Nov).
 7. **Publishing:** the repository and the site are public since 18 Nov; licences (#47, #49), dataset provenance (#50), model identifiers (#51) and the credits on the HF model cards are done. Open (`protocol/PUBLISHING.md`): telling the dataset owner of the defect; authorship and acknowledgements; whether the holders of the private and in-house collections behind `data/` and the atlas images allow them to be public; a Zenodo DOI for a frozen version.
 8. **Branch hygiene and loose ends.**
-   - Fourteen remote branches are merged into `main` and can be deleted (checked again 28 Nov, all still there): `claude/atlas-explorer`, `claude/atlas-l1`, `claude/atlas-l3`, `claude/atlas-synthesis`, `claude/factcheck-addendum2`, `claude/manuscript-medium-fixes`, `claude/manuscript-table1-caption`, `claude/planted-fable-p3-attempt2`, `claude/site-explorer`, `claude/site-title`, `claude/xvendor-e2`, `claude/xvendor-plan`, `docs/status-14nov`, `site/quarto`. `claude/trocr-stage0-9ababb` (TrOCR stages 0-4) is merged up to `70df3f7`; keep it while its session works.
+   - The fourteen merged remote branches listed here on 28 Nov were deleted on 30 Nov. Three more are now fully merged into `main` and can go once their sessions are archived: `claude/harness-guards`, `claude/trocr-stage0-9ababb`, `claude/trocr-stage5-confirm-A`.
    - The pack's `describe.md` prints the no-break space like a plain space; several programmers took it for a planted defect (`docs/CONTROLS_REPORT.md` §11.2). Fix before the next pack is built.
    - On asteraix, keep the worktrees `weightspace-blocks` and `weightspace-family`, which hold git-ignored data, until that data is archived.
    - Remove the other worktrees once their sessions are archived. That includes `weightspace-protocol` and the `.claude/worktrees/*` of finished sessions.

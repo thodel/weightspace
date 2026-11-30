@@ -31,3 +31,6 @@ crops were dropped (amendment 3) and the run repeated.
 - **For the article:** on these models weight-space programming is beaten by retraining on the practice
   material at every setting run; what remains for it is the case without data or training.
 - Open for Tobias: whether the confirmation half is read for stage 5.
+
+*Added 30 Nov:* both halves were read once, A on 28 Nov and B on 29 Nov (B's a second use); arm I and
+retraining's lead replicate on both. Numbers in [R19](../results.md#r19).
