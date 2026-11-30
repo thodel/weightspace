@@ -1,8 +1,9 @@
-# Project state (28 November 2026, CET)
+# Project state (30 November 2026, CET)
 
 One page for anyone who opens the repository cold. Details are in the files it names.
 
-- **Main:** TrOCR stage 5 merged on 26 Nov (after `2c2db73`), plus the documentation updates after it; on 28 Nov the protocol journal, the results page of the site and the status pages were brought up to date (journal entries for R14, TrOCR stages 2–5 and E1/E2; site results R14–R19).
+- **Main:** since 28 Nov: the stage-5 confirmation reads of A and B, the harness guards and pinned runs of the 14 Nov audit (phase 2, step 3.1), audit phase 1 (Reichenau held-out list, twin pages), and the article brought up to date with every merged result (#62, #63). On 28 Nov the protocol journal, the results page of the site and the status pages were brought up to date (#61).
+- **Remote branches:** only `main`; the 17 merged branches were deleted on 30 Nov.
 - **Open pull requests:** none.
 - **Merged since 14 Nov:**
   - kraken session 2 rerun with a Fable 5.2 programmer (#44);
@@ -10,7 +11,12 @@ One page for anyone who opens the repository cold. Details are in the files it n
   - kraken session 2 repeated by three more Fable 5.2 runs (#57, `docs/S2_REPEATS.md`) and the parent step at fixed sizes (#58, `docs/S2_PARENT_SWEEP.md`);
   - TrOCR stage 3, the planted-defect control (R17), and stage 4 with its preregistration, harness and results (R18, `3f75d8f`; B's confirmation read #59), and stage 5 with its preregistration, harness, discovery-half results and the confirmation reads of A (28 Nov) and B (29 Nov, a second use of B's half; R19, Amendment 4);
   - the atlas synthesis and manuscript Section 6.6 (#42), the atlas explorer (#45, #48);
-  - the public Quarto site (#46, #52), licences (#47, #49), dataset provenance (#50) and public model identifiers (#51).
+  - the public Quarto site (#46, #52), licences (#47, #49), dataset provenance (#50) and public model identifiers (#51);
+  - documentation to 28 Nov (#61) and the record of the stage-5 confirmation reads (#64);
+  - the article: session-2 reruns, cross-vendor planted defects and adapter replicates (#62, 29 Nov); the TrOCR track as 6.8 and 7.12 and the epic #3 readings on unseen lines as 6.7 (#63, 30 Nov);
+  - from the audit of 14 Nov (`docs/AUDIT_2026-11-14.md`), merged directly into `main` on 29–30 Nov:
+    - phase 2: the harness guards (persistent freeze, held-out log, one keep rule, refused bad first passes, a sandbox that hides held-out files, `wsp.logcheck`: 372 of 372 logged decisions re-derived) and step 3.1 (`wsp.runselect`, 119 pinned cells);
+    - phase 1: a Reichenau held-out list without duplicates, errata to R4, R9, R12 and R13, the Kurrent twin pages, two counts in the controls report.
 - **Running:** nothing of this project.
 
 ## What this is
@@ -22,7 +28,7 @@ Weight-space programming (Takehi, Teoh, Zhang, Khattab, blog of 2 Nov 2026) trie
 3. edit;
 4. measure against held-out data and against ordinary merging and retraining.
 
-Planning happens on h1, which has no GPU and no kraken; runs happen on asteraix. The article for JDMDH is in `paper/`. The protocol site (MkDocs, not yet published) is in `protocol/`.
+Planning happens on h1, which has no GPU and no kraken; runs happen on asteraix. The article for JDMDH is in `paper/`. The protocol (MkDocs) is in `protocol/`; it is published as part of the public site.
 
 ## Phases and tracks
 
@@ -37,7 +43,8 @@ Planning happens on h1, which has no GPU and no kraken; runs happen on asteraix.
 | Adapters | sessions on the LoRA adapter `qwen3.5-4b-german-kurrent-xvi-xix-page-v2` of Qwen3.5-4B | `docs/ADAPTER_REPORT.md` (R10), `docs/PHASE5_PLAN.md`, `docs/PHASE5_REPORT.md` | first track, the phase-5 session (Opus 5.5) and its replicates with Fable 5.1 (#25, `docs/PHASE5_FABLE_REPORT.md`, RESULTS R10b), Gemini 4 Argon and GPT-6.2 Astra (#55, `docs/XVENDOR_REPORT.md` §6) merged |
 | Epic #3: visualise layers | frame map, layer probes, decision views, α overlay, output-layer geometry, pages for both lineages | `docs/viz/README.md`, `protocol/docs/figures/` | done; checked on unseen practice lines (12 Nov): probe findings hold, block roles partly, part-block hypotheses withdrawn; issue closed |
 | Protocol site | MkDocs Material, journal of every step, results R1-R19, amendments A1-A5; public Quarto site in the dhbern layout, which includes the protocol pages and the atlas explorer | `protocol/`, `protocol/PUBLISHING.md`, `site/` | **public since 18 Nov** at <https://thodel.github.io/weightspace/>; deploys from `main` on every push (`.github/workflows/site.yml`) |
-| Article | JDMDH manuscript, draft 3, with a second fact-check (10 Nov) and its fixes | `paper/manuscript.md`, `paper/factcheck_draft3.md`, `paper/STATUS.md` | draft 3; R13 and the phase-5 Opus session folded in on 11 Nov; medium and low fact-check findings fixed 14 Nov; not yet in the text: the adapter Fable replicate (#25), kraken session 2 with Fable (#27), the planted defects with Fable (#28), the epic #3 corrections (#30), the C4 control on uncorrected pairs (R14), the session-2 repeats and sweep (#57, #58), E1 and E3 across vendors (#55, #60), and the TrOCR track (R15–R19) |
+| Article | JDMDH manuscript, draft 3, with a second fact-check (10 Nov) and its fixes | `paper/manuscript.md`, `paper/factcheck_draft3.md`, `paper/STATUS.md` | draft 3, about 22,900 words; every merged result is in the text (29–30 Nov, #62, #63: session-2 reruns, cross-vendor controls, epic #3 on unseen lines as 6.7, TrOCR as 6.8 and 7.12). Not yet in it: the audit errata to the Reichenau numbers (7.10) |
+| Audit of 14 Nov | tests, four reviews and a plan in seven phases | `docs/AUDIT_2026-11-14.md` | phase 1 done on h1 as far as possible without readings; phase 2 and step 3.1 done; the rest of phase 3 and phases 4–7 not started |
 | Literature | search log, related-work report, reading notes, bib | `docs/SEARCH_LOG.md`, `docs/RELATED_WORK.md`, `docs/related_work/`, `refs/` | done; OpenAlex Q4-Q10 incomplete |
 | Epic #12 | LLM playbook | `docs/epics/` | proposed, not started |
 | Epic #13: activation atlas | L0 viewer and L2 occlusion (`wsp.atlas`); L3 mean ablation (`wsp.atlas_ablate`); L1 selectivity (`wsp.atlas_select`) | `docs/ATLAS_REPORT.md`, `docs/atlas/` | L0 and L2 done and merged (13 Nov, #32); Gate 1 fails for both models (hit share 0.61 and 0.73 < 0.80), so viewers claim activation, not location; conv receptive field 140 px confirmed. L3 done (14 Nov, rule fixed first): no single unit moves CER ≥ 1 point except `hertwig-v2` `C_0 ch 3`; top-10 `C_0` groups silence both models; character circuits hold for 7 of 11 characters in `hertwig-v2` and only `t` in `xix-blb-v1`, almost all in conv blocks; no space circuit in either model; dead-filter prediction holds; fine-tune weight change does not predict importance (ρ ≈ 0). L1 done (14 Nov, rule fixed first): sparse probes code characters from `C_6` (xix) / `C_3` (hertwig) on, BiLSTM forward units carry the previous and reverse the next character; no single unit beats the random network's bar (claim S fails), so **Gate 2 fails for both models** and the atlas stays descriptive (L3 circuits shown as descriptions); seed runs reproduce the units almost exactly but mostly by inheritance from the shared parent. L4 not started (needs Gate 2). Closing synthesis (15 Nov) answers the epic's five questions in `docs/ATLAS_REPORT.md`; Section 6.6 of the manuscript |
@@ -80,12 +87,14 @@ Planning happens on h1, which has no GPU and no kraken; runs happen on asteraix.
   - The same data from two origins moves the weights almost orthogonally.
   - Stage 2 (seed null, six reruns of the recorded recipe on card 0, R16): held-out CER 20.04 % mean over five seeds (sd 0.14; recorded 19.74 %), so edits under about 0.5 points are retraining noise. Magnitude traces (encoder move 0.039, hump, tied-embedding share 0.85, encoder/decoder 0.14) reproduce across seeds; move directions do not (same-recipe cosine 0.36 encoder, 0.19 decoder); a sibling run is farther (0.108) than the parent (0.088).
   - Stage 3 (planted-defect control, R17, 18-19 Nov): 14 planted models of `from-kurrent-v2`, 12 scored defects all count on held-out (1.54 to 13.42 points). Core eight: Sonnet 5.5 with donor repairs 7, without donor 1 (p06; p01 crashed), blind (no passes) 7, Fable 5.2 7 and one partly (p10 26 %); rule list 4, scale search 0. No harmful keep. Gate 3 met. With the donor most repairs are a lookup of the parent tensor; p10 (noise on every matrix) is repaired by no arm.
-  - Stage 4 (programmer sessions on healthy models, R18, 20-24 Nov): on A and B a single global interpolation toward the donor (arm I: A −4.09, B −3.36 CER points on the discovery half) beats every exchange cell and every programmer result. Programmer gains on A are all pulls toward the donor (best −3.73, P1); with the donor absent or blind nothing is kept; on B one donor-free edit (cross-attention output ×1.15, found by three sessions) gives −0.70. Gate 4 not met on either subject. The confirmation half was read once, for B only (PR #59, amendment 6): the `cross.o` edit −2.06 [−2.86, −1.31], arm I −7.36 [−9.19, −5.47], edit still below arm I; subject A's confirmation half is unread.
+  - Stage 4 (programmer sessions on healthy models, R18, 20-24 Nov): on A and B a single global interpolation toward the donor (arm I: A −4.09, B −3.36 CER points on the discovery half) beats every exchange cell and every programmer result. Programmer gains on A are all pulls toward the donor (best −3.73, P1); with the donor absent or blind nothing is kept; on B one donor-free edit (cross-attention output ×1.15, found by three sessions) gives −0.70. Gate 4 not met on either subject. In stage 4 the confirmation half was read once, for B only (PR #59, amendment 6): the `cross.o` edit −2.06 [−2.86, −1.31], arm I −7.36 [−9.19, −5.47], edit still below arm I. A's half was read in stage 5.
   - Stage 5 (comparators, R19, 26 Nov): continued training on the practice lines beats arm I on both subjects (C4-small A −5.45, B −5.53 against −4.09, −3.36; C4-big −9.38, −11.28); the six-sibling average on A is below arm I (−2.40); B ceiling comparators −9.4, −9.2; shams null. Discovery half, plus subject A's confirmation half read once (28 Nov): arm I −3.57 [−4.40, −2.72] and `c4big-A-lr1e-5-s3` −10.00 [−11.36, −8.51], both replicating; and B's half (second use, 29 Nov): `c4big-B-lr1e-5-s2` −15.87 [−18.75, −12.89], vs arm I −8.51 [−9.93, −6.97], beats.
 - **Data findings:**
   - the Hertwig export defect (44 of 50 pages; repaired on HF, commit `dda578ea`);
   - a held-out set that was half a printed book (replaced by `blb-eval-hand`);
   - in the Reichenau incunable dataset, 39 of 59 validation pages are identical to train pages;
+  - the Reichenau held-out list counted 1,760 of its 4,374 lines twice (42 of 58 pages under two document ids; audit A1). On the list without duplicates, `latin_incunabula` v2 is no longer measurably worse on its own material (+0.035 [−0.006, +0.076]); R4, R9 and R12 carry errata;
+  - three pages of `kurrent-val-holdout-64` carry the reference text of a practice page (audit A3); new lists `kurrent-val-holdout-61` and `kurrent-val-63`;
   - shared source documents behind different container ids in the out-of-domain sets (audited out before any read).
 
 ## Open items
@@ -94,7 +103,7 @@ Planning happens on h1, which has no GPU and no kraken; runs happen on asteraix.
 
 1. **TrOCR track:** stages 3 and 4 are done and merged (R17, Gate 3 met; R18, Gate 4 not met on either subject). Open for Tobias: the name of the class "below arm I" in section 7 of `docs/TROCR_STAGE4_PREREG.md` (reported as such, not as "merge"), and the stage-6 write-up (item 10); both confirmation halves are read (A once in stage 5; B in stage 4 and again for a C4-big model in stage 5). Also open: the parents' corpora question of `docs/trocr/STAGE0.md` §8, item 4 (Laßberg or BLB material in the Kurrent or XVI-XVII training data?).
 
-2. **Offer `latin_incunabula` v3 for use?** It is registered and disabled. It is the better candidate for editions that keep abbreviations, while v1 has the larger Fraktur gain.
+2. **Offer `latin_incunabula` v3 for use?** It is registered and disabled. It is the better candidate for editions that keep abbreviations, while v1 has the larger Fraktur gain. After the audit's corrected Reichenau list, v2's verdict is open until the abbreviation intervals are recomputed from the readings on asteraix (audit 1.2).
    **And `kraken-bern-combined-wsp-v1`?** The Fable replicate of kraken session 2, registered and disabled. Held-out −0.57 (harness, lines) and −2.16 [−3.32, −1.05] through the serving path. The interpolation part carries the gain on both measures. The hand reversal appears for every edited model, so it belongs to the measurement (`docs/KRAKEN_S2_FABLE.md` §6). Since then three more programmers found the same direction, but only this run's page interval excludes 0 (see the session-2 finding above); the case for offering it rests on the direction, which a short retrain on corrected data (R11) gives as well.
 3. **Rotate leaked secrets:** the Zotero API key, and the Nextcloud admin and database passwords.
 4. **Amendments:** A3 (donor rule and practice side; the 12 Nov visualisation rerun is one more case for it) and A5 (sham noise floor for page-level sessions) are proposed, not adopted. A4 (page-clustered intervals) is adopted.
@@ -103,12 +112,14 @@ Planning happens on h1, which has no GPU and no kraken; runs happen on asteraix.
    - a fine-tune with the first conv layer frozen (Track C).
 6. **Article:**
    - authors, availability, funding, AI statement, licences, public release (6 `[TODO]`);
-   - length, about 18,000 words against the roughly 7,000 an editor expects;
-   - whether and where the text takes up the reruns: 9.3 (adapter replicates and shams: Fable #25, Gemini and GPT #55), 7.x (kraken session 2 by five programmers: #27, #44, #53; one page interval of five excludes 0, so the text should report a shared direction, not a single gain), 7.6 (planted defects, #28), and the epic #3 corrections on unseen lines (#30);
-   - the open fact-check items listed in `paper/STATUS.md` (update of 11 Nov).
+   - length, about 22,900 words against the roughly 7,000 an editor expects;
+   - the title still says "on a family of kraken models", which no longer covers the TrOCR sections;
+   - the audit's Reichenau errata (7.10) and its phase 4 (draft 4: the contradictions E1–E3 and the fifteen open fact-check findings, E5);
+   - the open items listed in `paper/STATUS.md`.
 7. **Publishing:** the repository and the site are public since 18 Nov; licences (#47, #49), dataset provenance (#50), model identifiers (#51) and the credits on the HF model cards are done. Open (`protocol/PUBLISHING.md`): telling the dataset owner of the defect; authorship and acknowledgements; whether the holders of the private and in-house collections behind `data/` and the atlas images allow them to be public; a Zenodo DOI for a frozen version.
 8. **Branch hygiene and loose ends.**
-   - The fourteen merged remote branches listed here on 28 Nov were deleted on 30 Nov. Three more are now fully merged into `main` and can go once their sessions are archived: `claude/harness-guards`, `claude/trocr-stage0-9ababb`, `claude/trocr-stage5-confirm-A`.
+   - Remote branches: none besides `main` (17 merged branches deleted on 30 Nov).
+   - Audit work that needs asteraix: the two `-unique` re-aggregations and the cause of the 42 doubled pages (phase 1), `kurrent_twins.py` for the clean and corrupted adapter, the sandbox check (2.9) and the weight replay (2.11).
    - The pack's `describe.md` prints the no-break space like a plain space; several programmers took it for a planted defect (`docs/CONTROLS_REPORT.md` §11.2). Fix before the next pack is built.
    - On asteraix, keep the worktrees `weightspace-blocks` and `weightspace-family`, which hold git-ignored data, until that data is archived.
    - Remove the other worktrees once their sessions are archived. That includes `weightspace-protocol` and the `.claude/worktrees/*` of finished sessions.
