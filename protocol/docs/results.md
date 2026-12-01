@@ -103,6 +103,14 @@ lineage in 11 of 13 pairs; a shared name predicts relatedness in 1 of 17
 pairs, a near-identical codec in 23 of 23. Blank-bias rise relative to the
 other biases in 11 of 11 parent → child pairs. [Journal](journal/2026-11-07-c-zoo-survey.md).
 
+*Correction, 30 Nov 2026.* The paragraph above is the first run of 7 November,
+which had 30 of the 37 public models; the survey was completed on 13 November
+([journal](journal/2026-11-13-a-zoo-complete.md)). With all 37: weights agree
+with the documented lineage in 14 of 16 pairs (was 11 of 13); a near-identical
+codec predicts relatedness in 26 of 26 pairs (was 23 of 23), a shared name in
+1 of 17 as before; the blank-bias rise relative to the other biases holds in
+14 of 14 pairs (was 11 of 11), with the limit of the erratum below.
+
 *Erratum, 30 Nov 2026.* "Relative to the other biases" was computed over all
 rows of each model; where the child's alphabet grew, the two means are over
 different characters. On the rows both models share the rise is checked for 7
@@ -177,7 +185,9 @@ At least as good as the best weight edit (−0.39). Gain on the Hertwig lines.
 Not shown: that the correction rather than more training causes it.
 [Journal](journal/2026-11-08-b-c4-retrain.md).
 
-## Phase 5 adapter session — no held-out gain { #phase5 }
+<a id="phase5"></a>
+
+## R10b — Phase 5 adapter session: no held-out gain { #r10b }
 
 `20261107-kurrent-page-v2-b10-1`: practice CER 0.4515 → 0.3470; 733 held-out
 pages 0.4012 → 0.4036, Δ +0.24 points [−3.5, +3.9]. The edit swaps which pages
@@ -226,6 +236,10 @@ Thirteen TrOCR models (seven of the Bern family, six third-party). Lineage is re
 small fine-tunes, and the unused ViT pooler is an exact lineage marker. The decoder moves 3–5 times
 more than the encoder; consecutive fine-tunes move orthogonally. Gate 1 passes.
 [Journal](journal/2026-11-11-e-trocr-stage1.md).
+
+*Correction, 30 Nov 2026.* "3–5 times" does not follow from the table it summarises: the decoder
+moves 4.7 to 7.6 times more than the encoder, and 2.5 to 3.0 times when the embedding table is
+left out.
 
 ## R16 — TrOCR stage 2: the seed null { #r16 }
 

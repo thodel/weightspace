@@ -146,3 +146,11 @@ Draft 4 carries out phase 4 of `docs/AUDIT_2026-11-14.md`. The two updates above
 - **Before submission:** recheck the novelty claim of 5.4 against the databases the search could not reach; read `amirgaliyev_comparative_2026` in full; check two bibliography entries against their sources (`factcheck_draft4.md`, section E).
 - The edits of this pass have not been read by a second instance.
 
+
+## Update 30 Nov 2026 (CET), fourth: audit phase 5 (documents and data descriptions)
+
+The manuscript was not edited in this phase. Three things it should take up at the next pass:
+
+- **A held-out object with training-side text.** Object K 2912,28 of `blb-eval-hand` (52 of 2,272 lines; in the discovery half of the TrOCR split) is a verse fragment whose text is also in two training objects (`data/heldout/README.md`). It moves no stage 5 read by more than 0.14 points (`docs/trocr/stage5_without_K2912-28.md`); the kraken numbers are not recomputed. A sentence for the "Held-out reuse" or the data bullet of Section 10.
+- **Amendment A3** now carries a correction: validation-side practice holds for the validation sessions and the adapter sessions, not for the planted-defect controls and the reruns of session 2. Sections 3.2, 7.4 and 7.6 already say which practice set each used; Appendix B has no row for the correction yet.
+- **`data/README.md` and `data/OVERLAP.md`** can be cited in the data-availability statement as the description of every list and of what the lists share.

@@ -176,7 +176,10 @@ single numbers.
 ### 2.6 Kraken and the DH literature
 
 `kiessling_version_2025` gives the architecture of kraken 5 (three
-convolutional layers, three BiLSTM layers of 200 units, a linear output layer,
+convolutional layers [*note, 30.11.2026: the default specification the models
+here were trained with has four convolutional blocks, as the manuscript says;
+whether the paper's own text says three was not rechecked for this note*],
+three BiLSTM layers of 200 units, a linear output layer,
 VGSL-defined shapes, a many-to-many codec between labels and code points, no
 language model) and no model analysis; the word "blank" does not occur in it.
 The DH literature on kraken, PyLaia, Transkribus and eScriptorium consists of

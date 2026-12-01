@@ -28,8 +28,9 @@ characters, about 4 M parameters) fine-tuned on historical German handwriting.
     - **Positive control:** the method repairs planted, localised defects, but
       so do a blind programmer and a rule list. That holds with Sonnet 5.5 and
       Fable 5.1 programmers, and with GPT-6.2 Astra; Gemini 4 Argon trails.
-      The one diffuse defect repaired by measuring was repaired by one of the
-      two Claude models only.
+      The one diffuse defect (noise on every weight) was repaired with
+      measuring by two of the four programmer models (Sonnet 5.5 and
+      GPT-6.2 Astra) and not by the other two.
     - **Vision-language adapter:** four programmer models (Opus 5.5, Fable 5.1,
       Gemini 4 Argon, GPT-6.2 Astra) independently kept the same kind of edit.
       It gave a large practice gain from pages that stop looping, and none on

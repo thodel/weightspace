@@ -1,4 +1,4 @@
-# Model inventory (state 06.11.2026)
+# Model inventory (written 06.11.2026; corrections of 07.11., 13.11. and 30.11.2026 are dated in the text)
 
 Every kraken model the gateway on idhefix serves is listed in
 `serving-atr-inference/config/models.yaml`. 37 of the kraken models are third-party Zenodo
@@ -83,6 +83,11 @@ Known weight-space fact (measured in `KRAKEN_PLUS.md`): the trailing
 parameters are padding-only and never receive a gradient; only 43,520 (512 × 85)
 act. `Cr1,1,85,1,1` is the same function with 11 M fewer weights. That is a
 lossless weight-space edit and the natural first exercise for the harness.
+
+*Note, 30.11.2026.* The two counts above are those of the earlier project's
+report (`KRAKEN_PLUS.md`). The checkpoint the rewrite was run on has
+15,207,871 parameters, of which 11,054,080 (85 × 512 × 254) are the padding
+rows (`docs/RESULTS.md` R1); the manuscript uses the latter.
 
 ## Ground truth and evaluation sets
 

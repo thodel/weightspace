@@ -1,6 +1,22 @@
 # Plan — weight-space programming for ATR models
 
 Written 06.11.2026 (CET), revised the same day. Status: proposal, nothing run yet.
+
+> **Historical document (note of 30.11.2026).** This is the plan as written before anything was
+> run; the text below is kept as it was. What was done since is in
+> [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md) and [docs/RESULTS.md](docs/RESULTS.md); the rules
+> that are in force are in [docs/PROTOCOL.md](docs/PROTOCOL.md). Three statements below were
+> overtaken:
+>
+> - "seven in-house kraken models": six are in-house; the seventh model of the lineage,
+>   `cursive_inzigkofen`, is a public parent ([docs/MODELS.md](docs/MODELS.md)).
+> - "`combined-v1` (28.8 %) is worse than its parent and sibling (16.7 %)": the two figures were
+>   scored on mismatched pages or on different sets; on correctly paired pages `combined-v1` is the
+>   best of its family (docs/PHASE3_REPORT.md).
+> - "CTC over ~100–150 classes": the output layers of the six models have more than 200 rows
+>   (224 to 296 by the count of the audit of 14.11.2026).
+>
+> The "where things run" sentence still holds, and section 7's open decisions were all taken.
 **Where things run:** h1 (this box) holds the plan and the code; every run,
 every forward pass and every weight file lives on **asteraix**
 ([docs/ASTERAIX_RUNBOOK.md](docs/ASTERAIX_RUNBOOK.md)).

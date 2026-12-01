@@ -3150,7 +3150,11 @@
     "when": "2026-11-08T09:51:32.763861+00:00",
     "wall_s": 29419.7
   },
-  "deviations": [],
+  "deviations": [
+    "first run of program_01.py refused before any pass (card room) after the harness had counted the pass; budget.json reset from 1 to 0 by hand, no reading produced (log event 4) (added 30.11.2026 from log.jsonl; audit D7)",
+    "passes 3 (H1b) and 4 (H2) ran in a new process that had lost the reference states, so their logged vs_kept values are wrong; recomputed against the kept H1 state in the note of log event 25, both refusals stand (added 30.11.2026 from log.jsonl; audit D7)",
+    "frozen twice, 29 s apart, with no pass or edit between (log events 41 and 45) (added 30.11.2026 from log.jsonl; audit D7)"
+  ],
   "final_file_sha256": "3f68caa54bdcf9c92563a33009c3bb4ea8d8f02c237a08f79064e804455d02cd",
   "subject": "/home/tobias/atr-cache/wsp/adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v2",
   "name": "20261107-kurrent-page-v2-b10-1",

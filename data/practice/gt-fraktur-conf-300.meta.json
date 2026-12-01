@@ -10,7 +10,7 @@
   ],
   "sha256": "3ab40b85005a5eaae8b2d39a17ae9ae781f19b5cfa72ea76acc835f8ae8e758a"
  },
- "n": 700,
+ "n": 300,
  "seed": 20261108,
  "candidates": 14609,
  "sha256": "f0749b3fb9d75a0605ea85e928d05fe3d5fe26585641b3d3043b5c0af53b385e",
@@ -26,8 +26,7 @@
   "543314",
   "543315",
   "543405",
-  "543407",
-  "zpk_1838_01_0033"
+  "543407"
  ],
  "skipped": [],
  "selection": "confirmation set: 700 lines sampled with seed 20261108, minus the 12 that are in gt-fraktur-300, first 300 kept (disjoint from gt-fraktur-300)",
@@ -39,5 +38,7 @@
   "licence": "CC0-1.0",
   "upstream": "https://github.com/ubtue/gt-fraktur",
   "upstream_owner": "Universitätsbibliothek Tübingen"
- }
+ },
+ "sampled": 700,
+ "corrected": "30.11.2026 (audit D6): 'n' gave the size of the first draw (700) for a list of 300 lines; it is now the number of lines in the list, and the draw is under 'sampled'. The list and its sha256 are unchanged. 'documents' listed 13 documents, among them zpk_1838_01_0033, a document of gt-fraktur-heldout that has no line in this list; it now lists the 12 documents of the list."
 }

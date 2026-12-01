@@ -56,3 +56,9 @@ protocol in [SEARCH_LOG.md](SEARCH_LOG.md)).
 Every number in the text links to a `runs/<session>/summary.json`; every
 figure has a script under `scripts/figures/`; the protocol's deviations list
 is reproduced in the appendix.
+
+*Note, 30.11.2026.* `scripts/figures/` was never created. The figures are
+drawn by `python -m wsp.viz` into `protocol/docs/figures/` (`paper/README.md`),
+the layer views by `wsp.layerview` and `wsp.alpha_overlay`
+(`docs/viz/README.md`). A number that comes from an aggregation and not from
+one session refers to the report that holds its table.
