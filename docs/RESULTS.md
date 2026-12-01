@@ -220,12 +220,18 @@ per-line counts (`docs/family/reichenau-heldout-unique-totals.md`):
 
 - **v2's Reichenau CER is not worse by the rule.** The lower bound of its interval is −0.006 points; "its Reichenau CER
   rises by 0.04 points (interval excluding 0)" in the reading below does not hold on the unique lines.
-- **Not recomputed yet:** the abbreviation-block intervals and the sub-collection rows need the candidates' readings, which are not in the repository (`python -m wsp.candidates latin_incunabula-unique` and `latin_incunabula-v3-unique` where the readings are). v2 then rests on one
-  criterion: MUFI, +0.010 [+0.003, +0.019] on the duplicated rows, a lower bound of 0.003 points. If that interval reaches
-  0 on the unique lines, v2 qualifies under R9's rule and the choice is v2, not "none". v1's abbreviation loss (MUFI
-  +0.110, lower bound +0.092) is far from 0.
-- **Until that is run, R9's decision on v2 is open.** No model was enabled on the strength of R9, and R12 chose v3 under
-  its own rule, so nothing in use depends on it.
+- **Abbreviation blocks, recomputed 30.11.2026** on asteraix from the stored readings of v1 and v2
+  (`python -m wsp.candidates latin_incunabula-unique`, `docs/family/candidates-latin_incunabula-unique.md`; every
+  repeated line was read the same way by both models, which the script checks). v1: MUFI +0.101 [+0.080, +0.124]
+  (342 → 451), Combining Diacritical Marks +0.041 [+0.012, +0.071]; it still loses abbreviations. v2: MUFI +0.009
+  [−0.002, +0.020] (342 → 352), Combining +0.010 [−0.007, +0.028], Latin Extended-D −0.001 [−0.006, +0.003]; no
+  interval lies entirely above 0, on the whole set or in either sub-collection.
+- **So by R9's rule v2 qualifies and the rule's choice is v2, not "none"**, by a margin of 0.002 points on MUFI and
+  0.006 on its own collection. The rule's next step (a serving-path reading of v2 on the 58 pages, and enabling it if
+  that is not worse) has **not** been taken; it needs Tobias's go-ahead. v2 is not registered. R12 chose v3 under its
+  own rule; nothing in use depends on R9.
+- **v3 (R12):** its stored held-out readings were not found on asteraix, so `latin_incunabula-v3-unique` could not be
+  run; its abbreviation criterion is still the one on the duplicated rows.
 
 **Reading.**
 

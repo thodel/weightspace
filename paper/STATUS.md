@@ -146,3 +146,11 @@ Draft 4 carries out phase 4 of `docs/AUDIT_2026-11-14.md`. The two updates above
 - **Before submission:** recheck the novelty claim of 5.4 against the databases the search could not reach; read `amirgaliyev_comparative_2026` in full; check two bibliography entries against their sources (`factcheck_draft4.md`, section E).
 - The edits of this pass have not been read by a second instance.
 
+## Update 30 Nov 2026 (CET), fourth: Reichenau abbreviation counts in 7.10
+
+The abbreviation counts and intervals of the first two candidates were re-aggregated on the 2,614 lines from their stored readings on asteraix (`python -m wsp.candidates latin_incunabula-unique`, `docs/family/candidates-latin_incunabula-unique.md`). The `[TODO]` in 7.10 is gone.
+
+- First candidate: MUFI 342 → 451, +0.10 [+0.08, +0.12]; lowercase −0.07. It still loses abbreviations.
+- Second candidate: MUFI 342 → 352, +0.01 [−0.002, +0.020]; no abbreviation interval lies entirely above zero. With its own-collection change (+0.04 [−0.01, +0.08]) it **meets the rule fixed beforehand**, at the margin. 7.10, the abstract, RQ2, the conclusion and Appendix B say so. The rule's serving-path reading has not been run (needs Tobias).
+- Third candidate: its stored readings were not found, so its abbreviation criterion stays on the 4,374 rows, as 7.10 says.
+

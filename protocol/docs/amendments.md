@@ -27,9 +27,11 @@ change on its own collection becomes +0.04 [−0.01, +0.08] and no longer
 excludes 0; v2 is then disqualified by one abbreviation interval alone.
 [R12](results.md#r12): v3 −0.01 [−0.06, +0.03], unchanged in direction.
 
-**Still open:** the abbreviation-block intervals of R9 and R12 need the
-candidates' readings and are being recomputed. Until then the decision on v2
-is open; v3's choice stands on the criteria recomputed so far.
+**Recomputed the same day** from the stored readings: v1 still loses
+abbreviations (MUFI +0.10 [+0.08, +0.12]); v2 no longer does (MUFI +0.009
+[−0.002, +0.020]), so by R9's rule it qualifies, at the margin. The rule's
+serving-path reading of v2 has not been run. v3's stored readings were not
+found, so its abbreviation criterion is still on the repeated rows.
 
 ## E2 — Erratum: four readings that depended on an arbitrary choice { #e2 }
 
