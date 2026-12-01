@@ -288,8 +288,9 @@ better than latin_incunabula (v1: NewsEye −2.04, GT-Fraktur −0.44 points; v2
 Latin-German Reichenau pages (v1 clearly, 523 → 719 MUFI errors; v2 narrowly, 523 → 541), and v2's Reichenau CER
 rises by 0.04 points. By the rule fixed beforehand neither qualifies; neither is enabled.
 *Erratum, 30.11.2026 (docs/RESULTS.md R9):* on the 2,614 unique Reichenau lines v2's rise is +0.035 [−0.006, +0.076],
-no longer excluding 0. v2 is then disqualified by the MUFI interval alone, which has still to be recomputed on the unique
-lines from the candidates' readings; until then the decision on v2 is open.
+no longer excluding 0, and its MUFI change, recomputed on the unique lines from the stored readings, is +0.009
+[−0.002, +0.020] (342 → 352): by the rule v2 qualifies, at the margin. The serving-path reading the rule asks for next
+has not been run; v2 is not registered. v1 still loses abbreviations (MUFI +0.101 [+0.080, +0.124]).
 
 **Answer so far:** the shared front end (RQ2) is where exchange can stabilise without cost (RQ3): half-way
 in the default architecture, fully in the group-norm architecture, where the front end is functionally the

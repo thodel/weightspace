@@ -157,9 +157,10 @@ Preregistered rule. Both read held-out Fraktur better (v1 −2.04 / −0.44, v2
 collection. Neither enabled. [Journal](journal/2026-11-07-g-candidate-decision.md).
 
 *Erratum, 30.11.2026:* on the 2,614 unique lines v2's change on its own
-collection is +0.04 [−0.01, +0.08], no longer excluding 0. Whether v2 still
-loses abbreviations on the unique lines is being recomputed; until then the
-decision on v2 is open. See [E1](amendments.md#e1).
+collection is +0.04 [−0.01, +0.08], no longer excluding 0, and its MUFI
+change is +0.009 [−0.002, +0.020]: by the rule v2 qualifies, at the margin. The
+serving-path reading the rule asks for next has not been run; v2 is not
+registered. See [E1](amendments.md#e1).
 
 ## R10 — Adapter session A4 { #r10 }
 
