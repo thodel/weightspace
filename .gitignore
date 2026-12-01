@@ -1,6 +1,9 @@
 # weights and data never go into git (16 MB per model, images are archival)
 models/*
 data/*
+!data/README.md
+!data/OVERLAP.md
+!data/overlap-matrix.json
 !data/family/
 !data/practice/
 data/practice/*
@@ -23,6 +26,7 @@ runs/*/readings/
 __pycache__/
 .venv/
 !models/DIGESTS.md
+!models/PLANTED_DIGESTS.md
 
 # built protocol site
 protocol/site/

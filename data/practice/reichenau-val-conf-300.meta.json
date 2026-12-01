@@ -10,7 +10,7 @@
   ],
   "sha256": "5b4690e854195794e42edece1a13976e5f1fb0ecf3fd920114090e6ea08e7c3a"
  },
- "n": 700,
+ "n": 300,
  "seed": 20261108,
  "candidates": 2876,
  "sha256": "bc3feba0613c75ada329660e9f8f1382e8fef4c1b6a07931bff3a8c0107a8f5c",
@@ -28,5 +28,7 @@
   "licence": "CC BY-SA 4.0",
   "upstream": "https://doi.org/10.5281/zenodo.11046062",
   "upstream_owner": "Badische Landesbibliothek"
- }
+ },
+ "sampled": 700,
+ "corrected": "30.11.2026 (audit D6): 'n' gave the size of the first draw (700) for a list of 300 lines; it is now the number of lines in the list, and the draw is under 'sampled'. The list and its sha256 are unchanged."
 }

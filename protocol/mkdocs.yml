@@ -72,6 +72,8 @@ nav:
       - "2026-11-11 · TrOCR stage 0: fetch, subject, C0": journal/2026-11-11-d-trocr-stage0.md
       - "2026-11-11 · TrOCR stage 1: the family as weights": journal/2026-11-11-e-trocr-stage1.md
       - "2026-11-11 · Planted defects with a Fable programmer": journal/2026-11-11-c-planted-fable.md
+      - "2026-11-12 · The 7 Nov readings on unseen lines": journal/2026-11-12-a-readings-unseen.md
+      - "2026-11-13 · Zoo survey completed; first readings corrected": journal/2026-11-13-a-zoo-complete.md
       - "2026-11-14 · C4 control on the uncorrected pairs": journal/2026-11-14-a-c4-uncorrected.md
       - "2026-11-15 · Kraken session 2 with a Fable 5.2 programmer": journal/2026-11-15-a-kraken-s2-fable52.md
       - "2026-11-15 · TrOCR stage 2: the seed null": journal/2026-11-15-b-trocr-stage2.md
@@ -82,5 +84,6 @@ nav:
       - "2026-11-24 · TrOCR stage 4: programmers on healthy models": journal/2026-11-24-c-trocr-stage4.md
       - "2026-11-26 · Planted-defect controls with Gemini and GPT (E3)": journal/2026-11-26-a-xvendor-e3.md
       - "2026-11-26 · TrOCR stage 5: retraining as the comparator": journal/2026-11-26-b-trocr-stage5.md
+      - "2026-11-30 · Audit: corrections to results, harness and data": journal/2026-11-30-a-audit-corrections.md
   - Results: results.md
   - Figures: figures/README.md

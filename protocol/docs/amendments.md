@@ -129,6 +129,18 @@ lines a model has already fitted what an edit could still gain.
 **Sessions affected:** sessions from 7 November onward use validation-side
 practice sets and say so; earlier sessions used training-side lines.
 
+*Correction, 30 Nov 2026.* The sentence above holds for the fourteen
+validation sessions of 7 and 9 November (practice `blb-val-300` and
+`bern-val`) and for the adapter sessions, which practise on validation pages.
+It does not hold for two groups of later sessions. The planted-defect
+controls on `german-xix-blb-v1` (7, 11, 20 and 26 November) practise on
+`blb-train-300`, lines the subject was trained on. The seven reruns of
+session 2 (11 to 24 November) practise on `bern-train-300`, as the session
+they repeat did. The TrOCR sessions practise on lines of a corpus their
+subjects are not recorded to have been trained on. Every run record names its
+practice list by hash; the list of all sets with their side is in the
+repository under `data/README.md`. A3 is still proposed, not adopted.
+
 ## A2 — Stricter collapse detector { #a2 }
 
 **Date:** 2026-11-07, adopted.

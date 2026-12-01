@@ -154,3 +154,10 @@ The abbreviation counts and intervals of the first two candidates were re-aggreg
 - Second candidate: MUFI 342 → 352, +0.01 [−0.002, +0.020]; no abbreviation interval lies entirely above zero. With its own-collection change (+0.04 [−0.01, +0.08]) it **meets the rule fixed beforehand**, at the margin. 7.10, the abstract, RQ2, the conclusion and Appendix B say so. The rule's serving-path reading has not been run (needs Tobias).
 - Third candidate: its stored readings were not found, so its abbreviation criterion stays on the 4,374 rows, as 7.10 says.
 
+## Update 30 Nov 2026 (CET), fifth: audit phase 5 (documents and data descriptions)
+
+The manuscript was not edited in this phase. Three things it should take up at the next pass:
+
+- **A held-out object with training-side text.** Object K 2912,28 of `blb-eval-hand` (52 of 2,272 lines; in the discovery half of the TrOCR split) is a verse fragment whose text is also in two training objects (`data/heldout/README.md`). It moves no stage 5 read by more than 0.14 points (`docs/trocr/stage5_without_K2912-28.md`); the kraken numbers are not recomputed. A sentence for the "Held-out reuse" or the data bullet of Section 10.
+- **Amendment A3** now carries a correction: validation-side practice holds for the validation sessions and the adapter sessions, not for the planted-defect controls and the reruns of session 2. Sections 3.2, 7.4 and 7.6 already say which practice set each used; Appendix B has no row for the correction yet.
+- **`data/README.md` and `data/OVERLAP.md`** can be cited in the data-availability statement as the description of every list and of what the lists share.

@@ -81,7 +81,9 @@ the child is worse than the parent on held-out (28.8 % vs 16.7 % for the
 sibling). The weights say: conv 0.08–0.18, LSTMs 0.12–0.14 (max 0.27), output
 rows 0.19, **blank bias +0.118** — the largest blank shift of the family — and
 the rare rows `· ſ ̶ ͠ ͛ ö ü ä ̅ § ꝝ ꝯ` grew by 40–100 % with biases down by
-0.6–1.0. That profile (blank up, everything rare pushed down hard) is what a
+0.6–1.0. [*Correction, 30.11.2026: 40–100 % is the relative L2 change of these
+twelve rows (0.41 to 1.02). Their norms grew by 31 to 73 %, and the biases fell
+by 0.61 to 0.97, except `̅` at −0.14 (`docs/readings/diff_bern-hertwig-v2__bern-combined-v1.md`).*] That profile (blank up, everything rare pushed down hard) is what a
 model learns on **label noise**: and the training material of this model *was*
 noisy — it was trained from the 25.10 re-export of the dataset, in which 44 of
 the 50 Hertwig training pages carry the wrong page image for their XML

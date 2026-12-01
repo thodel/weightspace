@@ -15,7 +15,7 @@ Public protocol (MkDocs, for GitHub Pages later): [protocol/](protocol/README.md
 
 Current state: [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md) (tracks, findings, open items) · article: [paper/](paper/README.md), [paper/STATUS.md](paper/STATUS.md).
 
-Docs: [PLAN.md](PLAN.md) · [docs/DESIGN.md](docs/DESIGN.md) · [docs/PROTOCOL.md](docs/PROTOCOL.md) · [docs/ASTERAIX_RUNBOOK.md](docs/ASTERAIX_RUNBOOK.md) · [docs/MODELS.md](docs/MODELS.md) · [docs/PAPER.md](docs/PAPER.md) · [docs/RELATED_WORK.md](docs/RELATED_WORK.md) (how prior work assessed text handling) · [docs/SEARCH_LOG.md](docs/SEARCH_LOG.md) (how the literature was searched) · [docs/DEPLOY_ASTERAIX.md](docs/DEPLOY_ASTERAIX.md) (bootstrap commands) · [docs/BRIEF_PHASE0.md](docs/BRIEF_PHASE0.md) (what to do on asteraix first) · [docs/RESULTS.md](docs/RESULTS.md) (R1-R14) · [docs/CONTROLS_REPORT.md](docs/CONTROLS_REPORT.md) · [docs/SEED_NULL.md](docs/SEED_NULL.md) · [docs/ZOO_SURVEY.md](docs/ZOO_SURVEY.md) · [docs/MODEL_FAMILY.md](docs/MODEL_FAMILY.md) · [docs/C4_RETRAIN.md](docs/C4_RETRAIN.md) · [docs/C4_UNCORRECTED.md](docs/C4_UNCORRECTED.md) · [docs/ADAPTER_REPORT.md](docs/ADAPTER_REPORT.md) · [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md) · [docs/epics/](docs/epics/EPIC_LLM_PLAYBOOK.md) · [docs/MODELS_TROCR.md](docs/MODELS_TROCR.md) · [docs/epics/EPIC_TROCR_TRACK.md](docs/epics/EPIC_TROCR_TRACK.md)
+Docs: [PLAN.md](PLAN.md) · [docs/DESIGN.md](docs/DESIGN.md) · [docs/PROTOCOL.md](docs/PROTOCOL.md) · [docs/ASTERAIX_RUNBOOK.md](docs/ASTERAIX_RUNBOOK.md) · [docs/MODELS.md](docs/MODELS.md) · [docs/PAPER.md](docs/PAPER.md) · [docs/RELATED_WORK.md](docs/RELATED_WORK.md) (how prior work assessed text handling) · [docs/SEARCH_LOG.md](docs/SEARCH_LOG.md) (how the literature was searched) · [docs/DEPLOY_ASTERAIX.md](docs/DEPLOY_ASTERAIX.md) (bootstrap commands) · [docs/BRIEF_PHASE0.md](docs/BRIEF_PHASE0.md) (what to do on asteraix first) · [docs/RESULTS.md](docs/RESULTS.md) (R1-R19) · [docs/CONTROLS_REPORT.md](docs/CONTROLS_REPORT.md) · [docs/SEED_NULL.md](docs/SEED_NULL.md) · [docs/ZOO_SURVEY.md](docs/ZOO_SURVEY.md) · [docs/MODEL_FAMILY.md](docs/MODEL_FAMILY.md) · [docs/C4_RETRAIN.md](docs/C4_RETRAIN.md) · [docs/C4_UNCORRECTED.md](docs/C4_UNCORRECTED.md) · [docs/ADAPTER_REPORT.md](docs/ADAPTER_REPORT.md) · [docs/PHASE5_REPORT.md](docs/PHASE5_REPORT.md) · [docs/epics/](docs/epics/EPIC_LLM_PLAYBOOK.md) · [docs/MODELS_TROCR.md](docs/MODELS_TROCR.md) · [docs/epics/EPIC_TROCR_TRACK.md](docs/epics/EPIC_TROCR_TRACK.md)
 
 Layout:
 
@@ -25,9 +25,16 @@ wsp/        metrics, ops, diff, align, session (budget + log), subject interface
 tests/      engine-free tests; tests/asteraix/ needs kraken 7.0.2 and a model
 deploy/     asteraix_bootstrap.sh — idempotent setup on asteraix
 runs/       one folder per WSP session: hypotheses, edits, budget, scores
-docs/       MODELS.md (inventory), READINGS.md (per-model readings), RESULTS.md
-models/     local copies of weights (git-ignored)
-data/       practice / held-out line lists and their meta files (crops git-ignored)
+scripts/    builders of the data lists, aggregators and report scripts, run drivers
+docs/       MODELS.md (inventory), READINGS.md (per-model readings), RESULTS.md,
+            the reports and their tables, AUDIT_2026-11-14.md
+paper/      the article: manuscript.md, references, fact-checks, STATUS.md
+protocol/   the public research protocol (MkDocs): method, amendments, journal, results
+site/       the public project site (Quarto)
+refs/       bibliography of the related work (BibTeX)
+models/     DIGESTS.md and PLANTED_DIGESTS.md are tracked; the weights are not (git-ignored)
+data/       practice / held-out line lists and their meta files, tracked: README.md is the
+            index of all lists, OVERLAP.md what they share; the crops are not in the repository
 ```
 
 ## Licence

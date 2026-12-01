@@ -1,6 +1,6 @@
 # Phase 1 report — the first budgeted session, asteraix, 06.11.2026
 
-Branch `phase1` on top of `phase0` (PR thodel/weightspace#1). Subject `kraken-german-xix-blb-v1`, practice `blb-train-300`, budget 10, held-out `blb-eval`. Everything on CPU (`CUDA_VISIBLE_DEVICES=""`, 12 threads): the session's 8 passes took 173 s, each held-out scoring of 5,628 lines about 35 minutes. Writes only under `~/Repo/weightspace/` and `~/atr-cache/wsp/`. No export, no registry write, no upload, no change to any service. Phase-0 report: `docs/PHASE0_REPORT.md`.
+Branch `phase1` on top of `phase0` (PR thodel/weightspace#1). Subject `kraken-german-xix-blb-v1`, practice `blb-train-300`, budget 10, held-out `blb-eval`. Everything on CPU (`CUDA_VISIBLE_DEVICES=""`, 12 threads; *note, 30.11.2026: that is the variable of the shell that ran the held-out scoring (line 72 below); the sandbox command of the session itself set `CUDA_VISIBLE_DEVICES=0`, as `summary.json` records*): the session's 8 passes took 173 s, each held-out scoring of 5,628 lines about 35 minutes. Writes only under `~/Repo/weightspace/` and `~/atr-cache/wsp/`. No export, no registry write, no upload, no change to any service. Phase-0 report: `docs/PHASE0_REPORT.md`.
 
 **The result in one sentence:** the readings' hypotheses for this model were tested and are wrong at the scale they predicted; the session kept a blank-bias edit of −1.0 that lowers practice CER by 0.02 points and held-out CER by 0.01 points, both with intervals that contain 0, and that is reported as no gain.
 

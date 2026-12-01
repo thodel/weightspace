@@ -10,7 +10,7 @@
   ],
   "sha256": "836b603d6fa0792f1431613845729c46200f4d433d2ea5d4dba90b76b76542f1"
  },
- "n": 699,
+ "n": 300,
  "seed": 20261108,
  "candidates": 4810,
  "sha256": "2235ebf5b073dd9041e29793b3f33fec94e6ce36a9acff19b8d6c2a7658acd36",
@@ -32,5 +32,7 @@
   "licence": "CC BY 4.0",
   "upstream": "https://doi.org/10.5281/zenodo.3387369",
   "upstream_owner": "NewsEye / READ; originals Österreichische Nationalbibliothek"
- }
+ },
+ "sampled": 699,
+ "corrected": "30.11.2026 (audit D6): 'n' gave the size of the first draw (699) for a list of 300 lines; it is now the number of lines in the list, and the draw is under 'sampled'. The list and its sha256 are unchanged."
 }

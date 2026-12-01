@@ -3,7 +3,7 @@
 One page for anyone who opens the repository cold. Details are in the files it names.
 
 - **Main:** since 28 Nov: the stage-5 confirmation reads of A and B, the harness guards and pinned runs of the 14 Nov audit (phase 2, step 3.1), audit phase 1 (Reichenau held-out list, twin pages), and the article brought up to date with every merged result (#62, #63). On 28 Nov the protocol journal, the results page of the site and the status pages were brought up to date (#61).
-- **Remote branches:** only `main`; the 17 merged branches were deleted on 30 Nov.
+- **Remote branches:** `main` and four merged branches of 30 Nov that can be deleted: `claude/audit-phase1`, `claude/audit-phase3`, `claude/audit-phase4` and `claude/manuscript-trocr-check-fixes`. The 17 older merged branches were deleted on 30 Nov.
 - **Open pull requests:** none.
 - **Merged since 14 Nov:**
   - kraken session 2 rerun with a Fable 5.2 programmer (#44);
@@ -16,7 +16,10 @@ One page for anyone who opens the repository cold. Details are in the files it n
   - the article: session-2 reruns, cross-vendor planted defects and adapter replicates (#62, 29 Nov); the TrOCR track as 6.8 and 7.12 and the epic #3 readings on unseen lines as 6.7 (#63, 30 Nov);
   - from the audit of 14 Nov (`docs/AUDIT_2026-11-14.md`), merged directly into `main` on 29–30 Nov:
     - phase 2: the harness guards (persistent freeze, held-out log, one keep rule, refused bad first passes, a sandbox that hides held-out files, `wsp.logcheck`: 372 of 372 logged decisions re-derived) and step 3.1 (`wsp.runselect`, 119 pinned cells);
-    - phase 1: a Reichenau held-out list without duplicates, errata to R4, R9, R12 and R13, the Kurrent twin pages, two counts in the controls report.
+    - phase 1: a Reichenau held-out list without duplicates, errata to R4, R9, R12 and R13, the Kurrent twin pages, two counts in the controls report;
+    - phase 3: the analysis code (blank bias on shared rows, seed pairs in both orders, adapter directions without a sign, counts in the codec's normalisation) and the tables that could be regenerated without weights;
+    - phase 4: draft 4 of the manuscript, with a fact-check of the sections never covered (`paper/factcheck_draft4.md`);
+    - phase 5 (documents and data descriptions): an index of all 47 data lists with side and role (`data/README.md`), one overlap matrix of every practice list against every held-out list (`data/OVERLAP.md`, 462 pairs, nothing unrecorded), four meta files corrected, the planted subjects' start digests (`models/PLANTED_DIGESTS.md`), R5 and the protocol site brought to the completed zoo survey, journal entries for 12, 13 and 30 Nov, a correction to amendment A3, dated notes on eight disagreements inside the documents. New on the way: held-out object K 2912,28 of `blb-eval-hand` carries the text of two training objects (`data/heldout/README.md`; it changes no stage 5 read by more than 0.14 points).
 - **Running:** nothing of this project.
 
 ## What this is

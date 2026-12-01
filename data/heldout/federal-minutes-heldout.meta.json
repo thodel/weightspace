@@ -19,8 +19,7 @@
     "457224",
     "457236",
     "457237",
-    "457242",
-    "457248"
+    "457242"
   ],
   "skipped": [],
   "selection": "every candidate line in source order (no sampling)",
@@ -73,5 +72,6 @@
     "licence": "CC BY 4.0",
     "upstream": "https://doi.org/10.5281/zenodo.4746342",
     "upstream_owner": "Hodel & Schoch (2021), minutes of the Swiss Federal Council 1848-1903"
-  }
+  },
+  "corrected": "30.11.2026 (audit phase 5): 'documents' listed 457248, a Transkribus container none of whose lines is left after the removal of 8 Nov ('removed_lines'); it now lists the five containers of the 545 lines. The list and its sha256 are unchanged."
 }
