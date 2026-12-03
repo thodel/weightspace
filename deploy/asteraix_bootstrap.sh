@@ -8,11 +8,11 @@
 # steps: preflight checkout venv tests weights parent summary
 set -euo pipefail
 
-REPO=~/Repo/weightspace
+REPO=${WSP_ROOT:-$HOME/Repo/weightspace}
 REMOTE=git@github.com:thodel/weightspace.git
 SHARE=/mnt/wbkolleg_dh_1/Textrecognition_Training/training_folder/trained
 PARENT_DOI=10.5281/zenodo.18207767      # kraken-cursive_inzigkofen, parent of the bern family
-export TMPDIR=~/atr-cache/tmp
+export TMPDIR=${WSP_CACHE:-$HOME/atr-cache}/tmp
 export CUDA_VISIBLE_DEVICES=0
 export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-0}
 
@@ -32,7 +32,7 @@ preflight() {
   say preflight
   echo "host: $(hostname) ($(hostname -f 2>/dev/null || true))  user: $USER"
   [ -d "$SHARE" ] || die "share not mounted: $SHARE"
-  mkdir -p "$TMPDIR" ~/atr-cache/wsp ~/Repo
+  mkdir -p "$TMPDIR" ${WSP_CACHE:-$HOME/atr-cache}/wsp ~/Repo
   df -h ~ / 2>/dev/null | sed 1d
   command -v python3.12 >/dev/null || die "python3.12 not found (the trainer's venvs use 3.12.3)"
   command -v git >/dev/null || die "git not found"
@@ -131,7 +131,7 @@ summary() {
 
 next (docs/BRIEF_PHASE0.md §3–§8):
   cd $REPO
-  export TMPDIR=~/atr-cache/tmp CUDA_VISIBLE_DEVICES=0
+  export TMPDIR=${WSP_CACHE:-$HOME/atr-cache}/tmp CUDA_VISIBLE_DEVICES=0
   .venv/bin/python -m pytest -q tests/asteraix        # skips until WSP_MODEL/WSP_PRACTICE are set
   git checkout -b phase0 && git add models/DIGESTS.md docs/ENV_ASTERAIX.txt && git commit -m "asteraix: digests and environment" && git push -u origin phase0
 TXT

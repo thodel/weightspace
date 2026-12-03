@@ -10,8 +10,9 @@ import argparse, json, os, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from wsp import paths as wsp_paths  # noqa: E402
 JOB = Path("/mnt/wbkolleg_dh_1/Textrecognition_Training/training_folder/jobs/20261026T064540Z-trocr-german-kurrent-xvi-xix-from-kurrent-v2")
-CACHE = Path.home() / "atr-cache" / "trocr"
+CACHE = wsp_paths.CACHE_BASE / "trocr"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("model")

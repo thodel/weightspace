@@ -1,7 +1,11 @@
 """Per-epoch validation accuracy, wall time and GPU memory of every seed run -> docs/seed-null/runs.json"""
 import json, re, glob, os
+import sys
 from pathlib import Path
-W = Path.home() / "atr-cache/wsp/seed-null"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the checkout, for wsp.paths
+from wsp import paths as wsp_paths  # noqa: E402
+W = wsp_paths.CACHE / "seed-null"
 out = {}
 for d in sorted(W.glob("seed[0-9]*"), key=lambda p: int(p.name[4:])):
     if not (d / "wall.txt").exists():

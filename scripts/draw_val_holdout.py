@@ -7,11 +7,15 @@ page per document first (a document with nothing left is skipped), the rest from
 large documents. No model output enters the draw.
 """
 import collections, hashlib, json, random
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the checkout, for wsp.paths
+from wsp import paths as wsp_paths  # noqa: E402
 
 SEED = 20261107
 SIDE = Path("/mnt/wbkolleg_dh_1/Textrecognition_Training/eval_sets/german-kurrent-xvi-xix-v1/vlm-pages-val")
-RENDER = Path.home() / "atr-cache/wsp/render/kurrent-val/images"
+RENDER = wsp_paths.CACHE / "render/kurrent-val/images"
 used = {json.loads(l)["key"] for l in Path("data/practice/kurrent-val-64.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
 rows = [json.loads(l) for l in (SIDE / "pages.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 by = collections.defaultdict(list)

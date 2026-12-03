@@ -18,10 +18,11 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 from wsp import card, pages, vlm_reference  # noqa: E402
+from wsp import paths as wsp_paths
 
 SIDE = Path("/mnt/wbkolleg_dh_1/Textrecognition_Training/eval_sets/german-kurrent-xvi-xix-v1/vlm-pages-val")
-WORK = Path.home() / "atr-cache/wsp/passes/a0"
-ADAPTER = Path.home() / "atr-cache/wsp/adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v2"
+WORK = wsp_paths.CACHE / "passes/a0"
+ADAPTER = wsp_paths.CACHE / "adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v2"
 TRAINER = vlm_reference.TRAINER
 
 ap = argparse.ArgumentParser()

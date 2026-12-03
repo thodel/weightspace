@@ -14,15 +14,15 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
-import re
 from pathlib import Path
 
 import numpy as np
 
 from wsp.trocr_subject import UNUSED, canonical_name, component
+from wsp import paths as wsp_paths
 
 REPO = Path(__file__).resolve().parent.parent
-CACHE = Path.home() / "atr-cache" / "trocr"
+CACHE = wsp_paths.CACHE_BASE / "trocr"
 MODELS = {                      # short name -> directory under the cache
     "base": "microsoft__trocr-base-handwritten",
     "kurrent": "dh-unibe__trocr-kurrent",

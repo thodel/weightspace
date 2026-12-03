@@ -62,7 +62,7 @@ def rewrite(src: Path, dst: Path, keep: int = 127) -> dict:
             copied[k] = torch.from_numpy(w)
         else:
             copied[k] = v.clone()
-    missing, unexpected = new.nn.load_state_dict(copied, strict=True), None
+    new.nn.load_state_dict(copied, strict=True)
     assert tuple(sd_new[wname].shape) == tuple(copied[wname].shape), (sd_new[wname].shape, copied[wname].shape)
     # the conv must have padding 0 in height now
     conv = dict(new.nn.named_modules())[f"{label}.co"] if f"{label}.co" in dict(new.nn.named_modules()) else None

@@ -1,6 +1,5 @@
 """The C4 data lists: page-level split of the combined-v1 job, audited clean; six runs with five epochs."""
 import json
-import re
 from pathlib import Path
 
 D = Path(__file__).resolve().parents[1] / "docs" / "c4"

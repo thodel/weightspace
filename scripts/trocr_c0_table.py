@@ -3,9 +3,11 @@
 import json, sys
 from pathlib import Path
 
-root = Path(sys.argv[1] if len(sys.argv) > 1 else Path.home() / "atr-cache/trocr/c0")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from wsp import metrics  # noqa: E402
+from wsp import paths as wsp_paths  # noqa: E402
+
+root = Path(sys.argv[1] if len(sys.argv) > 1 else wsp_paths.CACHE_BASE / "trocr/c0")
 
 SETS = {"trocr-blb-train-300": "data/practice/trocr-blb-train-300.jsonl", "blb-train-300": "data/practice/trocr-blb-train-300.jsonl", "blb-eval-hand": "data/heldout/blb-eval-hand.jsonl"}
 

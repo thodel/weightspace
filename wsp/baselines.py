@@ -11,7 +11,6 @@ session). ``render`` turns the JSONs into docs/BASELINES.md.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import time
 from pathlib import Path

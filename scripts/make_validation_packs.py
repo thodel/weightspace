@@ -3,11 +3,12 @@ import json
 from pathlib import Path
 
 from wsp import stats
+from wsp import paths as wsp_paths
 from wsp.kraken_subject import KrakenSubject
 from wsp.data import load
 
-M = Path.home() / "Repo/weightspace/models/kraken"
-SC = Path.home() / "atr-cache/wsp/scores"
+M = wsp_paths.MODELS
+SC = wsp_paths.CACHE / "scores"
 DEST = Path("runs/validation")
 
 
@@ -51,7 +52,6 @@ def bern():
         a, n = donor_cer(mid, "bernval", items); b, n2 = donor_cer(mid, "bernval", items, mask)
         out.append(f"- `{mid}`: CER {a:.4f} on all {n} lines; trained on {n - n2} of them (`seen_by`), CER {b:.4f} on the {n2} lines it was not trained on. "
                    f"For this donor use `rule_mask=s.unseen_by('{mid}')`.")
-    seen = sum(1 for it in items if it["seen_by"])
     out.append(f"\nPractice lines: {len(items)}; Hertwig {sum(1 for i in items if i['doc']=='13922499')}, Schlussredaktion {sum(1 for i in items if i['doc']=='13922579')}. "
                "Donor paths: `/home/tobias/Repo/weightspace/models/kraken/kraken-bern-hertwig-v2.mlmodel`, `.../kraken-bern-schlussredaktion-v1.mlmodel`. "
                "Note the subject was initialised from hertwig-v2, which trained on every Hertwig page except its own 5 validation pages.")

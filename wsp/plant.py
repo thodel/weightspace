@@ -15,12 +15,13 @@ import time
 from pathlib import Path
 
 import numpy as np
+from wsp import paths as wsp_paths
 
 REPO = Path(__file__).resolve().parent.parent
-MODELS = Path.home() / "Repo" / "weightspace" / "models" / "kraken"
+MODELS = wsp_paths.MODELS
 SUBJECT = MODELS / "kraken-german-xix-blb-v1.mlmodel"
 PARENT = MODELS / "kraken-german-xix-v1.mlmodel"
-OUT = Path.home() / "atr-cache" / "wsp" / "planted"
+OUT = wsp_paths.CACHE / "planted"
 SEED = 20261107
 W, B = "O_18.lin.weight", "O_18.lin.bias"
 

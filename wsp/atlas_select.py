@@ -28,6 +28,7 @@ from pathlib import Path
 import numpy as np
 
 from wsp.atlas import CACHE, RANDOM_SEED, _safe
+from wsp import paths as wsp_paths
 from wsp.atlas_ablate import BLOCKS, SALT, split_pages, unit_name
 
 SEED = 20261114
@@ -51,7 +52,7 @@ SETS = {
                                                 "data/practice/schluss-conf-300.jsonl"]),
 }
 PARENT = {"kraken-bern-hertwig-v2": "models/kraken/kraken-cursive_inzigkofen.mlmodel"}
-SEED_GLOB = {"kraken-bern-hertwig-v2": str(Path.home() / "atr-cache/wsp/seed-null/seed[1-5]/best_*.mlmodel")}
+SEED_GLOB = {"kraken-bern-hertwig-v2": str(wsp_paths.CACHE / "seed-null/seed[1-5]/best_*.mlmodel")}
 
 
 # -- lines and frame labels ------------------------------------------------------------------------------

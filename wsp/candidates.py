@@ -20,6 +20,7 @@ import json
 from pathlib import Path
 
 from wsp.blocks import MUFI, bootstrap_blocks, per_line_counts
+from wsp import paths as wsp_paths
 from wsp.metrics import bootstrap_delta, page_of, per_line_edits, score
 
 REPO = Path(__file__).resolve().parent.parent
@@ -31,7 +32,7 @@ PLANS = {
         "candidates": {"v1": "runs/20261107-latin_incunabula-exchange-1", "v2": "runs/20261107-latin_incunabula-exchange-2"},
         "own": "reichenau-heldout",
         "outside": ["newseye-heldout", "gt-fraktur-heldout"],
-        "strata": {"reichenau-heldout": Path.home() / "atr-cache/wsp/heldout/reichenau-train-heldout/pages.parquet"},
+        "strata": {"reichenau-heldout": wsp_paths.CACHE / "heldout/reichenau-train-heldout/pages.parquet"},
     },
     # R12: the rule of runs/20261108-latin_incunabula-exchange-3/preregistration.md (numbers in CER units)
     "latin_incunabula-v3": {
@@ -39,7 +40,7 @@ PLANS = {
         "candidates": {"v3": "runs/20261108-latin_incunabula-exchange-3"},
         "own": "reichenau-heldout",
         "outside": ["newseye-heldout", "gt-fraktur-heldout"],
-        "strata": {"reichenau-heldout": Path.home() / "atr-cache/wsp/heldout/reichenau-train-heldout/pages.parquet"},
+        "strata": {"reichenau-heldout": wsp_paths.CACHE / "heldout/reichenau-train-heldout/pages.parquet"},
         "rule": "r12",
     },
 }

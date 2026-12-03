@@ -17,10 +17,11 @@ import time
 from pathlib import Path
 
 from wsp import data, metrics, stage5
+from wsp import paths as wsp_paths
 from wsp.trocr_subject import TrocrSubject
 
 REPO = Path(__file__).resolve().parent.parent
-AC = Path.home() / "atr-cache/trocr"
+AC = wsp_paths.CACHE_BASE / "trocr"
 MODELS = {"A": AC / "dh-unibe__trocr-german-kurrent-xvi-xix-from-kurrent-v2", "B": AC / "dh-unibe__trocr-kurrent",
           "D": AC / "dh-unibe__trocr-kurrent-XVI-XVII", "I": AC / "microsoft__trocr-base-handwritten"}
 SIBS = {k: AC / "seed-null" / k for k in ("s1", "s2", "s3", "s4", "s5", "s42")}

@@ -15,9 +15,10 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from wsp import paths as wsp_paths
 
-M = Path.home() / "Repo/weightspace/models/kraken"
-OUT = Path.home() / "atr-cache/wsp/controls/margins"
+M = wsp_paths.MODELS
+OUT = wsp_paths.CACHE / "controls/margins"
 CHARS = (" ", "e", "n")
 EDITS = [-0.113, -0.5, -1.0]       # total blank-bias change of session 1: H1 kept state, H2, H7 (docs/PHASE1_REPORT.md §2)
 

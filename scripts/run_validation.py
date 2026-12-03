@@ -9,11 +9,10 @@ import sys
 from pathlib import Path
 
 from wsp import run as R
-from wsp.data import load, sha256_file
-from wsp.metrics import score
+from wsp import paths as wsp_paths
 
 REPO = Path(__file__).resolve().parent.parent
-M = Path.home() / "Repo/weightspace/models/kraken"
+M = wsp_paths.MODELS
 CFG = {
     "xix-blb-v1": dict(subject="kraken-german-xix-blb-v1", practice="blb-val-300", held="blb-eval-hand-b",
                        replay="runs/validation/arms/program_blb_replay.py", donors="`kraken-german-xix-v1` (parent; trained on no BLB data: `seen_by` is empty for every line)",

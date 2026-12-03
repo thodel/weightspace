@@ -7,15 +7,16 @@ practice and held-out, overall and per hand; cosines of the kept diffs. CPU.
 Practice per-line errors: Fable runs from their last kept pass's readings; Opus rescored from its final.mlmodel.
 Frozen models and the f1 readings are outside git; their paths are below. Writes runs/…-f2-b10-1/comparison.json.
 """
-import json, os
+import json
 from pathlib import Path
 import numpy as np
 from wsp.metrics import bootstrap_delta, per_line_edits
+from wsp import paths as wsp_paths
 from wsp.data import load
 from wsp.kraken_subject import KrakenSubject
 
 REPO = Path(__file__).resolve().parent.parent
-HOME = Path.home() / "Repo/weightspace"
+HOME = wsp_paths.ROOT
 F2 = REPO / "runs/20261115-bern-combined-v1-f2-b10-1"
 F1 = REPO / "runs/20261111-bern-combined-v1-f1-b10-1"
 F1_LOCAL = HOME / ".claude/worktrees/kraken-s2-fable-e2803a/runs/20261111-bern-combined-v1-f1-b10-1"  # readings, final.mlmodel

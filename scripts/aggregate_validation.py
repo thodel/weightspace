@@ -2,10 +2,11 @@
 import json
 from pathlib import Path
 from wsp.data import load
+from wsp import paths as wsp_paths
 from wsp.metrics import per_line_edits, bootstrap_delta, page_of
 from wsp.runselect import pick
 
-SC = Path.home() / "atr-cache/wsp/scores"
+SC = wsp_paths.CACHE / "scores"
 CFG = {"xix-blb-v1": ("blb-eval-hand-b", "f35e075ad6d3e7286d9611b20e04a46f167a39e18f4f7b26ed2c73d3e33947dd"),
        "bern-combined-v1": ("bern-eval", "4836a9f494a9a62c2a743a0df0d0a848601a39ccee229964cd89687ddef8016c")}
 out = {}

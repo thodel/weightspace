@@ -1,7 +1,8 @@
 """Aggregate the planted-defect control on the adapter (A3) into docs/controls/planted-adapter.{json,md}."""
-import glob, json
+import json
 from pathlib import Path
 from wsp import plant_adapter as P
+from wsp import paths as wsp_paths
 from wsp.metrics import bootstrap_delta
 from wsp.runselect import pick
 
@@ -11,7 +12,7 @@ NOISE = 5.7   # points of CER: repeat of the clean adapter on 64 pages (0.350 vs
 def sc(a, s):
     return json.loads(next(iter(P.SCORES.glob(f"adapter-kurrent-val-{s}-*-{a}*.json"))).read_text()) if False else None
 H = REPO / "data/practice/kurrent-val-holdout-64.jsonl"
-clean = P.score(P.CLEAN if hasattr(P, "CLEAN") else Path.home() / "atr-cache/wsp/adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v2", H)
+clean = P.score(P.CLEAN if hasattr(P, "CLEAN") else wsp_paths.CACHE / "adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v2", H)
 rows, out = [], {}
 for cid in ("p1-scale3", "p2-zeroB", "p3-alpha2", "p4-randdir", "p5-alpha05", "p6-scale3-late"):
     cor = P.score(P.OUT / cid, H)

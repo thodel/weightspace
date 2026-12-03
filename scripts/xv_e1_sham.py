@@ -17,12 +17,13 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from wsp.lora_subject import LoraSubject  # noqa: E402
+from wsp import paths as wsp_paths
 from wsp.run import KURRENT, load, score_adapter_on_draw  # noqa: E402
 
 RUN = Path("runs/20261119-kurrent-page-v2-g1-b10-1")
 V2 = Path(json.loads((RUN / "session.json").read_text())["subject"])
 VAL = KURRENT / "vlm-pages-val"
-WORK = Path.home() / "atr-cache/wsp/xv/e1-sham"
+WORK = wsp_paths.CACHE / "xv/e1-sham"
 P = "base_model.model.model.language_model.layers.31."
 MODULES = (P + "self_attn.o_proj", P + "mlp.down_proj")
 SEEDS = (20261108, 20261110, 20261111)

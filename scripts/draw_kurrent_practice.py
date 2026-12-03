@@ -12,11 +12,15 @@ import collections
 import hashlib
 import json
 import random
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the checkout, for wsp.paths
+from wsp import paths as wsp_paths  # noqa: E402
 
 SEED = 20261107
 SIDE = Path("/mnt/wbkolleg_dh_1/Textrecognition_Training/eval_sets/german-kurrent-xvi-xix-v1/vlm-pages-val")
-RENDER = Path.home() / "atr-cache/wsp/render/kurrent-val/images"
+RENDER = wsp_paths.CACHE / "render/kurrent-val/images"
 OUT = Path("data/practice/kurrent-val-64.jsonl")
 
 
@@ -50,5 +54,5 @@ meta = {"set": OUT.stem, "source": str(SIDE), "side": "val (registered, german-k
         "ref_chars_median": lens[len(lens) // 2], "ref_chars_median_side": all_lens[len(all_lens) // 2],
         "ref_chars_max": lens[-1], "sha256": hashlib.sha256(body.encode()).hexdigest()}
 OUT.with_suffix(".meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
-(Path.home() / "atr-cache/wsp/render/kurrent-val-64.keys").write_text("".join(o["key"] + "\n" for o in out))
+(wsp_paths.CACHE / "render/kurrent-val-64.keys").write_text("".join(o["key"] + "\n" for o in out))
 print(json.dumps({k: v for k, v in meta.items() if k != "documents"}, indent=1))

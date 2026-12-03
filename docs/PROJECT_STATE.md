@@ -1,9 +1,9 @@
-# Project state (30 November 2026, CET)
+# Project state (1 December 2026, CET)
 
 One page for anyone who opens the repository cold. Details are in the files it names.
 
 - **Main:** since 28 Nov: the stage-5 confirmation reads of A and B, the harness guards and pinned runs of the 14 Nov audit (phase 2, step 3.1), audit phase 1 (Reichenau held-out list, twin pages), and the article brought up to date with every merged result (#62, #63). On 28 Nov the protocol journal, the results page of the site and the status pages were brought up to date (#61).
-- **Remote branches:** `main` and four merged branches of 30 Nov that can be deleted: `claude/audit-phase1`, `claude/audit-phase3`, `claude/audit-phase4` and `claude/manuscript-trocr-check-fixes`. The 17 older merged branches were deleted on 30 Nov.
+- **Remote branches:** `main` and five merged branches of 30 Nov and 1 Dec that can be deleted: `claude/audit-phase1`, `claude/audit-phase3`, `claude/audit-phase4`, `claude/audit-phase5` and `claude/manuscript-trocr-check-fixes`. The 17 older merged branches were deleted on 30 Nov.
 - **Open pull requests:** none.
 - **Merged since 14 Nov:**
   - kraken session 2 rerun with a Fable 5.2 programmer (#44);
@@ -19,7 +19,8 @@ One page for anyone who opens the repository cold. Details are in the files it n
     - phase 1: a Reichenau held-out list without duplicates, errata to R4, R9, R12 and R13, the Kurrent twin pages, two counts in the controls report;
     - phase 3: the analysis code (blank bias on shared rows, seed pairs in both orders, adapter directions without a sign, counts in the codec's normalisation) and the tables that could be regenerated without weights;
     - phase 4: draft 4 of the manuscript, with a fact-check of the sections never covered (`paper/factcheck_draft4.md`);
-    - phase 5 (documents and data descriptions): an index of all 47 data lists with side and role (`data/README.md`), one overlap matrix of every practice list against every held-out list (`data/OVERLAP.md`, 462 pairs, nothing unrecorded), four meta files corrected, the planted subjects' start digests (`models/PLANTED_DIGESTS.md`), R5 and the protocol site brought to the completed zoo survey, journal entries for 12, 13 and 30 Nov, a correction to amendment A3, dated notes on eight disagreements inside the documents. New on the way: held-out object K 2912,28 of `blb-eval-hand` carries the text of two training objects (`data/heldout/README.md`; it changes no stage 5 read by more than 0.14 points).
+    - phase 5 (documents and data descriptions): an index of all 47 data lists with side and role (`data/README.md`), one overlap matrix of every practice list against every held-out list (`data/OVERLAP.md`, 462 pairs, nothing unrecorded), four meta files corrected, the planted subjects' start digests (`models/PLANTED_DIGESTS.md`), R5 and the protocol site brought to the completed zoo survey, journal entries for 12, 13 and 30 Nov, a correction to amendment A3, dated notes on eight disagreements inside the documents. New on the way: held-out object K 2912,28 of `blb-eval-hand` carries the text of two training objects (`data/heldout/README.md`; it changes no stage 5 read by more than 0.14 points);
+    - phase 6 (engineering, 1 Dec): one place for the two outside locations (`wsp/paths.py`: `WSP_ROOT`, `WSP_CACHE`; 106 hard-coded paths in 70 modules and scripts and 40 lines of shell replaced, defaults unchanged), caches of the seven scoring scripts keyed by model files, lists and spec (`wsp/cachekey.py`), `scripts/build_schluss_pool.py` rerunnable to the recorded split, declared dependency groups, a lint configuration (errors only; clean), a CI workflow (`.github/workflows/tests.yml`, not yet run on GitHub), and tests for `exchange`, `replay`, `permute`, `rewrite`, `data`, `candidates` (301 tests with the CI dependencies, none failing). Open: the manifest of the files the tables are made from (`scripts/cache_manifest.py write`) has to be written on asteraix, and whether score caches are committed is undecided.
 - **Running:** nothing of this project.
 
 ## What this is

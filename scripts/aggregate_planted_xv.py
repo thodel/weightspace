@@ -15,10 +15,11 @@ import json
 from pathlib import Path
 
 from wsp.data import load
+from wsp import paths as wsp_paths
 from wsp.metrics import per_line_edits, bootstrap_delta, page_of
 from wsp.plant import CORRUPTIONS, OUT
 
-SC = Path.home() / "atr-cache/wsp/scores"
+SC = wsp_paths.CACHE / "scores"
 SET = Path("data/heldout/blb-eval-hand.jsonl")
 items = load(SET); refs = [i["text"] for i in items]; PAGES = [page_of(i["key"]) for i in items]
 plant = json.loads((OUT / "plant.json").read_text())

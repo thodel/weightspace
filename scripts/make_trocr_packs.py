@@ -12,9 +12,7 @@ Nothing says which defect was planted, and no held-out number is in a pack. Non-
 code points (the kraken pack printed the no-break space like a plain space, docs/CONTROLS_REPORT.md section 11.2; checked in ``check_visible``).
 """
 import json
-import re
 import sys
-import unicodedata
 from pathlib import Path
 
 import numpy as np

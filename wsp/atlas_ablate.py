@@ -27,7 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
-from wsp.atlas import CACHE, _safe
+from wsp.atlas import CACHE
 
 BLOCKS = ["C_0", "C_3", "C_6", "C_9", "L_12", "L_14", "L_16"]
 SALT = "20261114"

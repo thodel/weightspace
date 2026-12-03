@@ -3,13 +3,14 @@
 any other defect with a changed final, every changed final of arms c and d. Writes docs/trocr/heldout_baselines.json.
     PYTHONPATH=. ~/atr-cache/trocr/venv/bin/python scripts/trocr_planted_heldout.py
 """
-import json, re, sys, time
+import json, re, time
 from pathlib import Path
 from wsp import run as R
+from wsp import paths as wsp_paths
 from wsp.metrics import score, per_line_edits
 from wsp.data import load, sha256_file
 REPO = Path(__file__).resolve().parents[1]
-PL = Path.home() / "atr-cache" / "wsp" / "planted-trocr"
+PL = wsp_paths.CACHE / "planted-trocr"
 SET = "blb-eval-hand"
 OUT = REPO / "docs" / "trocr" / "heldout_baselines.json"
 CORE = ["p01-zero-rows-k6", "p03-cross-o5-zero", "p05-zero-enc6-attn", "p06-enc3-ffn-x0.5", "p07-noise-dec8-60", "p08-shift-embnorm", "p10-noise-all-20", "p12-enc-ffn-all-x0.7"]

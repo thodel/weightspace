@@ -6,9 +6,10 @@ Uses wsp.zoo.pair_reading (the readings of docs/READINGS.md and the criteria of 
 import argparse, itertools, json
 from pathlib import Path
 from wsp.kraken_subject import KrakenSubject
+from wsp import paths as wsp_paths
 from wsp.zoo import criteria, pair_reading
 
-M = Path.home() / "Repo/weightspace/models/kraken"
+M = wsp_paths.MODELS
 FIXED = {"parent": M / "kraken-cursive_inzigkofen.mlmodel", "v1": M / "kraken-bern-hertwig-v1.mlmodel",
          "v2": M / "kraken-bern-hertwig-v2.mlmodel"}
 

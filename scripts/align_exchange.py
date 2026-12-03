@@ -34,8 +34,9 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "scripts"))
 from ood_combine import cluster_of, find_list  # noqa: E402
+from wsp import paths as wsp_paths
 
-SCRATCH = Path.home() / "atr-cache" / "wsp" / "align"
+SCRATCH = wsp_paths.CACHE / "align"
 
 
 def probe_items():

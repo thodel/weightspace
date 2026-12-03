@@ -13,7 +13,7 @@ import pytest
 
 kraken = pytest.importorskip("kraken")
 
-from wsp.run import new, open_session, RUNS  # noqa: E402
+from wsp.run import new, open_session  # noqa: E402
 
 
 def test_noop_session_budget_2():

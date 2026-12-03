@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 from wsp import plant_adapter as P
+from wsp import paths as wsp_paths
 from wsp import run as R
 from wsp.data import sha256_file
 
@@ -20,7 +21,7 @@ REPO = Path(__file__).resolve().parent.parent
 PRACTICE = REPO / "data/practice/kurrent-val-32.jsonl"
 SCORESET = REPO / "data/practice/kurrent-val-holdout-64.jsonl"
 SIDE = "/mnt/wbkolleg_dh_1/Textrecognition_Training/eval_sets/german-kurrent-xvi-xix-v1/vlm-pages-val"
-CLEAN = Path.home() / "atr-cache/wsp/adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v2"
+CLEAN = wsp_paths.CACHE / "adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v2"
 BUDGET = {"a": 6, "b": 0, "c": 4}
 PROGRAMMER = {
     "a": "Claude Sonnet 5.5 (claude-sonnet-5-5) as a fresh subagent in Claude Code, default reasoning effort, tools Read/Write/Bash (py_compile only); read only its pack and runs/planted-adapter/PROGRAMMER_BRIEF.md; wrote its program in advance, did not run it.",

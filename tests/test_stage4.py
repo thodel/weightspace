@@ -1,7 +1,6 @@
 """Stage-4 harness pieces (docs/TROCR_STAGE4_PLAN.md section 7): the revert-after-keep refusal, shams, margins, interpolation search, object split, and the
 file allow-list of a donor-free sandbox."""
 import json
-import os
 import subprocess
 import sys
 import textwrap

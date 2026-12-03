@@ -12,8 +12,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_planted_adapter_f1 as F  # noqa: E402
 from run_planted_xv import OPERATOR, programmer_text  # noqa: E402
+from wsp import paths as wsp_paths
 
-SPOOL = Path.home() / "atr-cache/wsp/spool/a3-xv"
+SPOOL = wsp_paths.CACHE / "spool/a3-xv"
 
 
 def main(tag: str, arm: str):

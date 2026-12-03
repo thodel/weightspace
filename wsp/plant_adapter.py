@@ -20,14 +20,14 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
 from pathlib import Path
 
 import numpy as np
 
 from wsp.lora_subject import LoraSubject
+from wsp import paths as wsp_paths
 
-OUT = Path.home() / "atr-cache" / "wsp" / "planted-adapter"
+OUT = wsp_paths.CACHE / "planted-adapter"
 SEED = 20261107
 PFX = "base_model.model.model.language_model.layers."
 MOD_SCALE = PFX + "27.mlp.down_proj"
@@ -97,8 +97,8 @@ def make(src: Path, out: Path = OUT, ids=("p1-scale3", "p2-zeroB", "p3-alpha2", 
     return meta
 
 
-SCORES = Path.home() / "atr-cache" / "wsp" / "scores"
-SPOOL = Path.home() / "atr-cache" / "wsp" / "spool" / "a3"
+SCORES = wsp_paths.CACHE / "scores"
+SPOOL = wsp_paths.CACHE / "spool/a3"
 
 
 def score(adapter: Path | None, set_file: Path, spool: Path = SPOOL) -> dict:

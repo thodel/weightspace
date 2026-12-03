@@ -17,9 +17,12 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
+from wsp import cachekey, paths as wsp_paths
 
-M = Path.home() / "Repo/weightspace/models/kraken"
-OUT = Path.home() / "atr-cache/wsp/controls/combined"
+SETS = (("practice", "data/practice/bern-val.jsonl"), ("heldout", "data/heldout/bern-eval.jsonl"))
+
+M = wsp_paths.MODELS
+OUT = wsp_paths.CACHE / "controls/combined"
 W, B = "O_18.lin.weight", "O_18.lin.bias"
 ALPHAS = [0.1, 0.25, 0.4, 0.5, 0.75, 1.0]
 N_SHAM = 20
@@ -71,15 +74,21 @@ def build(sp):
     return S
 
 
+def cache_key(sp):
+    """What a cached score of this spec was computed from (wsp.cachekey)."""
+    return cachekey.inputs(models=[M / "kraken-bern-combined-v1.mlmodel", M / "kraken-bern-schlussredaktion-v1.mlmodel"], lists=[p for _, p in SETS], spec=sp)
+
+
 def work(sp):
     out = OUT / f"{sp['id']}.json"
-    if out.exists():
+    key = cache_key(sp)
+    if cachekey.usable(out, key):
         return sp["id"]
     from wsp.data import load
     from wsp.metrics import per_line_edits
     S = build(sp)
-    res = {"spec": sp, "digest": S.digest()}
-    for name, path in (("practice", "data/practice/bern-val.jsonl"), ("heldout", "data/heldout/bern-eval.jsonl")):
+    res = {"spec": sp, "digest": S.digest(), "inputs": key}
+    for name, path in SETS:
         items = load(path)
         hyps = [p.text for p in S.forward(items)]
         res[name] = {"per_line": per_line_edits(hyps, [i["text"] for i in items])}
@@ -88,10 +97,11 @@ def work(sp):
 
 
 def report():
+    cachekey.warn(cachekey.survey((OUT / f"{sp['id']}.json" for sp in specs()), lambda f: cache_key(next(sp for sp in specs() if sp["id"] == f.stem))), str(OUT))
     from wsp.data import load
     from wsp.metrics import bootstrap_delta, page_of
     prac = load("data/practice/bern-val.jsonl"); held = load("data/heldout/bern-eval.jsonl")
-    pc = [page_of(i["key"]) for i in prac]; hc = [page_of(i["key"]) for i in held]
+    hc = [page_of(i["key"]) for i in held]
     unseen = [i for i, it in enumerate(prac) if "kraken-bern-schlussredaktion-v1" not in it["seen_by"]]
     R = {p.stem: json.loads(p.read_text()) for p in OUT.glob("*.json")}
     cer = lambda rows: sum(e for e, _ in rows) / sum(c for _, c in rows)

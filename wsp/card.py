@@ -17,7 +17,6 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from pathlib import Path
 
 HEALTH = "http://127.0.0.1:8204/health"
 from wsp.vlm_reference import HOME as _HOME

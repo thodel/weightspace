@@ -1,7 +1,11 @@
 """docs/c4/runs.json and docs/c4/tables.md from the run directories and results.json."""
 import glob, json, os, re, statistics as st
+import sys
 from pathlib import Path
-W = Path.home() / "atr-cache/wsp/c4"; D = Path("docs/c4")
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the checkout, for wsp.paths
+from wsp import paths as wsp_paths  # noqa: E402
+W = wsp_paths.CACHE / "c4"; D = Path("docs/c4")
 R = json.load(open(D / "results.json"))
 runs = {}
 for d in sorted(W.glob("[AB]_seed*")):

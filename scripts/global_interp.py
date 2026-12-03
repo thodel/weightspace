@@ -16,9 +16,10 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
+from wsp import cachekey, paths as wsp_paths
 
-M = Path.home() / "Repo/weightspace/models/kraken"
-OUT = Path.home() / "atr-cache/wsp/controls/interp"
+M = wsp_paths.MODELS
+OUT = wsp_paths.CACHE / "controls/interp"
 BLOCKS = ["C_0", "C_3", "C_6", "C_9", "L_12", "L_14", "L_16", "O_18"]
 ALPHAS = [0.0, 0.25, 0.5, 0.75, 1.25, 1.5]          # 1.0 is the child itself
 SETS = (("practice", "data/practice/blb-val-300.jsonl"), ("heldout", "data/heldout/blb-eval-hand-b.jsonl"))
@@ -50,14 +51,20 @@ def build(sp):
     return C
 
 
+def cache_key(sp):
+    """What a cached score of this spec was computed from (wsp.cachekey)."""
+    return cachekey.inputs(models=[M / "kraken-german-xix-blb-v1.mlmodel", M / "kraken-german-xix-v1.mlmodel"], lists=[p for _, p in SETS], spec=sp)
+
+
 def work(sp):
     out = OUT / f"{sp['id']}.json"
-    if out.exists():
+    key = cache_key(sp)
+    if cachekey.usable(out, key):
         return sp["id"]
     from wsp.data import load
     from wsp.metrics import per_line_edits
     C = build(sp)
-    res = {"spec": sp, "digest": C.digest()}
+    res = {"spec": sp, "digest": C.digest(), "inputs": key}
     for name, path in SETS:
         items = load(path)
         hyps = [p.text for p in C.forward(items)]
@@ -67,6 +74,7 @@ def work(sp):
 
 
 def report():
+    cachekey.warn(cachekey.survey((OUT / f"{sp['id']}.json" for sp in specs()), lambda f: cache_key(next(sp for sp in specs() if sp["id"] == f.stem))), str(OUT))
     from wsp.data import load
     from wsp.metrics import page_of
     R = {p.stem: json.loads(p.read_text()) for p in OUT.glob("*.json")}

@@ -19,14 +19,17 @@ import json, os, shutil, subprocess, sys
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
+from wsp import cachekey, paths as wsp_paths
 
 REPO = Path(__file__).resolve().parent.parent
-SUBJ = Path.home() / "Repo/weightspace/models/kraken/kraken-bern-combined-v1.mlmodel"
+SUBJ = wsp_paths.MODELS / "kraken-bern-combined-v1.mlmodel"
 NAME = sys.argv[1]
 RUN = REPO / "runs" / NAME
-OUT = Path.home() / "atr-cache/wsp/controls" / NAME
-REPLAY = Path.home() / "atr-cache/wsp/replay" / NAME
+OUT = wsp_paths.CACHE / "controls" / NAME
+REPLAY = wsp_paths.CACHE / "replay" / NAME
 SEEDS = [20261111 + k for k in range(5)]
+
+SETS = [("practice", REPO / "data/practice/bern-train-300.jsonl"), ("heldout", REPO / "data/heldout/bern-eval.jsonl")]
 
 
 def kept_count():
@@ -101,16 +104,23 @@ def build(sp):
     return S, d
 
 
+def cache_key(sp):
+    """What a cached score of this spec was computed from (wsp.cachekey); for a part, the two kept states of the replay as well."""
+    kept = [REPLAY / "kept_states" / f"kept_{i:02d}.npz" for i in (sp["part"] - 1, sp["part"]) if i >= 1] if "part" in sp else []
+    return cachekey.inputs(models=[SUBJ, RUN / "final.mlmodel", *kept], lists=[p for _, p in SETS], spec=sp)
+
+
 def work(sp):
     out = OUT / f"{sp['id']}.json"
-    if out.exists():
+    key = cache_key(sp)
+    if cachekey.usable(out, key):
         return sp["id"]
     from wsp.data import load
     from wsp.metrics import per_line_edits, score
     S, d = build(sp)
-    res = {"id": sp["id"], "seed": sp.get("seed"), "digest": S.digest(),
+    res = {"id": sp["id"], "seed": sp.get("seed"), "digest": S.digest(), "inputs": key,
            "diff_norm": float(np.sqrt(sum(np.linalg.norm(v) ** 2 for v in d.values())))}
-    for name, path in [("practice", REPO / "data/practice/bern-train-300.jsonl"), ("heldout", REPO / "data/heldout/bern-eval.jsonl")]:
+    for name, path in SETS:
         items = load(path); hyps = [p.text for p in S.forward(items)]; refs = [x["text"] for x in items]
         m = score(hyps, refs)
         res[name] = {"cer": m.cer, "collapsed": m.collapsed, "per_line": per_line_edits(hyps, refs)}
@@ -119,6 +129,7 @@ def work(sp):
 
 
 def report():
+    cachekey.warn(cachekey.survey((OUT / f"{sp['id']}.json" for sp in specs()), lambda f: cache_key(next(sp for sp in specs() if sp["id"] == f.stem))), str(OUT))
     from wsp.data import load
     from wsp.metrics import bootstrap_delta
     base = json.loads((REPO / "docs/baselines/bern-train-300.json").read_text())["models"][0]["per_line"]

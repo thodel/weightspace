@@ -23,6 +23,7 @@ Layout:
 wsp/        metrics, ops, diff, align, session (budget + log), subject interface;
             kraken_subject (CoreML, asteraix), lora_subject (peft adapters, phase 5)
 tests/      engine-free tests; tests/asteraix/ needs kraken 7.0.2 and a model
+.github/    workflows: tests.yml (lint and tests on every push), site.yml (the public site)
 deploy/     asteraix_bootstrap.sh — idempotent setup on asteraix
 runs/       one folder per WSP session: hypotheses, edits, budget, scores
 scripts/    builders of the data lists, aggregators and report scripts, run drivers
@@ -36,6 +37,35 @@ models/     DIGESTS.md and PLANTED_DIGESTS.md are tracked; the weights are not (
 data/       practice / held-out line lists and their meta files, tracked: README.md is the
             index of all lists, OVERLAP.md what they share; the crops are not in the repository
 ```
+
+## Setup, settings and checks
+
+```
+pip install -e ".[dev]"          # numpy, pytest, ruff: enough for most tests
+pip install -e ".[ci]"           # plus safetensors, matplotlib, pillow, scipy, scikit-learn, joblib (and torch): what CI runs
+ruff check .                     # errors only (syntax, pyflakes); runs/ is left out, its programs are records
+pytest -q
+```
+
+The other groups in `pyproject.toml` (`kraken`, `lora`, `trocr`, `data`, `analysis`, `viz`, `vlm`) name what each part of
+the code imports. A test whose dependency is missing is skipped, not failed. Python 3.10 or later.
+
+Two settings say where the files outside the repository are (`wsp/paths.py`; `python -m wsp.paths` prints them):
+
+- `WSP_ROOT`: the checkout that holds the weights (`models/`) and the run folders with their readings. Default:
+  `~/Repo/weightspace` where it exists (sessions run in worktrees; the weights are only in the main checkout),
+  otherwise the checkout itself.
+- `WSP_CACHE`: the cache base, default `~/atr-cache` (this project's files are under `wsp/` in it).
+
+Scripts under `scripts/` are run from the repository root, most of them with `PYTHONPATH=.`.
+
+The scoring scripts reuse a cached score only if it was computed from the same model files, lists and spec
+(`wsp/cachekey.py`). What the tables under `docs/` are made from outside the repository is listed by
+`python scripts/cache_manifest.py list`; `write` records a hash of every such file where the files are.
+
+CI (`.github/workflows/tests.yml`) runs the lint, the tests and four checks of the committed records
+(`wsp.logcheck`, `scripts/data_index.py`, `scripts/overlap_matrix.py`, `scripts/planted_digests.py`, each with `--check`
+where it has one) on Python 3.10 and 3.12.
 
 ## Licence
 

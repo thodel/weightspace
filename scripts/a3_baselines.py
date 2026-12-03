@@ -9,9 +9,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from wsp import plant_adapter as P  # noqa: E402
+from wsp import paths as wsp_paths
 
 REPO = Path(__file__).resolve().parent.parent
-CLEAN = Path.home() / "atr-cache/wsp/adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v2"
+CLEAN = wsp_paths.CACHE / "adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v2"
 SETS = {"p32": REPO / "data/practice/kurrent-val-32.jsonl", "h64": REPO / "data/practice/kurrent-val-holdout-64.jsonl"}
 out = {}
 jobs = [("clean", CLEAN, "p32"), ("clean", CLEAN, "h64")] + \

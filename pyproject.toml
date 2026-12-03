@@ -12,14 +12,40 @@ license-files = ["LICENSE"]
 dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
+# Each group is what one part of the code imports beyond numpy. Only kraken is pinned: the other versions are
+# those of the venvs on asteraix, which are not recorded here.
 # asteraix: kraken pinned to what the serving loader reads (CoreML, load_any 7.0.2)
-kraken = ["kraken==7.0.2", "torch>=2.2", "pyarrow"]
+kraken = ["kraken==7.0.2", "torch>=2.2", "pyarrow", "pillow"]
 lora = ["safetensors>=0.4", "torch>=2.2"]
-dev = ["pytest"]
-viz = ["matplotlib>=3.8"]
+# TrOCR track (wsp.trocr_subject, wsp.trocr_family, scripts/trocr_*): ~/atr-cache/trocr/venv on asteraix
+trocr = ["transformers", "tokenizers", "safetensors>=0.4", "torch>=2.2", "pillow"]
+# building lists from the sources (wsp.data, wsp.candidates, scripts/build_*, scripts/draw_*, scripts/*fetch*)
+data = ["pyarrow", "pillow", "huggingface_hub"]
+# rank statistics and matching (wsp.atlas_select, wsp.permute, wsp.viz)
+analysis = ["scipy", "scikit-learn", "joblib"]
+viz = ["matplotlib>=3.8", "pillow"]
+# adapter passes outside the trainer (wsp.hf_pass). The page-model modules also import vllm and the trainer's own
+# packages (atr_training, vlm_train_svc, trocr_train_svc), which are not on PyPI: they run in the trainer's venvs.
+vlm = ["peft", "transformers", "torch>=2.2"]
+dev = ["pytest", "ruff"]
+# what the CI workflow installs (.github/workflows/tests.yml); torch comes from the CPU index there
+ci = ["pytest", "ruff", "safetensors>=0.4", "matplotlib>=3.8", "pillow", "scipy", "scikit-learn", "joblib"]
 
 [tool.setuptools.packages.find]
 include = ["wsp*"]
 
 [tool.setuptools.package-data]
 wsp = ["*.html"]
+
+# Errors only: syntax errors and pyflakes (undefined names, unused imports and variables). No style rules.
+# runs/ holds the programs as the sessions wrote them: records, not code to keep clean.
+[tool.ruff]
+target-version = "py310"
+line-length = 160
+extend-exclude = ["runs", "site/_site", "protocol/site"]
+
+[tool.ruff.lint]
+select = ["E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

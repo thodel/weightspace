@@ -24,15 +24,16 @@ import argparse
 import json
 from pathlib import Path
 
-from wsp.blocks import MUFI, bootstrap_blocks, per_line_counts, table
+from wsp.blocks import bootstrap_blocks, per_line_counts, table
+from wsp import paths as wsp_paths
 from wsp.data import load
 from wsp.metrics import is_collapsed, score
 
 REPO = Path(__file__).resolve().parent.parent
 BASE = REPO / "docs" / "baselines"
 OUT = BASE / "blocks"
-RUNS = Path.home() / "Repo" / "weightspace" / "runs"
-REPLAY = Path.home() / "atr-cache" / "wsp" / "replay"
+RUNS = wsp_paths.RUNS
+REPLAY = wsp_paths.CACHE / "replay"
 MIN_REF = 20          # blocks with fewer reference characters are listed in the JSON, not the tables
 
 

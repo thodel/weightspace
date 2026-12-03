@@ -15,13 +15,13 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
 
 from wsp import data, metrics
+from wsp import paths as wsp_paths
 from wsp.trocr_subject import TrocrSubject
 
 REPO = Path(__file__).resolve().parent.parent
-AC = Path.home() / "atr-cache/trocr"
+AC = wsp_paths.CACHE_BASE / "trocr"
 MODELS = {"A": AC / "dh-unibe__trocr-german-kurrent-xvi-xix-from-kurrent-v2", "D": AC / "dh-unibe__trocr-kurrent-XVI-XVII",
           "B": AC / "dh-unibe__trocr-kurrent", "I": AC / "microsoft__trocr-base-handwritten"}
 PAIRS = ["A<-D", "B<-I", "D<-A", "I<-B"]                  # subject first, then the reverse directions
@@ -100,7 +100,7 @@ def main():
             bad = [n for n in names if n not in theirs or theirs[n].shape != mine[n].shape]
             if not names or bad or (cell in ("embed", "dec_all") and not same_vocab):
                 if not any(r.get("pair") == pair and r.get("cell") == cell and r["kind"] == "skip" for r in (map(json.loads, OUT.read_text().splitlines()) if OUT.exists() else [])):
-                    log({"kind": "skip", "pair": pair, "cell": cell, "why": f"no tensors" if not names else f"shape/name mismatch {bad[:3]}" if bad else "tokenizer vocabularies differ"})
+                    log({"kind": "skip", "pair": pair, "cell": cell, "why": "no tensors" if not names else f"shape/name mismatch {bad[:3]}" if bad else "tokenizer vocabularies differ"})
                 continue
             for f in FACTORS:
                 if (pair, cell, f) in done:

@@ -4,12 +4,12 @@
 set -euo pipefail
 S=$1
 JOB=/mnt/wbkolleg_dh_1/Textrecognition_Training/training_folder/jobs/20261026T064540Z-trocr-german-kurrent-xvi-xix-from-kurrent-v2
-OUT=$HOME/atr-cache/trocr/seed-null/s$S
+OUT=${WSP_CACHE:-$HOME/atr-cache}/trocr/seed-null/s$S
 REPO=$(cd "$(dirname "$0")/.." && pwd)
-mkdir -p "$OUT" "$HOME/atr-cache/tmp"
-export TMPDIR=$HOME/atr-cache/tmp CUDA_VISIBLE_DEVICES=0
-cd "$REPO" && /home/tobias/Repo/weightspace/.venv/bin/python -c "from wsp.card import ready; ok,m=ready(); print(m); raise SystemExit(0 if ok else 3)"
-free_gb=$(df --output=avail -BG "$HOME/atr-cache" | tail -1 | tr -dc 0-9); [ "$free_gb" -ge 3 ] || { echo "disk under 3 GB"; exit 4; }
+mkdir -p "$OUT" "${WSP_CACHE:-$HOME/atr-cache}/tmp"
+export TMPDIR=${WSP_CACHE:-$HOME/atr-cache}/tmp CUDA_VISIBLE_DEVICES=0
+cd "$REPO" && ${WSP_ROOT:-$HOME/Repo/weightspace}/.venv/bin/python -c "from wsp.card import ready; ok,m=ready(); print(m); raise SystemExit(0 if ok else 3)"
+free_gb=$(df --output=avail -BG "${WSP_CACHE:-$HOME/atr-cache}" | tail -1 | tr -dc 0-9); [ "$free_gb" -ge 3 ] || { echo "disk under 3 GB"; exit 4; }
 export PYTHONPATH=/home/tobias/Repo/training-atr-models/src:/home/tobias/Repo/training-atr-models/engines
 cd /home/tobias/Repo/training-atr-models/engines
 echo "start seed $S $(date -Is)"

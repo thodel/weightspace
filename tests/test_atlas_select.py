@@ -44,6 +44,7 @@ def test_char_classes():
 
 
 def test_auroc_matches_sklearn_and_respects_the_universe():
+    pytest.importorskip("scipy"); pytest.importorskip("sklearn")
     from sklearn.metrics import roc_auc_score
     rng = np.random.default_rng(1)
     n = 400
@@ -60,6 +61,7 @@ def test_auroc_matches_sklearn_and_respects_the_universe():
 
 
 def test_page_auc_point_equals_auroc_and_interval_contains_it():
+    pytest.importorskip("scipy")
     rng = np.random.default_rng(2)
     n = 600
     pages = rng.integers(0, 12, n)

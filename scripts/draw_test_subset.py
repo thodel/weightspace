@@ -8,11 +8,15 @@ The reference texts are copied into the draw file (the scorer needs them) but no
 outside the sandbox's reach (the held-out tree is not mounted in the session).
 """
 import collections, hashlib, json, random
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the checkout, for wsp.paths
+from wsp import paths as wsp_paths  # noqa: E402
 
 SEED = 20261109
 SIDE = Path("/mnt/wbkolleg_dh_1/Textrecognition_Training/eval_sets/german-kurrent-xvi-xix-v1/vlm-pages-test")
-OUT = Path.home() / "atr-cache/wsp/heldout/kurrent-test-134"
+OUT = wsp_paths.CACHE / "heldout/kurrent-test-134"
 OUT.mkdir(parents=True, exist_ok=True)
 rows = [json.loads(l) for l in (SIDE / "pages.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 by = collections.defaultdict(list)
