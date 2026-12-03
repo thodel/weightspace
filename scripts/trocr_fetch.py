@@ -17,9 +17,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the checkout, for wsp.paths
+from wsp import paths as wsp_paths  # noqa: E402
 
 CORE = [
     "microsoft/trocr-base-handwritten",
@@ -62,7 +64,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--set", choices=sorted(SETS), default="core")
     ap.add_argument("--repo", action="append", help="extra repo id (repeatable)")
-    ap.add_argument("--dest", default=str(Path.home() / "atr-cache" / "trocr"))
+    ap.add_argument("--dest", default=str(wsp_paths.CACHE_BASE / "trocr"))
     ap.add_argument("--digests", default="docs/trocr/DIGESTS.json")
     ap.add_argument("--private-ok", action="store_true", help="allow private repositories")
     ap.add_argument("--dry-run", action="store_true")

@@ -20,11 +20,12 @@ from pathlib import Path
 from PIL import Image
 
 from wsp.data import page_lines
+from wsp import paths as wsp_paths
 from wsp.kraken_subject import KrakenSubject
-from wsp.metrics import levenshtein, normalise, score
+from wsp.metrics import score
 
 D = "/mnt/wbkolleg_dh_1/tei/datasets/lassberg-blb-gt"
-OUT = Path.home() / "atr-cache/wsp/recut"
+OUT = wsp_paths.CACHE / "recut"
 UPSIDE = {f"manuskripte_eval/K2915-3_0010/r1l{n}" for n in (1, 3, 4, 5, 9, 11)}
 
 

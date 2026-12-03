@@ -12,10 +12,10 @@ import sys
 from pathlib import Path
 
 from wsp import run as R
-from wsp import landlock
+from wsp import paths as wsp_paths
 
 REPO = Path(__file__).resolve().parent.parent
-AC = Path.home() / "atr-cache/trocr"
+AC = wsp_paths.CACHE_BASE / "trocr"
 SUBJ = {"A": (AC / "dh-unibe__trocr-german-kurrent-xvi-xix-from-kurrent-v2", AC / "dh-unibe__trocr-kurrent-XVI-XVII"),
         "B": (AC / "dh-unibe__trocr-kurrent", AC / "microsoft__trocr-base-handwritten")}
 PRACTICE = REPO / "data/practice/trocr-blb-train-1200-seen.jsonl"
@@ -35,7 +35,7 @@ def main(which, mode, measure=False):
     subject, donor = SUBJ[which]
     run_dir = R.new(str(subject), str(PRACTICE), 1 if measure else 0, run_id=f"trocr-stage4-noop-{which}-{mode}", device="cuda:0" if measure else "cpu",
                     min_effect=0.005, cluster_rule=True, restrict_files=True, donors=[str(donor)] if mode == "donor" else [])
-    weights = subprocess.run(["find", str(Path.home() / "atr-cache"), str(REPO / "runs"), "-maxdepth", "6", "-name", "*.safetensors"],
+    weights = subprocess.run(["find", str(wsp_paths.CACHE_BASE), str(REPO / "runs"), "-maxdepth", "6", "-name", "*.safetensors"],
                              capture_output=True, text=True).stdout.split()
     other = [str(p) for p in (REPO / "data/heldout").glob("*.jsonl")] + [str(p) for p in sorted((REPO / "runs").glob("*trocr-planted*/session.json"))[:5]] \
         + [str(REPO / "docs/TROCR_STAGE4_PLAN.md")]

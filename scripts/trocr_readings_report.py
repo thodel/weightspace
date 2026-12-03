@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from wsp.trocr_family import dist_matrix, mst, pooled  # noqa: E402
+from wsp.trocr_family import dist_matrix, mst  # noqa: E402
 
 res = json.load(open(sys.argv[1]))
 M = list(res["models"])

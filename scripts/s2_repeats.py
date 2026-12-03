@@ -15,12 +15,13 @@ import json, sys
 from pathlib import Path
 import numpy as np
 from wsp.metrics import bootstrap_delta, per_line_edits
+from wsp import paths as wsp_paths
 from wsp.data import load
 from wsp.kraken_subject import KrakenSubject
 from wsp.align import codec_row_map
 
 REPO = Path(__file__).resolve().parent.parent
-HOME = Path.home() / "Repo/weightspace"
+HOME = wsp_paths.ROOT
 WT = HOME / ".claude/worktrees"
 MODELS = HOME / "models/kraken"
 SUBJ, PARENT, SIB = (MODELS / f"kraken-bern-{m}.mlmodel" for m in ("combined-v1", "hertwig-v2", "schlussredaktion-v1"))

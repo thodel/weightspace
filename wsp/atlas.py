@@ -38,8 +38,9 @@ import re
 from pathlib import Path
 
 import numpy as np
+from wsp import paths as wsp_paths
 
-CACHE = Path.home() / "atr-cache" / "atlas"
+CACHE = wsp_paths.CACHE_BASE / "atlas"
 BLOCKS = ["C_0", "C_3", "C_6", "C_9", "L_12", "L_14", "L_16", "O_18"]
 WINDOW, STEP = 16, 4          # px
 TOL = 2                       # frames either side of the CTC run that count for a character's score

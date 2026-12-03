@@ -20,9 +20,8 @@ Line rules (geometry and reference only):
   short_ref       normalised reference of 1-3 characters
 """
 import json
-import re
 import statistics as st
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 from PIL import Image

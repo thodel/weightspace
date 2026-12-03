@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 from wsp import plant_adapter as P
+from wsp import paths as wsp_paths
 from wsp import run as R
 from wsp.data import sha256_file
 
@@ -28,14 +29,14 @@ REPO = Path(__file__).resolve().parent.parent
 PRACTICE = REPO / "data/practice/kurrent-val-32.jsonl"
 SCORESET = REPO / "data/practice/kurrent-val-holdout-64.jsonl"
 SIDE = "/mnt/wbkolleg_dh_1/Textrecognition_Training/eval_sets/german-kurrent-xvi-xix-v1/vlm-pages-val"
-CLEAN = Path.home() / "atr-cache/wsp/adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v2"
+CLEAN = wsp_paths.CACHE / "adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v2"
 BUDGET = {"a": 6, "b": 0, "c": 4}
 _C = ("Claude Fable 5.1 (claude-fable-5-1) as a fresh Claude Code subagent (`model: fable`), one per run, default reasoning effort, tools Read/Write/Bash "
       "(py_compile only); read only runs/planted-adapter-f1/q01/pack/pack.md and runs/planted-adapter-f1/PROGRAMMER_BRIEF.md (the Sonnet brief with the model id "
       "and the read-restriction changed); not told which defect was planted; never shown the Sonnet runs or results. Operator: a Claude Opus 5.5 session that knows "
       "the defect and the Sonnet results and wrote no hypothesis or edit. ")
 PROGRAMMER = {"a": _C + "Wrote its program in advance, did not run it.", "b": _C + "Budget 0."}
-SPOOL = Path.home() / "atr-cache/wsp/spool/a3-f1"
+SPOOL = wsp_paths.CACHE / "spool/a3-f1"
 
 
 def main(cid, arm, pack="q01", arm_root=None, tag="f1", who="Fable 5.1", programmer=None, spool=None):

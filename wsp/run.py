@@ -32,13 +32,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from wsp.data import load, sha256_file
+from wsp import paths as wsp_paths
 from wsp.session import Session, SessionClosed, _log_events, is_frozen, reopen
 
 REPO = Path(__file__).resolve().parent.parent
 RUNS = REPO / "runs"
 HELDOUT = REPO / "data" / "heldout"
-SCORES = Path.home() / "atr-cache" / "wsp" / "scores"
-HELDOUT_CROPS = Path.home() / "atr-cache" / "wsp" / "heldout"
+SCORES = wsp_paths.CACHE / "scores"
+HELDOUT_CROPS = wsp_paths.CACHE / "heldout"
 KURRENT = Path("/mnt/wbkolleg_dh_1/Textrecognition_Training/eval_sets/german-kurrent-xvi-xix-v1")
 #: Adapter held-out sets: frozen trainer draws, scored by the trainer's own evaluate_qlora (PHASE5_PLAN §7.3).
 ADAPTER_HELDOUT = {"kurrent-test": KURRENT / "vlm-pages-test"}
@@ -116,7 +117,7 @@ def _unshare_works() -> bool:
 
 
 def _venv_python() -> str:
-    return str(Path.home() / "Repo" / "weightspace" / ".venv" / "bin" / "python")
+    return str(wsp_paths.ROOT / ".venv/bin/python")
 
 
 def _practice_dirs(practice: str | Path | None) -> set[Path]:
@@ -181,7 +182,7 @@ def sandbox_command(run_dir: Path, script: str = "program.py") -> str:
     if m.get("engine") == "trocr":                   # a TrOCR session runs in the TrOCR venv, and on card 0 when it says so
         venv_py = str(m["python"])
         cuda = "0" if str(m.get("device", "cpu")).startswith("cuda") else ""
-    tmp = Path(m["tmpdir"]) if m.get("tmpdir") else Path.home() / "atr-cache" / "tmp"
+    tmp = Path(m["tmpdir"]) if m.get("tmpdir") else wsp_paths.TMP
     env = ["env", "-i", "PATH=/usr/bin:/bin", f"HOME={run_dir}", f"TMPDIR={tmp}",
            f"CUDA_VISIBLE_DEVICES={cuda}", "OMP_NUM_THREADS=4", "MKL_NUM_THREADS=4", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1", "no_proxy=*"]
     lock = ""
@@ -227,7 +228,7 @@ def new(subject: str, practice: str, budget: int, run_id: str | None = None, see
                           # a session under the file allow-list (restrict_files) cannot open the held-out data either way
                           + ([] if _hide_works() or restrict_files else ["no mount namespace: held-out data is not hidden from the program"])}
     if _is_trocr(subj_path):
-        meta.update({"engine": "trocr", "python": str(Path.home() / "atr-cache" / "trocr" / "venv" / "bin" / "python"), "device": device, "batch": 8,
+        meta.update({"engine": "trocr", "python": str(wsp_paths.CACHE_BASE / "trocr/venv/bin/python"), "device": device, "batch": 8,
                      "generation": s.generation})
     if _is_adapter(subj_path):
         if not data_root:
@@ -239,7 +240,7 @@ def new(subject: str, practice: str, budget: int, run_id: str | None = None, see
         if not _is_trocr(subj_path):
             raise ValueError("restrict_files is implemented for TrOCR sessions")
         from wsp import landlock
-        tmpdir = Path.home() / "atr-cache" / "tmp" / run_dir.name      # a private temporary directory: the shared one holds other jobs' files
+        tmpdir = wsp_paths.TMP / run_dir.name      # a private temporary directory: the shared one holds other jobs' files
         tmpdir.mkdir(parents=True, exist_ok=True)
         meta["tmpdir"] = str(tmpdir)
         paths = landlock.session_paths(run_dir, subj_path.resolve(), prac_path.resolve(), Path(meta["python"]), REPO, [Path(d).resolve() for d in donors or []],

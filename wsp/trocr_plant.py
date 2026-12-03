@@ -19,14 +19,15 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
+from wsp import paths as wsp_paths
 
 REPO = Path(__file__).resolve().parent.parent
-CACHE = Path.home() / "atr-cache" / "trocr"
+CACHE = wsp_paths.CACHE_BASE / "trocr"
 SUBJECT = CACHE / "dh-unibe__trocr-german-kurrent-xvi-xix-from-kurrent-v2"
 PARENT = CACHE / "dh-unibe__trocr-kurrent-XVI-XVII"             # the parent donor of the subject
 UNRELATED = CACHE / "dh-unibe__trocr-medieval-escriptmask"      # same shapes, other lineage (base -> medieval), the unrelated donor
 PRACTICE = REPO / "data/practice/trocr-blb-train-300.jsonl"
-OUT = Path.home() / "atr-cache" / "wsp" / "planted-trocr"
+OUT = wsp_paths.CACHE / "planted-trocr"
 SEED = 20261118
 HEADS, HEAD_DIM = 16, 64
 

@@ -14,9 +14,10 @@ import numpy as np
 
 from scripts.make_trocr_packs import describe_md, vis, check_visible, HD
 from wsp.trocr_subject import TrocrSubject, component
+from wsp import paths as wsp_paths
 
 REPO = Path(__file__).resolve().parent.parent
-AC = Path.home() / "atr-cache/trocr"
+AC = wsp_paths.CACHE_BASE / "trocr"
 WHICH = os.environ.get("STAGE4_SUBJECT", "A")
 SUBJ, DONOR = {"A": (AC / "dh-unibe__trocr-german-kurrent-xvi-xix-from-kurrent-v2", AC / "dh-unibe__trocr-kurrent-XVI-XVII"),
                "B": (AC / "dh-unibe__trocr-kurrent", AC / "microsoft__trocr-base-handwritten")}[WHICH]

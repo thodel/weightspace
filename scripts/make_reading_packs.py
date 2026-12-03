@@ -10,14 +10,15 @@ import json
 from pathlib import Path
 
 from wsp import stats
+from wsp import paths as wsp_paths
 from wsp.kraken_subject import KrakenSubject
 from wsp.plant import CORRUPTIONS, OUT, PARENT
 
-SC = Path.home() / "atr-cache" / "wsp" / "scores"
+SC = wsp_paths.CACHE / "scores"
 DEST = Path("runs/planted")
 
 
-UNRELATED = Path.home() / "Repo/weightspace/models/kraken/kraken-bern-hertwig-v2.mlmodel"
+UNRELATED = wsp_paths.MODELS / "kraken-bern-hertwig-v2.mlmodel"
 
 
 def main(ids=None, unrelated=False):

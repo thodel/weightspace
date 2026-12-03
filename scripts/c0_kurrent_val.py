@@ -17,12 +17,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from wsp import card, pages  # noqa: E402
+from wsp import paths as wsp_paths
 
 SIDE = Path("/mnt/wbkolleg_dh_1/Textrecognition_Training/eval_sets/german-kurrent-xvi-xix-v1/vlm-pages-val")
-WORK = Path.home() / "atr-cache/wsp/passes"
+WORK = wsp_paths.CACHE / "passes"
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--adapter", default=str(Path.home() / "atr-cache/wsp/adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v2"))
+ap.add_argument("--adapter", default=str(wsp_paths.CACHE / "adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v2"))
 ap.add_argument("--label", default="v2")
 ap.add_argument("--chunk", type=int, default=32)
 ap.add_argument("--keys", help="only these pages (e.g. the practice set): control runs")

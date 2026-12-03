@@ -3,9 +3,9 @@
 # for all sibling variants and for the best alpha (lowest practice CER, ties to the smaller alpha) per ceiling comparator. Card 0 only.
 set -uo pipefail
 R=$(cd "$(dirname "$0")/.." && pwd); cd "$R"
-export TMPDIR=$HOME/atr-cache/tmp CUDA_VISIBLE_DEVICES=0
-AC=$HOME/atr-cache/trocr; LOG=$AC/s5_queue.log; PY="env PYTHONPATH=. $AC/venv/bin/python scripts/trocr_stage5_read.py"
-ready() { until ~/Repo/weightspace/.venv/bin/python -c "from wsp.card import ready; ok,m=ready(); raise SystemExit(0 if ok else 3)"; do sleep 120; done; }
+export TMPDIR=${WSP_CACHE:-$HOME/atr-cache}/tmp CUDA_VISIBLE_DEVICES=0
+AC=${WSP_CACHE:-$HOME/atr-cache}/trocr; LOG=$AC/s5_queue.log; PY="env PYTHONPATH=. $AC/venv/bin/python scripts/trocr_stage5_read.py"
+ready() { until ${WSP_ROOT:-$HOME/Repo/weightspace}/.venv/bin/python -c "from wsp.card import ready; ok,m=ready(); raise SystemExit(0 if ok else 3)"; do sleep 120; done; }
 has() { grep -q "\"name\": \"$1\", \"what\": \"$2\"" docs/trocr/stage5_reads.jsonl 2>/dev/null; }
 rd() { has "$2" "$3" && return 0; ready; $PY $1 "$2" "$3" --variant "$4" 2>&1 | tail -1 | tee -a $LOG; }
 V=()

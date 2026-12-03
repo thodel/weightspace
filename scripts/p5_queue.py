@@ -23,12 +23,13 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from wsp.lora_subject import LoraSubject  # noqa: E402
+from wsp import paths as wsp_paths
 from wsp.run import KURRENT, heldout, load, score_adapter_on_draw  # noqa: E402
 
 RUN = Path("runs/20261107-kurrent-page-v2-b10-1")
 V2 = Path(json.loads((RUN / "session.json").read_text())["subject"])
 VAL, TEST = KURRENT / "vlm-pages-val", KURRENT / "vlm-pages-test"
-WORK = Path.home() / "atr-cache/wsp/p5"
+WORK = wsp_paths.CACHE / "p5"
 O = "base_model.model.model.language_model.layers.31.self_attn.o_proj"
 practice_keys = [json.loads(l)["key"] for l in Path("data/practice/kurrent-val-64.jsonl").read_text(encoding="utf-8").splitlines()]
 val_rows = {Path(r["image"]).stem: r for r in load(VAL / "pages.jsonl")}

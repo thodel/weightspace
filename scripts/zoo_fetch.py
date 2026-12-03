@@ -5,7 +5,7 @@
 Read-only on the network side (public Zenodo records through htrmopo); writes only under models/zoo and the
 manifest. A failure is recorded and the loop goes on, except an HTTP 401/403/429, which stops the run.
 """
-import hashlib, json, sys, traceback
+import hashlib, json, sys
 from pathlib import Path
 from htrmopo import get_model
 

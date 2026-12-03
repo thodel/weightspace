@@ -14,14 +14,16 @@ Each model is scored on practice (bern-train-300) and held-out (bern-eval) again
 import json, os, sys
 from multiprocessing import Pool
 from pathlib import Path
-import numpy as np
+from wsp import cachekey, paths as wsp_paths
 
 REPO = Path(__file__).resolve().parent.parent
-MOD = Path.home() / "Repo/weightspace/models/kraken"
+MOD = wsp_paths.MODELS
 SUBJ, PARENT = MOD / "kraken-bern-combined-v1.mlmodel", MOD / "kraken-bern-hertwig-v2.mlmodel"
-OUT = Path.home() / "atr-cache/wsp/parent_sweep"
+OUT = wsp_paths.CACHE / "parent_sweep"
 ALPHAS = [0.10, 0.15, 0.20, 0.25, 0.30]
 W, B = "O_18.lin.weight", "O_18.lin.bias"
+
+SETS = [("practice", REPO / "data/practice/bern-train-300.jsonl"), ("heldout", REPO / "data/heldout/bern-eval.jsonl")]
 
 
 def model(alpha):
@@ -42,17 +44,23 @@ def model(alpha):
     return S
 
 
+def cache_key(alpha):
+    """What a cached score at this alpha was computed from (wsp.cachekey)."""
+    return cachekey.inputs(models=[SUBJ, PARENT], lists=[p for _, p in SETS], spec={"alpha": alpha})
+
+
 def work(alpha):
     out = OUT / f"alpha_{alpha:.2f}.json"
-    if out.exists():
+    key = cache_key(alpha)
+    if cachekey.usable(out, key):
         return alpha
     from wsp.data import load
     from wsp.metrics import per_line_edits, score
     S = model(alpha)
-    res = {"alpha": alpha, "digest": S.digest()}
+    res = {"alpha": alpha, "digest": S.digest(), "inputs": key}
     want = {0.25: "343e03bd086ee217", 0.30: "f8968caf8b0575ab"}.get(alpha)
     assert want is None or res["digest"].startswith(want), (alpha, res["digest"])
-    for name, path in [("practice", REPO / "data/practice/bern-train-300.jsonl"), ("heldout", REPO / "data/heldout/bern-eval.jsonl")]:
+    for name, path in SETS:
         items = load(path); hyps = [x.text for x in S.forward(items)]; refs = [x["text"] for x in items]
         m = score(hyps, refs)
         res[name] = {"cer": m.cer, "collapsed": m.collapsed, "per_line": per_line_edits(hyps, refs)}
@@ -61,6 +69,7 @@ def work(alpha):
 
 
 def report():
+    cachekey.warn(cachekey.survey((OUT / f"alpha_{a:.2f}.json" for a in ALPHAS), lambda f: cache_key(float(f.stem.split("_")[1]))), str(OUT))
     sys.path.insert(0, str(REPO / "scripts"))
     from s2_repeats import by_hand, ho, pr, T, c0h
     c0p = T(next(m for m in json.load(open(REPO / "docs/baselines/bern-train-300.json"))["models"] if m["model"] == "kraken-bern-combined-v1")["per_line"])

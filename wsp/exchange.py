@@ -227,7 +227,7 @@ def build_candidate(combine_json: Path, combo: str, run_dir: Path) -> dict:
         if sha == e["general_sha256"]: paths["G"] = (m["id"], Path(m["asteraix_path"]))
     S, G = KrakenSubject(paths["S"][1]), KrakenSubject(paths["G"][1])
     start = {k: v.copy() for k, v in S.tensors().items()}
-    st, gt = S.tensors(), G.tensors()
+    gt = G.tensors()
     out_al = aligned_parent_output(G, S)
     for b, beta in row["moves"]:
         target = move_target(b, start, gt, out_al, S, G)

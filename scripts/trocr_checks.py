@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from wsp import paths as wsp_paths  # noqa: E402
 
 FILES = ["vocab.json", "merges.txt", "tokenizer.json", "special_tokens_map.json", "tokenizer_config.json",
          "preprocessor_config.json", "generation_config.json", "config.json"]
@@ -34,7 +35,7 @@ def header(p: Path) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=str(Path.home() / "atr-cache/trocr"))
+    ap.add_argument("--root", default=str(wsp_paths.CACHE_BASE / "trocr"))
     ap.add_argument("--out", default="docs/trocr/stage0_checks.json")
     ap.add_argument("--digests", default="docs/trocr/DIGESTS.json")
     ap.add_argument("--describe", default="dh-unibe/trocr-german-kurrent-xvi-xix-from-kurrent-v2")

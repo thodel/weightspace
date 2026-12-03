@@ -34,15 +34,16 @@ from pathlib import Path
 import numpy as np
 
 from wsp.align import codec_row_map
+from wsp import paths as wsp_paths
 from wsp.data import load, sha256_file
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "docs" / "family"
 REGISTRY = REPO / "data" / "family" / "models.json"
-INHOUSE = Path.home() / "Repo" / "weightspace" / "models" / "kraken"
+INHOUSE = wsp_paths.MODELS
 BASES = Path("/mnt/wbkolleg_dh_1/Textrecognition_Training/training_folder/bases")
-DOWNLOADS = Path.home() / "atr-cache" / "wsp" / "family" / "zenodo"
-CACHE = Path.home() / "atr-cache" / "wsp" / "family"
+DOWNLOADS = wsp_paths.CACHE / "family/zenodo"
+CACHE = wsp_paths.CACHE / "family"
 BODY = ["C_0", "C_3", "C_6", "C_9", "L_12", "L_14", "L_16"]
 BLOCKS = BODY + ["O_18"]
 PROBE_SETS = ["blb-train-300", "bern-train-300", "medieval-val-300"]   # train-side practice lines, three domains
@@ -479,7 +480,7 @@ def report() -> Path:
         e = json.loads(p.read_text())
         L += [f"### `{_s(e['specific'])}` ← `{_s(e['general'])}` (body cosine {e['body_cosine']:.3f})", "",
               "Δ CER in points against S unedited, per set, paired 95 % interval; **bold** where it excludes 0. "
-              f"First set = S's own material or the nearest available. S / G read: " +
+              "First set = S's own material or the nearest available. S / G read: " +
               "; ".join(f"`{s}` {100*e['c0'][s]['cer']:.2f} % / {100*e['general_cer'][s]:.2f} %" for s in e["sets"]) + ".", "",
               "| block | β | " + " | ".join(f"`{s}`" for s in e["sets"]) + " |", "|---|---:|" + "---:|" * len(e["sets"])]
         for r in e["rows"]:

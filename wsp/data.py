@@ -34,10 +34,11 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
+from wsp import paths as wsp_paths
 
-PRACTICE_ROOT = Path.home() / "atr-cache" / "wsp" / "practice"
+PRACTICE_ROOT = wsp_paths.CACHE / "practice"
 LIST_ROOT = Path("data/practice")
-HELDOUT_ROOT = Path.home() / "atr-cache" / "wsp" / "heldout"
+HELDOUT_ROOT = wsp_paths.CACHE / "heldout"
 HELDOUT_LIST_ROOT = Path("data/heldout")
 SEED = 20261106
 PAGE_NS = "{http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15}"
@@ -196,7 +197,6 @@ class ParquetSource:
         for i in sorted(range(len(self.filenames)), key=lambda j: (self.projects[j], self.filenames[j])):
             text = self.xml[i]
             doc = page_doc_id(text, Path(self.filenames[i]).stem)
-            page = page_nr(text) or Path(self.filenames[i]).stem
             for ln in page_lines(text):
                 out.append(Candidate(key=f"{self.projects[i]}/{Path(self.filenames[i]).stem}/{ln['id']}",
                                      text=ln["text"], doc=doc, page=str(i), line_id=ln["id"], index=None))

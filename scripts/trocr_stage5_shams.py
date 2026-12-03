@@ -7,7 +7,6 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
 
 from wsp import metrics, stage4
 import scripts.trocr_stage5_read as R

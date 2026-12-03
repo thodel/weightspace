@@ -31,9 +31,10 @@ import pyarrow.parquet as pq
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 from wsp.data import page_doc_id, page_lines, sha256_file  # noqa: E402
+from wsp import paths as wsp_paths
 
 HUB = "/mnt/wbkolleg_dh_1/Textrecognition_Training/hf_hub/datasets"
-OUT = Path.home() / "atr-cache" / "wsp" / "ood"
+OUT = wsp_paths.CACHE / "ood"
 SPLIT_SEED = 20261108
 HELDOUT_SHARE = 0.25
 #: lines kept per side: the side's pages in a seeded random order, taken until the budget is reached (so the

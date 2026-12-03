@@ -9,12 +9,13 @@ from pathlib import Path
 import pyarrow.parquet as pq
 sys.path.insert(0, ".")
 from wsp.data import page_lines, page_doc_id, page_nr, sha256_file
+from wsp import paths as wsp_paths
 
 J = Path("/mnt/wbkolleg_dh_1/Textrecognition_Training/training_folder/jobs/20261025T160407Z-kraken-bern-combined-v1/data")
-H = Path.home() / "atr-cache/wsp/hf"
+H = wsp_paths.CACHE / "hf"
 SRC = {"13922499": ("hertwig", H / "bern-disputation-1528-rev20261022/data/train/A_V_1443_Hertwig_train/20261022_114935-0000.parquet", "A_V_1443_Hertwig_train"),
        "13922579": ("schluss", H / "bern-disputation-1528-rev20261025/data/train/A_V_1447_Schlussredaktion_train/20261025_170131-0000.parquet", "A_V_1447_Schlussredaktion_train")}
-OUT = Path.home() / "atr-cache/wsp/c4"
+OUT = wsp_paths.CACHE / "c4"
 
 
 def wanted(name):

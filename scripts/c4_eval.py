@@ -3,15 +3,16 @@
 usage: c4_eval.py --out docs/c4/results.json   (models found under ~/atr-cache/wsp/c4/{A,B}_seed*/best_*.mlmodel)
 Paired Δ CER against combined-v1 and against the interpolation edit; line-level and page-clustered 95 % intervals.
 """
-import argparse, glob, json, re, sys
+import argparse, glob, json, sys
 from pathlib import Path
 sys.path.insert(0, "scripts"); sys.path.insert(0, ".")
 from wsp.data import load
+from wsp import paths as wsp_paths
 from wsp.kraken_subject import KrakenSubject
 from wsp.metrics import score, per_line_edits, bootstrap_delta, page_of
 import sham_alpha_combined as SA
 
-W = Path.home() / "atr-cache/wsp/c4"
+W = wsp_paths.CACHE / "c4"
 
 
 def main():

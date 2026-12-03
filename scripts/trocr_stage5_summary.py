@@ -7,7 +7,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from wsp import data, metrics, stage5
+from wsp import metrics, stage5
 import scripts.trocr_stage5_read as R
 
 rows = [json.loads(l) for l in Path(R.OUT).read_text().splitlines()]

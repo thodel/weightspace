@@ -8,10 +8,11 @@ from pathlib import Path
 import sys
 sys.path.insert(0, ".")
 from wsp.data import page_lines
+from wsp import paths as wsp_paths
 
 J = Path("/mnt/wbkolleg_dh_1/Textrecognition_Training/training_folder/jobs/20261025T160407Z-kraken-bern-combined-v1/data")
-C = Path.home() / "atr-cache/wsp/c4/pages/train/hertwig"
-OUT = Path.home() / "atr-cache/wsp/c4u/pages/train/hertwig"
+C = wsp_paths.CACHE / "c4/pages/train/hertwig"
+OUT = wsp_paths.CACHE / "c4u/pages/train/hertwig"
 OUT.mkdir(parents=True, exist_ok=True)
 h = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 rows, differ, same_text = [], 0, 0

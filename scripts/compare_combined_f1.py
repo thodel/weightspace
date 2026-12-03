@@ -1,6 +1,7 @@
 import json
 from wsp.metrics import bootstrap_delta
 from wsp.data import load
+from wsp import paths as wsp_paths
 F='runs/20261111-bern-combined-v1-f1-b10-1'; O='runs/20261106-bern-combined-v1-b10-1'
 ho=load('data/heldout/bern-eval.jsonl'); pr=load('data/practice/bern-train-300.jsonl')
 pg=lambda it:[x['key'].rsplit('/',1)[0] for x in it]
@@ -30,7 +31,7 @@ import os
 fl_last=max(int(p[5:8]) for p in os.listdir(F+'/readings') if p.startswith('pass_'))
 # final practice state = last kept pass; find from log
 def last_kept_pass(run):
-    L=passes(run); kept=1; cur=0
+    L=passes(run); cur=0
     for e in L:
         if e['kind']=='pass': cur+=1 if False else 0
     p=0; lastpass=None; k=1
@@ -42,7 +43,7 @@ from wsp.kraken_subject import KrakenSubject
 PH=hand(pr)
 a=pass_lines(F,1)
 fk=last_kept_pass(F); fb=pass_lines(F,fk)
-os_=KrakenSubject(os.path.expanduser('~/Repo/weightspace/runs/20261106-bern-combined-v1-b10-1/final.mlmodel'))
+os_=KrakenSubject(str(wsp_paths.RUNS / '20261106-bern-combined-v1-b10-1/final.mlmodel'))
 assert os_.digest()==o['final_digest']
 ob=M.per_line_edits([p.text for p in os_.forward(pr)],[x['text'] for x in pr])
 print('opus final practice CER (rescored)',cer(ob),'log last-kept', o.get('kept_state'))

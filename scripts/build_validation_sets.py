@@ -18,10 +18,11 @@ import random
 from pathlib import Path
 
 from wsp.data import ParquetSource, cut_line, sha256_file, page_nr, page_doc_id, page_lines, load, PRACTICE_ROOT
+from wsp import paths as wsp_paths
 import io, re
 from PIL import Image
 
-H = Path.home() / "atr-cache/wsp/hf"
+H = wsp_paths.CACHE / "hf"
 HERTWIG = H / "bern-disputation-1528-rev20261022/data/train/A_V_1443_Hertwig_train/20261022_114935-0000.parquet"
 SCHLUSS = H / "bern-disputation-1528-rev20261025/data/train/A_V_1447_Schlussredaktion_train/20261025_170131-0000.parquet"
 VAL = {"13922499": {5, 16, 20, 31, 34, 38}, "13922579": {16, 17, 20, 31, 34, 94, 99, 112, 137, 143, 566}}   # pages_val.lst of the combined job

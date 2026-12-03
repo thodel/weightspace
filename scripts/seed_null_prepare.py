@@ -5,16 +5,17 @@ the line lists docs/seed-null/{train,val}.jsonl (key, text, doc; for wsp.audit) 
 The split is page-level, seeded, and fixed for every seed of the null. Compile with
 `ketos compile -f page` afterwards (scripts/seed_null_run.sh).
 """
-import hashlib, json, random, re, sys
+import json, random, re, sys
 from pathlib import Path
 import pyarrow.parquet as pq
 
-PARQUET = Path.home() / "atr-cache/wsp/hf/bern-disputation-1528-rev20261022/data/train/A_V_1443_Hertwig_train/20261022_114935-0000.parquet"
-OUT = Path.home() / "atr-cache/wsp/seed-null"
-SPLIT_SEED, N_VAL = 42, 5            # trainer: partition 0.9, seed 42, page-level; 5 of 50 pages
-
 sys.path.insert(0, ".")
-from wsp.data import page_lines, page_doc_id, sha256_file
+from wsp import paths as wsp_paths  # noqa: E402
+from wsp.data import page_lines, page_doc_id, sha256_file  # noqa: E402
+
+PARQUET = wsp_paths.CACHE / "hf/bern-disputation-1528-rev20261022/data/train/A_V_1443_Hertwig_train/20261022_114935-0000.parquet"
+OUT = wsp_paths.CACHE / "seed-null"
+SPLIT_SEED, N_VAL = 42, 5            # trainer: partition 0.9, seed 42, page-level; 5 of 50 pages
 
 
 def main():

@@ -44,10 +44,11 @@ import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
+from wsp import paths as wsp_paths
 
 REPO = Path(__file__).resolve().parents[1]
-KEY_DIR = Path(os.environ.get("WSP_KEY_DIR", Path.home() / "atr-cache" / "wsp" / "keys"))
-TMP = Path(os.environ.get("TMPDIR", Path.home() / "atr-cache" / "tmp"))
+KEY_DIR = Path(os.environ.get("WSP_KEY_DIR", wsp_paths.CACHE / "keys"))
+TMP = Path(os.environ.get("TMPDIR", wsp_paths.TMP))
 
 PROVIDERS = {
     # The model id is pinned in programmer.json for each run. These are only defaults for `check`.

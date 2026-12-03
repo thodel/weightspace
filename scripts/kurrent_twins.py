@@ -26,13 +26,14 @@ import json
 from pathlib import Path
 
 from wsp.metrics import normalise
+from wsp import paths as wsp_paths
 
 REPO = Path(__file__).resolve().parent.parent
 P = REPO / "data/practice"
 PRACTICE, PRACTICE32, SCORE = "kurrent-val-64", "kurrent-val-32", "kurrent-val-holdout-64"
 #: found by reading the twins' references: a note to the transcribers in place of a transcription
 PLACEHOLDER = "Noch nicht transkribieren!"
-SCORES = Path.home() / "atr-cache" / "wsp" / "scores"
+SCORES = wsp_paths.CACHE / "scores"
 
 
 def _load(name: str) -> list[dict]:

@@ -1,11 +1,12 @@
 """Reading packs for the planted-adapter programmers (A3): statistics of the corrupted adapter against two siblings, and its C0 on the practice pass."""
-import json, sys
+import sys
 from pathlib import Path
 from wsp import plant_adapter as P
+from wsp import paths as wsp_paths
 from wsp.adapter_pack import build
 
 REPO = Path(__file__).resolve().parent.parent
-SIB = {"v1": Path.home() / "atr-cache/wsp/adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v1",
+SIB = {"v1": wsp_paths.CACHE / "adapters/qwen3.5-4b-german-kurrent-xvi-xix-page-v1",
        "blb1": Path("/mnt/wbkolleg_dh_1/Textrecognition_Training/training_folder/trained/qwen3.5-4b-german-kurrent-xvi-xix-blb-page-v1")}
 for cid in sys.argv[1:]:
     r = P.score(P.OUT / cid, REPO / "data/practice/kurrent-val-32.jsonl")

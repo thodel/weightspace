@@ -6,10 +6,11 @@ Reports all 545 lines and the 287 Hertwig lines. Scored once per model; no selec
 import argparse, json
 from pathlib import Path
 from wsp.data import load
+from wsp import paths as wsp_paths
 from wsp.kraken_subject import KrakenSubject
 from wsp.metrics import score, per_line_edits, bootstrap_delta
 
-M = Path.home() / "Repo/weightspace/models/kraken"
+M = wsp_paths.MODELS
 FIXED = {"parent": M / "kraken-cursive_inzigkofen.mlmodel", "v1": M / "kraken-bern-hertwig-v1.mlmodel",
          "v2": M / "kraken-bern-hertwig-v2.mlmodel"}
 

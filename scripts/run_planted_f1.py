@@ -17,8 +17,7 @@ import sys
 from pathlib import Path
 
 from wsp import run as R
-from wsp.data import sha256_file
-from wsp.plant import OUT, SUBJECT, PARENT, CORRUPTIONS
+from wsp.plant import OUT, CORRUPTIONS
 
 REPO = Path(__file__).resolve().parent.parent
 PRACTICE = REPO / "data/practice/blb-train-300.jsonl"
