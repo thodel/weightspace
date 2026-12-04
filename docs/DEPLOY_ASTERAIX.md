@@ -1,6 +1,6 @@
 # Deploying on asteraix — the command sequence
 
-asteraix = `dhserver03`, 130.92.59.242, SSH alias `asteraix` on the laptop
+asteraix = `dhserver03`, SSH alias `asteraix` on the laptop
 (`training-atr-models/docs/INFRASTRUCTURE.md`). Checkouts live under `~/Repo/`.
 Everything below runs as the normal user there, writes only under
 `~/Repo/weightspace` and `~/atr-cache`, and uses card 0 at most (the card

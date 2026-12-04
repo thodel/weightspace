@@ -59,6 +59,11 @@ Two settings say where the files outside the repository are (`wsp/paths.py`; `py
 
 Scripts under `scripts/` are run from the repository root, most of them with `PYTHONPATH=.`.
 
+The data lists and the run records name files by their path on the server the work ran on (`/home/tobias/atr-cache/…`
+for crops and caches, `/home/tobias/Repo/weightspace/…` for the checkout). These are the defaults of the two settings
+on that server; they are kept as recorded, because the run records cite each list by the hash of its bytes.
+`data/list-hashes.json` gives every list a second hash that does not depend on the machine (`data/README.md`).
+
 The scoring scripts reuse a cached score only if it was computed from the same model files, lists and spec
 (`wsp/cachekey.py`). What the tables under `docs/` are made from outside the repository is listed by
 `python scripts/cache_manifest.py list`; `write` records a hash of every such file where the files are.

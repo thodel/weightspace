@@ -1,6 +1,6 @@
 # Publishing checklist (GitHub Pages)
 
-Nothing is published yet. The public site is the Quarto site in `site/` (dhbern layout, see
+The public site is the Quarto site in `site/` (dhbern layout, see
 `site/README.md`); it includes these protocol pages, converted at render time. The workflow
 `.github/workflows/site.yml` deploys it on pushes to `main`, but only while the repository is
 public. The MkDocs build here remains the strict check of the protocol pages.
@@ -12,10 +12,19 @@ public. The MkDocs build here remains the strict check of the protocol pages.
 - [x] **Redaction pass** over the site pages: `site/scripts/protocol_to_quarto.py` fails the render
       if a page names an internal host (`asteraix`, `dhserver`, `idhefix`) or path (`/mnt/`, `~/`,
       `/home/`).
-- [ ] **Redaction of the repository** (it went public on 18 Nov without one, by decision): on `main`
-      (18 Nov), 748 files contain `/home/tobias` paths, 84 the research-share path `/mnt/wbkolleg…`,
-      57 the server name. No credentials were found in the history. Open: whether to clean these up.
-- [x] **Data and model references**: each `data/*/*.meta.json` has a `provenance` block (HF id or
+- [ ] **Redaction of the repository** (it went public on 18 Nov without one, by decision). State on
+      4 Dec (audit phase 7; `docs/AUDIT_2026-11-14.md`): no credential pattern in any of the 410 commits.
+      1,563 of 4,744 tracked files contain a `/home/tobias` path (79,668 occurrences: 73,639 are the
+      `image` field of the 47 data lists, 5,694 are in run records), 177 the research-share path
+      `/mnt/wbkolleg…`, 10 the server name. The paths were **not** rewritten: a list's sha256 depends on
+      its image paths, and 1,191 committed files cite the lists by that hash, 265 preregistrations among
+      them; run records are records. Instead `data/list-hashes.json` gives every list a second hash that
+      does not depend on the machine. The GPU server's IP address was taken out of two documents; it
+      remains in the history. Open: whether to rewrite the lists after all
+      (`python scripts/data_index.py --export DIR` writes them with relative paths), and whether the
+      history is to be rewritten.
+- [x] **Data and model references**: each `data/*/*.meta.json` has a `provenance` block (the three
+      TrOCR lists added after 18 Nov got theirs on 4 Dec) (HF id or
       DOI, public or not, licence); `docs/MODELS.md` § *Public identifiers* does the same for the models.
 - [ ] **Dataset defect** (journal, phase 0): confirm the dataset owner was told,
       before it is published.

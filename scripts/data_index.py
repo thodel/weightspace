@@ -2,10 +2,17 @@
 
     python scripts/data_index.py            # writes data/README.md
     python scripts/data_index.py --check    # exit 1 if a list has no entry in ROLES, or a meta disagrees with its list
+    python scripts/data_index.py --hash LIST --base /my/cache     # both hashes of a list built on another machine
+    python scripts/data_index.py --export DIR                     # the lists with image paths relative to the cache
 
 Sizes, documents and hashes are read from the lists; the uses are counted from ``runs/**/summary.json``
 (``practice_id`` and ``heldout.set``). Side and role are written here by hand (ROLES) and are the part to
 keep current when a list is added (audit D1, D6; phase 5 step 3).
+
+Every row's ``image`` is the crop's path on the server the list was built on, so a list's sha256 depends on that
+machine's cache directory. The hash is what 1,191 committed records cite (preregistrations, logs, summaries), so the
+lists are not rewritten. ``data/list-hashes.json`` records a second hash per list, of the bytes with every image
+path written relative to the cache: that one is the same on every machine (audit H2; phase 7 step 2).
 """
 from __future__ import annotations
 
@@ -90,13 +97,40 @@ META_OF = {"trocr-blb-train-all-f": "trocr-blb-train-all"}
 DERIVED = ("trocr-blb-train-300-seen", "trocr-blb-train-1200-seen")
 ORDER = [TRAIN, VAL, OTHER, POOL, CONF, RETRAIN, DIAG, SCORE, HELD]
 
+#: the cache directory of the server the committed lists were built on (what ``WSP_CACHE`` is there, see wsp.paths)
+IMAGE_BASE = "/home/tobias/atr-cache"
+HASHES = "list-hashes.json"
+
+
+def portable(raw: bytes, base: str = IMAGE_BASE) -> tuple[bytes, int]:
+    """The list with every path under ``base`` written relative to it, and how many paths that changed.
+
+    A path is a JSON string that starts with ``base/``. Nothing else of the bytes changes, so the result is what
+    the builder would have written with relative paths."""
+    needle = b'"' + base.rstrip("/").encode("utf-8") + b"/"
+    return raw.replace(needle, b'"'), raw.count(needle)
+
+
+def image_paths(rows: list[dict], base: str = IMAGE_BASE) -> tuple[int, int]:
+    """(image paths under ``base``, absolute image paths elsewhere)."""
+    paths = [r["image"] for r in rows if isinstance(r.get("image"), str)]
+    inside = sum(1 for x in paths if x.startswith(base.rstrip("/") + "/"))
+    return inside, sum(1 for x in paths if x.startswith("/")) - inside
+
 
 def scan(root: Path) -> tuple[list[dict], list[str]]:
     items, problems = [], []
     for d in ("practice", "heldout"):
         for f in sorted((root / "data" / d).glob("*.jsonl")):
             rows = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
-            sha = hashlib.sha256(f.read_bytes()).hexdigest()
+            raw = f.read_bytes()
+            sha = hashlib.sha256(raw).hexdigest()
+            rel, changed = portable(raw)
+            inside, elsewhere = image_paths(rows)
+            if elsewhere:
+                problems.append(f"{f.stem}: {elsewhere} image paths outside {IMAGE_BASE}: built on another machine?")
+            if changed != inside:
+                problems.append(f"{f.stem}: {changed} strings start with {IMAGE_BASE}, {inside} of them are image paths")
             mp = f.with_name(META_OF.get(f.stem, f.stem) + ".meta.json")
             meta = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else None
             docs = {r["doc"] for r in rows if r.get("doc")}
@@ -114,7 +148,8 @@ def scan(root: Path) -> tuple[list[dict], list[str]]:
                     problems.append(f"{f.stem}: meta lists {len(meta['documents'])} documents, the list has {len(docs)}")
             side, role = ROLES.get(f.stem, ("?", "?"))
             items.append({"set": f.stem, "dir": d, "side": side, "role": role, "rows": len(rows), "keys": len({r['key'] for r in rows}),
-                          "documents": len(docs), "sha256": sha, "unit": "pages" if f.stem.startswith("kurrent-") else "lines",
+                          "documents": len(docs), "sha256": sha, "sha256_portable": hashlib.sha256(rel).hexdigest(), "image_paths": inside,
+                          "unit": "pages" if f.stem.startswith("kurrent-") else "lines",
                           "licence": ((meta or {}).get("provenance") or {}).get("licence"),
                           "visibility": ((meta or {}).get("provenance") or {}).get("visibility")})
     return items, problems
@@ -144,6 +179,12 @@ def render(items: list[dict], practice: Counter, held: Counter, other: Counter) 
          "Every list is `<set>.jsonl` with one row per line (per page for the `kurrent-*` lists): `key`, `text`, `image`, "
          "`doc`, and `image_sha256` where the crop was hashed. `<set>.meta.json` records source, selection, licence and the "
          "list's sha256. The crops are not in the repository.", "",
+         f"`image` is where the crop lies on the server the lists were built on, under its cache directory (`{IMAGE_BASE}`, "
+         "which is `WSP_CACHE` there). A list's sha256 therefore depends on that directory; it is the hash the run records, "
+         "preregistrations and score caches cite, so the lists stay as they are. "
+         f"[`{HASHES}`]({HASHES}) gives every list a second hash, of the list with the image paths written relative "
+         "to the cache. A list rebuilt on another machine has that second hash if its rows are otherwise the same: "
+         "`python scripts/data_index.py --hash LIST --base <cache directory>`; `--export DIR` writes the lists in that form.", "",
          f"{len(items)} lists: {n_p} on the practice side, {len(items) - n_p} that are scored only. "
          "What each pair of them shares is in [`OVERLAP.md`](OVERLAP.md); the prose on how the sets were built is in "
          "[`practice/README.md`](practice/README.md) and [`heldout/README.md`](heldout/README.md); the splits of the "
@@ -178,15 +219,43 @@ def render(items: list[dict], practice: Counter, held: Counter, other: Counter) 
     return "\n".join(L)
 
 
+def hashes(items: list[dict]) -> str:
+    """data/list-hashes.json: per list the hash of the file as committed and of its machine-independent form."""
+    return json.dumps({"image_base": IMAGE_BASE,
+                       "note": "sha256: the list as committed, cited by the run records. sha256_portable: the same bytes with "
+                               "every image path written relative to image_base (python scripts/data_index.py --hash).",
+                       "lists": [{"set": i["set"], "path": f"data/{i['dir']}/{i['set']}.jsonl", "rows": i["rows"], "image_paths": i["image_paths"],
+                                  "sha256": i["sha256"], "sha256_portable": i["sha256_portable"]} for i in items]}, indent=1) + "\n"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--hash", metavar="LIST", help="print both hashes of one list and stop")
+    ap.add_argument("--base", default=IMAGE_BASE, help="with --hash: the cache directory the list's image paths start with")
+    ap.add_argument("--export", metavar="DIR", help="write every list with image paths relative to the cache into DIR and stop")
     a = ap.parse_args(argv)
+    if a.hash:
+        raw = Path(a.hash).read_bytes()
+        rel, changed = portable(raw, a.base)
+        print(f"sha256           {hashlib.sha256(raw).hexdigest()}\nsha256_portable  {hashlib.sha256(rel).hexdigest()}  ({changed} paths under {a.base})")
+        return 0
     items, problems = scan(ROOT)
+    if a.export:
+        for i in items:
+            out = Path(a.export) / i["dir"] / f"{i['set']}.jsonl"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(portable((ROOT / "data" / i["dir"] / f"{i['set']}.jsonl").read_bytes())[0])
+        print(f"{len(items)} lists written under {a.export}")
+        return 0
     for name in sorted(set(ROLES) - {i["set"] for i in items}):
         problems.append(f"{name}: in ROLES but no such list")
+    hp = ROOT / "data" / HASHES
     if not a.check:
         (ROOT / "data" / "README.md").write_text(render(items, *uses(ROOT, items)), encoding="utf-8")
+        hp.write_text(hashes(items), encoding="utf-8")
+    elif not hp.exists() or hp.read_text(encoding="utf-8") != hashes(items):
+        problems.append(f"data/{HASHES} is not what the lists give: run python scripts/data_index.py")
     print(f"{len(items)} lists; problems: {problems or 'none'}")
     return 1 if problems else 0
 

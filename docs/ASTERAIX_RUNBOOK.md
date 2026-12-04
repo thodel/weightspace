@@ -1,6 +1,6 @@
 # Running on asteraix
 
-asteraix (dhserver03, 130.92.59.242) is the training box: two A40s, the
+asteraix (dhserver03) is the training box: two A40s, the
 research share under `/mnt/wbkolleg_dh_1`, the trainer's venvs under
 `~/Repo/training-atr-models/.venvs/`, local scratch under `~/atr-cache/`.
 Read `training-atr-models/docs/INFRASTRUCTURE.md` first; this runbook only
