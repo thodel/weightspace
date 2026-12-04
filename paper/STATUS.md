@@ -161,3 +161,7 @@ The manuscript was not edited in this phase. Three things it should take up at t
 - **A held-out object with training-side text.** Object K 2912,28 of `blb-eval-hand` (52 of 2,272 lines; in the discovery half of the TrOCR split) is a verse fragment whose text is also in two training objects (`data/heldout/README.md`). It moves no stage 5 read by more than 0.14 points (`docs/trocr/stage5_without_K2912-28.md`); the kraken numbers are not recomputed. A sentence for the "Held-out reuse" or the data bullet of Section 10.
 - **Amendment A3** now carries a correction: validation-side practice holds for the validation sessions and the adapter sessions, not for the planted-defect controls and the reruns of session 2. Sections 3.2, 7.4 and 7.6 already say which practice set each used; Appendix B has no row for the correction yet.
 - **`data/README.md` and `data/OVERLAP.md`** can be cited in the data-availability statement as the description of every list and of what the lists share.
+
+## Update 4 Dec 2026 (CET): second incunabula candidate through the serving path
+
+7.10 and Appendix B now carry the serving-path reading of the second candidate (v2) that the rule asks for: 58 pages, not worse and not measurably better (median page difference 0.00 [−0.04, +0.03]; character-weighted −0.03 [−0.07, +0.01]). It is registered and disabled; whether to enable it is for Tobias to decide. Numbers: `docs/RESULTS.md` R9.

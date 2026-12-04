@@ -230,10 +230,26 @@ per-line counts (`docs/family/reichenau-heldout-unique-totals.md`):
   interval lies entirely above 0, on the whole set or in either sub-collection.
 - **So by R9's rule v2 qualifies and the rule's choice is v2, not "none"**, by a margin of 0.002 points on MUFI and
   0.006 on its own collection. The rule's next step (a serving-path reading of v2 on the 58 pages, and enabling it if
-  that is not worse) has **not** been taken; it needs Tobias's go-ahead. v2 is not registered. R12 chose v3 under its
-  own rule; nothing in use depends on R9.
+  that is not worse) was read on 4 Dec 2026, below. R12 chose v3 under its own rule; nothing in use depends on R9.
 - **v3 (R12):** its stored held-out readings were not found on asteraix, so `latin_incunabula-v3-unique` could not be
   run; its abbreviation criterion is still the one on the duplicated rows.
+
+**Serving path of v2 (04.12.2026, at the user's request).** As R4 and R12; the comparison and what counts as worse were
+written down before the reading (`runs/20261107-latin_incunabula-exchange-2/serving_path_plan.md`). Exported with
+`wsp.run export` (file sha256 `adb3540a…`, tensors `1fe624af…`), weights copied to
+`training_folder/trained/kraken-latin_incunabula-wsp-v2/` on the share, registered disabled, enabled for the reading only
+(15:03–15:34 CET), then **disabled again**. Smoke run of 3 pages `wsp-reichenau-heldout-v2-smoke`, then run
+`wsp-reichenau-heldout-v2` with both models; scored by page name (report `score-gt-20261204T143416`, 58 of 58 pages).
+The unedited model's CER equals R4's and R12's on all 58 pages.
+
+| measurement | unedited | v2 | Δ (points) | 95 % interval | v1 (R4) | v3 (R12) |
+|---|---:|---:|---:|---|---|---|
+| median page CER | 4.16 % | 4.15 % | 0.00 (median of page deltas) | [−0.04, +0.03] | −0.19 [−0.27, −0.10] | −0.09 [−0.16, −0.03] |
+| character-weighted | 15.40 % | 15.37 % | −0.03 | [−0.07, +0.01] | −0.23 [−0.34, −0.13] | −0.14 [−0.23, −0.07] |
+
+Per page: better on 25, worse on 23, equal on 10 (`runs/20261107-latin_incunabula-exchange-2/serving_path.json`).
+**v2 is not worse through the serving path, and not measurably better**; v1 and v3 both gain there. With this v2 meets
+every condition of R9's rule, which would enable it. It stays registered and disabled until the user decides.
 
 **Reading.**
 

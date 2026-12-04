@@ -1,0 +1,43 @@
+{
+  "model_id": "kraken-latin_incunabula-wsp-v2",
+  "job_id": "20261107-latin_incunabula-exchange-2",
+  "engine": "kraken",
+  "code": {
+    "weightspace": {
+      "commit": "b53170307b6de6c2c718959b01b89c4e60541d48",
+      "dirty": true
+    }
+  },
+  "created": "2026-12-04T14:02:41.750281+00:00",
+  "weights": "kraken-latin_incunabula-wsp-v2.mlmodel",
+  "source_weights": "/tmp/claude-1007/-home-tobias-Repo-weightspace/2831b59f-a9c9-47d6-9fdc-178c77da68dd/scratchpad/wtv/runs/20261107-latin_incunabula-exchange-2/final.mlmodel",
+  "weights_digest": {
+    "files": {
+      "kraken-latin_incunabula-wsp-v2.mlmodel": "adb3540aa001db1c0116286535e3ca7d85e02be5d303cf8a9a6e24abba3632c9"
+    },
+    "tensors": "1fe624af0bb8dde4a67881f9505e5fdc4edf113d984869e0347c38fa137af6b7"
+  },
+  "metrics": {
+    "cer": 0.050576198526080855,
+    "wer": 0.2248995983935743,
+    "length_ratio": 0.9917409703116886,
+    "measured_on": "reichenau-heldout",
+    "samples": 4374
+  },
+  "request": {
+    "engine": "kraken",
+    "model_id": "kraken-latin_incunabula-wsp-v2",
+    "base_model": "/home/tobias/atr-cache/wsp/family/zenodo/10.5281_zenodo.11113737/reichenau_lat_cat_099218.mlmodel",
+    "method": "weight-space programming (no gradient)",
+    "budget": 2,
+    "passes_used": 6,
+    "practice": "/home/tobias/Repo/weightspace-family/data/practice/reichenau-val-300.jsonl",
+    "practice_sha256": "d705f423f80062142b2ff1a3ff31a7e1aa79177d33029680d05b2565c82f374d",
+    "edits": 2,
+    "kept": 2,
+    "diff": "/tmp/claude-1007/-home-tobias-Repo-weightspace/2831b59f-a9c9-47d6-9fdc-178c77da68dd/scratchpad/wtv/runs/20261107-latin_incunabula-exchange-2/diff.json"
+  },
+  "progress": {
+    "val_accuracy": null
+  }
+}

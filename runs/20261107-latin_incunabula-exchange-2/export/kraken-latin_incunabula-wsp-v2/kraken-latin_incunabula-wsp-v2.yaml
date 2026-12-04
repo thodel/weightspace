@@ -1,0 +1,12 @@
+id: "kraken-latin_incunabula-wsp-v2"
+engine: "kraken"
+enabled: false
+base_model: "reichenau_lat_cat_099218"
+task: "htr"
+level: "line"
+local_path: "/tmp/claude-1007/-home-tobias-Repo-weightspace/2831b59f-a9c9-47d6-9fdc-178c77da68dd/scratchpad/wtv/runs/20261107-latin_incunabula-exchange-2/export/kraken-latin_incunabula-wsp-v2/kraken-latin_incunabula-wsp-v2.mlmodel"
+weights_digest:
+  files:
+    kraken-latin_incunabula-wsp-v2.mlmodel: "adb3540aa001db1c0116286535e3ca7d85e02be5d303cf8a9a6e24abba3632c9"
+  tensors: "1fe624af0bb8dde4a67881f9505e5fdc4edf113d984869e0347c38fa137af6b7"
+notes: "weight-space edit of reichenau_lat_cat_099218; session 20261107-latin_incunabula-exchange-2; registered 2026-12-04 as /mnt/wbkolleg_dh_1/Textrecognition_Training/registry/trained/kraken-latin_incunabula-wsp-v2.yaml (weights under training_folder/trained/), enabled only for the serving-path reading, now disabled; docs/RESULTS.md R9"

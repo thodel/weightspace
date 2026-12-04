@@ -289,8 +289,9 @@ Latin-German Reichenau pages (v1 clearly, 523 → 719 MUFI errors; v2 narrowly, 
 rises by 0.04 points. By the rule fixed beforehand neither qualifies; neither is enabled.
 *Erratum, 30.11.2026 (docs/RESULTS.md R9):* on the 2,614 unique Reichenau lines v2's rise is +0.035 [−0.006, +0.076],
 no longer excluding 0, and its MUFI change, recomputed on the unique lines from the stored readings, is +0.009
-[−0.002, +0.020] (342 → 352): by the rule v2 qualifies, at the margin. The serving-path reading the rule asks for next
-has not been run; v2 is not registered. v1 still loses abbreviations (MUFI +0.101 [+0.080, +0.124]).
+[−0.002, +0.020] (342 → 352): by the rule v2 qualifies, at the margin. Through the serving path
+(04.12.2026, 58 pages) v2 is not worse: median page delta 0.00 [−0.04, +0.03], character-weighted −0.03 [−0.07, +0.01];
+it is registered and disabled. v1 still loses abbreviations (MUFI +0.101 [+0.080, +0.124]).
 
 **Answer so far:** the shared front end (RQ2) is where exchange can stabilise without cost (RQ3): half-way
 in the default architecture, fully in the group-norm architecture, where the front end is functionally the

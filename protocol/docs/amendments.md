@@ -30,7 +30,8 @@ excludes 0; v2 is then disqualified by one abbreviation interval alone.
 **Recomputed the same day** from the stored readings: v1 still loses
 abbreviations (MUFI +0.10 [+0.08, +0.12]); v2 no longer does (MUFI +0.009
 [−0.002, +0.020]), so by R9's rule it qualifies, at the margin. The rule's
-serving-path reading of v2 has not been run. v3's stored readings were not
+serving-path reading of v2 followed on 4 Dec 2026: not worse (58 pages, median
+page delta 0.00 [−0.04, +0.03]); v2 is registered and disabled. v3's stored readings were not
 found, so its abbreviation criterion is still on the repeated rows.
 
 ## E2 — Erratum: four readings that depended on an arbitrary choice { #e2 }
