@@ -408,3 +408,61 @@ All other findings (1–18, N1–N3) are unchanged from the first addendum: the 
 High: none.
 Medium: N2, N3; finding 6 (abstract, end of 7.11, conclusion); finding 10; finding 7 (doubled `lora_alpha` in the arms (a)/(b) pack not disclosed).
 Low: N1; findings 12, 13, 15, 16, 17; the rest of 18; the Table 1 "[TODO: ask the trainer]" line; the stale "has not been compared with … a sham" sentence in 7.7; the unexplained "47" in 6.4.
+
+## Third addendum, 3 December 2026 (CET): re-check against the manuscript on `main` at `397e5f3`
+
+Since `0d021e2` (second addendum) the manuscript has changed in many commits: the medium and low fixes (`c156b63`, `bca580c`), the C4 control on the uncorrected pairs (`5cbd697`), the Table 1 caption (`a1a8f92`), the TrOCR track and its report check (`b313473`, `30593c9`, `e066e73`), draft 4 after audit phase 4 (`3fa2674`) and, last, a change to 7.10 (`76de310`, merged with audit phase 5 as `397e5f3`). This addendum reads the text on `main` against all 22 findings (19 of §14 and N1–N3), by phrase and passage. Nothing was recomputed, and `paper/factcheck_draft4.md` was not re-read.
+
+### Status of the 22 findings
+
+All 22 are resolved in the text on `main`. High: none; medium: none; low: none open.
+
+| # | Finding (short) | Status | Evidence in the current text |
+|---|---|---|---|
+| 1 | Table 11 page intervals | fixed | `[−0.84, +0.04]` and `[−0.84, +0.19]` present |
+| 2 | RQ2 "retraining not run" | fixed | RQ2 and 7.11 report the uncorrected-pairs control (R14) |
+| 3 | v3 (R12) missing | fixed | v3 in abstract, 7.10, RQ2, conclusion, Appendix B |
+| 4 | "None excludes zero"; "clearly worse from 0.75" | fixed | full step `[+0.05, +2.19]` named; "clearly so only at the full step" |
+| 5 | Fable runs only on a branch | fixed | runs on `main` (a repository state, not manuscript text) |
+| 6 | "gradient training is the better tool" | fixed | abstract, 7.11, RQ2 and conclusion: "equal by the preregistered rule"; the larger-step arm is "not separable from the edit at the page level"; "for this subject and recipe the gain depends on the correction" with the broken-pairing and one-schedule caveats |
+| 7 | Adapter p6 wording; doubled `lora_alpha` in the pack | fixed | 9.3: the packs of the two programmer arms "printed the doubled `lora_alpha`"; eight-module defect recognised by the rule list, repair refused by the keep rule; single-module defects did no damage |
+| 8 | k11 row | fixed | 100 / 100 / 102 / 74 % with the caption note |
+| 9 | Donor rule vs Appendix B; adapter keep rule | fixed | "proposed, not adopted"; 9.3 states the added condition that pages at the 3,072-token ceiling do not rise |
+| 10 | "rule written … before these scores" (7.10) | fixed | "Under a rule committed before the candidates' held-out scores (the only held-out numbers known when it was written were the first candidate's on its own collection …, so the abbreviation criterion was written with that result in view)" |
+| 11 | Table cross-references | fixed | Table 10 = diffuse, 11 = validation, 12 = sham |
+| 12 | "0 of 28 edits" | fixed | "0 of 27" |
+| 13 | 7.6 "line-level intervals" | fixed | 7.6 and the Table 9 caption say page-clustered |
+| 14 | "60 pages" | fixed | 58 pages, 4,374 rows |
+| 15 | "Three earlier statements" | fixed | "Two earlier statements" |
+| 16 | "all six that kept anything" (9.2) | fixed | "all six programmer runs" |
+| 17 | "3 to 5 minutes"; seed spread | fixed | "2 min 41 s to 4 min 49 s"; standard-deviation wording |
+| 18 | Small items | fixed | layers 27, 23, 0, 31, 3 (47 and 28 percent); "close to the half-step row"; the parent/donor sentence no longer names one model twice |
+| 19 | 43 vs 30 models | fixed | all 37 public models read; "seven were refused" removed; "47 models" explained as 37 public plus ten in-house files |
+| N1 | Programmer of the second adapter session | fixed | "Claude Opus 5.5 as programmer (the first session's programmer was Claude Sonnet 5.5)" |
+| N2 | Evaluation engine | fixed | "the same deterministic evaluation engine of the trainer (the non-repeatable vLLM server was used only for the planted-defect control)" |
+| N3 | Fable 5.1 replicate and two further shams | fixed | byte-identical adapter and held-out readings; two further random directions, one at −5.7 `[−11.8, −1.2]` (pages at the ceiling 9 to 7) |
+
+Also settled: the Table 1 caption (it names `docs/c4/` as the source of the project counts, says `combined-v1` was trained on the 25 October export whose count was not measured, and no longer carries the `[TODO: ask the trainer]`); the stale "has not been compared with … a sham" sentence in 7.7 (gone; 7.7 points to 7.8); and "a week later" in 6.4 (gone).
+
+The fixes of the TrOCR report check (`30593c9`) are intact on `main`: the 7.11 reading rule ("every seed was negative"), the C4-control attribution, the Appendix A "clean comparison", the zoo wording, and the 7.12 confirmation-half, sibling-average and limits sentences. The merged 7.12 paragraph, which combines them with PR #66, agrees with `docs/trocr/stage5_confirmation_{A,B}.md` and R19.
+
+### Changed passage checked: 7.10 after `76de310`
+
+The second incunabula candidate (v2) now meets the rule of R9 once every held-out line is counted once. The new text agrees with the erratum in `docs/RESULTS.md` (30 November, `docs/AUDIT_2026-11-14.md` A1) and with `docs/family/candidates-latin_incunabula-unique.md`.
+
+| Claim in the manuscript | Source | Verdict |
+|---|---|---|
+| First candidate: MUFI signs 342 to 451 errors, +0.10 points `[+0.08, +0.12]` | R9 erratum: +0.101 `[+0.080, +0.124]`, 342 → 451 | matches |
+| Lowercase letters −0.07 points (was −0.08 on the duplicated rows) | `candidates-latin_incunabula-unique.json`: share −0.00069 (the candidate shown is not named in the file; I took it to be the first) | matches |
+| Second candidate: MUFI 342 to 352, +0.01 `[−0.002, +0.020]`; on the repeated rows `[+0.003, +0.019]` | R9 erratum, and R9's table | matches |
+| Second candidate on the incunabula +0.04 points; interval `[−0.01, +0.08]` on the 2,614 lines | R9 erratum: +0.035 `[−0.006, +0.076]` | matches (rounded) |
+| No abbreviation interval entirely above zero, on the whole set or in either sub-collection; "by the rule it therefore qualifies, by a hundredth of a point or less on both criteria (lower ends −0.01 and −0.002)" | R9 erratum: margin 0.002 on MUFI and 0.006 on its own collection | matches |
+| The rule's next step (serving-path reading, enabling) not taken; second candidate not registered; first registered and disabled | R9 erratum | matches |
+| v3's abbreviation criterion still on the 4,374 rows because its stored readings were not found; Appendix B row of 30 Nov | R9 erratum, last bullet | matches |
+| Abstract: "a second that spares them meets the rule fixed beforehand only once every held-out line is counted once, at the margin, and a third qualifies under a rule written after the first results" | same | consistent |
+
+The old sentence that the second candidate "does not qualify on two criteria, of which the corrected line list removes one and leaves the other open" no longer appears; it is replaced by the above in 7.10, RQ2 and the conclusion. Finding 3 (v3 numbers) is unaffected.
+
+### What remains
+
+No finding is open. The manuscript still carries 15 `[TODO]` markers (for example the shared-row values of five public pairs in 6.4 and the 61-page counts in 9.3); they are decisions or information for the authors, not discrepancies with the sources, and were not part of the 22 findings. Draft 4's changes outside the passages named here were not read against the sources in this addendum.
