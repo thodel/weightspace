@@ -1,0 +1,382 @@
+{
+ "image_base": "/home/tobias/atr-cache",
+ "note": "sha256: the list as committed, cited by the run records. sha256_portable: the same bytes with every image path written relative to image_base (python scripts/data_index.py --hash).",
+ "lists": [
+  {
+   "set": "aaeb-300",
+   "path": "data/practice/aaeb-300.jsonl",
+   "rows": 297,
+   "image_paths": 297,
+   "sha256": "e89339da4bd4485ea706e0516cda9a42b2c6529d760ad30b31b57e10e81dfd8a",
+   "sha256_portable": "12cea13755c866185dc8041f4738921a5d213616aa5f1357041405c727cb9483"
+  },
+  {
+   "set": "basel-grundbuch-300",
+   "path": "data/practice/basel-grundbuch-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "2af261ef4f20722299aef91a2fb5682bd99aa269318bf6cb29eb8f6990c1fc49",
+   "sha256_portable": "42011d070e1b0a1257d12200752cafc8dee52239c8db39e07ed1099d7937dd2b"
+  },
+  {
+   "set": "basel-grundbuch-conf-300",
+   "path": "data/practice/basel-grundbuch-conf-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "acd700aee3ba95dc73a4c1dd56d711ddb784e480fe91ef2e6b9d1b61ce765641",
+   "sha256_portable": "4c564cd05bccdc460d92c09d4810f75608b459557ed416bf0fac25df37557682"
+  },
+  {
+   "set": "bern-hertwig-train-300-export1025",
+   "path": "data/practice/bern-hertwig-train-300-export1025.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "6123747416ae5e4a45114ad1dcb237f67d2526c430ad956c34212ffe61f15b12",
+   "sha256_portable": "769ad2b7f072102942750847802ad8c3c47092cec458494d3cdd44e20153bdba"
+  },
+  {
+   "set": "bern-hertwig-train-300",
+   "path": "data/practice/bern-hertwig-train-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "bd4e5a8a4957ac59d2c9126adae1c2006d860543f2b4a9fb94cbc5953a7fe25e",
+   "sha256_portable": "e912aa27855560de8e944ac9ea57bf4e74e0b76eaafe7f3aabab3a56422939c7"
+  },
+  {
+   "set": "bern-train-300",
+   "path": "data/practice/bern-train-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "474414e3be95787da5f08f4bdcfc04adcfc024d8518b72cab8e885367977343f",
+   "sha256_portable": "dc406384a981884ed87e52adcdd0fcd1e16405f4ea93cdbd2d7e186d04b764d0"
+  },
+  {
+   "set": "bern-val",
+   "path": "data/practice/bern-val.jsonl",
+   "rows": 513,
+   "image_paths": 513,
+   "sha256": "30d2b536deef178ab36d07e85180fa003f45fc015e657cda79b3e6b06031dbf2",
+   "sha256_portable": "8316f0beb26352fae1847062ecf61878e3032eff34da7764babc071843abe00b"
+  },
+  {
+   "set": "blb-train-300",
+   "path": "data/practice/blb-train-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "4a803b49ab336144225623d091f24dbf4359df2087d29580b8790b9e09d88a5b",
+   "sha256_portable": "4a553fe7a851ab61667a16551840aee2ae1d027fb4dc0066b4c4f9093e3ae356"
+  },
+  {
+   "set": "blb-val-300",
+   "path": "data/practice/blb-val-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "0118e9b73a3dd88add8d009236352f7c0dcb6ba5b4f81a619caff79b1baa8bca",
+   "sha256_portable": "a3aeb343f576a7744c8159dbefa02b68146fc64639bd0ffaef3c6677d749cf53"
+  },
+  {
+   "set": "bullinger-300",
+   "path": "data/practice/bullinger-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "ad9e1d667e6f96849dfb564be18a448ee9b292c0427abcfd3b3ed42859674546",
+   "sha256_portable": "c6c1dbc1dff6d4ba687213340039afa03b05e32898133d55dddf399b95be4a65"
+  },
+  {
+   "set": "federal-minutes-300",
+   "path": "data/practice/federal-minutes-300.jsonl",
+   "rows": 299,
+   "image_paths": 299,
+   "sha256": "d20f18a6d79467529b4d4d153a649b4b6c2d4469e7b40c9c05593d8dc0d5906b",
+   "sha256_portable": "09570c3f077602ee8e2fbe4285bc16b29debd6ab770060882f69320c08ba4bac"
+  },
+  {
+   "set": "federal-minutes-conf-300",
+   "path": "data/practice/federal-minutes-conf-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "682aa3d82634f0f09bf9d6e967113f2952ab6effd803a7e66365f4fa3ada656c",
+   "sha256_portable": "7b5cc7aa7850785d858a3de8048f01b628bb76444327b75e5c746017b09dab4c"
+  },
+  {
+   "set": "gt-fraktur-300",
+   "path": "data/practice/gt-fraktur-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "9383aa6261a8950a8e57d75a4bd356035c56f4c20a1db591efd3eb472aa2fcd4",
+   "sha256_portable": "ff5fa52f7fb18c84fde95c3adbfab9246bc20c5881051b5c01e9745f2da75810"
+  },
+  {
+   "set": "gt-fraktur-conf-300",
+   "path": "data/practice/gt-fraktur-conf-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "f0749b3fb9d75a0605ea85e928d05fe3d5fe26585641b3d3043b5c0af53b385e",
+   "sha256_portable": "c0823d348701be1d52e4cf5af3b395317cbf9d3144dae1eb174ec3420c8e1257"
+  },
+  {
+   "set": "kurrent-val-32",
+   "path": "data/practice/kurrent-val-32.jsonl",
+   "rows": 32,
+   "image_paths": 32,
+   "sha256": "3d1311f00140575ecd44c81aaba7979011fc8cd963f157dfbe3644bdbaecf31d",
+   "sha256_portable": "e986d6a0d018651730050c22a3ddd0b99b01b8556290048bcef887efb6f38aa7"
+  },
+  {
+   "set": "kurrent-val-63",
+   "path": "data/practice/kurrent-val-63.jsonl",
+   "rows": 63,
+   "image_paths": 63,
+   "sha256": "2b05086a5f0772f397140d01bd2136e25b68152d3c1ce5c1473f8200e69424e3",
+   "sha256_portable": "4801ede5fc277448e6388e3f65e8257fd505902cde3a7bfbd9445d7cf830f95e"
+  },
+  {
+   "set": "kurrent-val-64",
+   "path": "data/practice/kurrent-val-64.jsonl",
+   "rows": 64,
+   "image_paths": 64,
+   "sha256": "2cc5278ea215b72d5f2faad9977abcde6dde36bc327876d08643852827d46f9b",
+   "sha256_portable": "6d21503018d9a0838aac93e5969051294562ab012c8ab16804fae0e6ed42dd6b"
+  },
+  {
+   "set": "kurrent-val-holdout-61",
+   "path": "data/practice/kurrent-val-holdout-61.jsonl",
+   "rows": 61,
+   "image_paths": 61,
+   "sha256": "c7a53f1faf15103766e30c2dfc9f916ced921ae8c6698db884a8365da26bc06f",
+   "sha256_portable": "879124f86f8276eff3e6bf4e6342310b40fa3af0839f0a6e6e31f425c4bccffb"
+  },
+  {
+   "set": "kurrent-val-holdout-64",
+   "path": "data/practice/kurrent-val-holdout-64.jsonl",
+   "rows": 64,
+   "image_paths": 64,
+   "sha256": "6300181905a39a800e7227494ad621236e6b17ed10a2b912ba47cb0c440fa886",
+   "sha256_portable": "778e76d749452b408f0129b4096f441256271abaecc6bc11b0a5f80370d6d029"
+  },
+  {
+   "set": "medieval-train-300",
+   "path": "data/practice/medieval-train-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "a2160d4ef170a31e7ab0f3b96d631272347e281a1cbc7f65423f5d0dd8f5dd3d",
+   "sha256_portable": "a0a9a587ea1947aaf5a7c0d008ed1274b05650da493320de65ee7690e4491ddc"
+  },
+  {
+   "set": "medieval-val-300-archive",
+   "path": "data/practice/medieval-val-300-archive.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "7e3f6eebc08e717e444e3f644b38075152a4abe71550723fad12bba34b9b1290",
+   "sha256_portable": "014b4fbfe4e0d73f6703913b6a51fd7e57be9e81903fee2f4bbd7bb0554b5cb2"
+  },
+  {
+   "set": "medieval-val-300",
+   "path": "data/practice/medieval-val-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "a2f0f40006e7a377b92cef13ad0274ed5fcf91691c545a86f4309767775e061f",
+   "sha256_portable": "b7be0b470191f246c51f136d43d5a97b6e2d27eb8b00ccf4ce479401337b16a5"
+  },
+  {
+   "set": "newseye-onb-val-300",
+   "path": "data/practice/newseye-onb-val-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "3b1689bc5e3073399135ae53a48751482005205331393e42f01fe8a37b102626",
+   "sha256_portable": "28a3ec983df374941bc1213bef736f1648df2ef678721277f8128756afade224"
+  },
+  {
+   "set": "newseye-onb-val-conf-300",
+   "path": "data/practice/newseye-onb-val-conf-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "2235ebf5b073dd9041e29793b3f33fec94e6ce36a9acff19b8d6c2a7658acd36",
+   "sha256_portable": "2e194e9053bffbb9c6b2c0b24dc7a3581fefc02c72f8da2d3aaa84edf7181e7b"
+  },
+  {
+   "set": "parzival-300",
+   "path": "data/practice/parzival-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "84783f49af06e23c89fbc6052ef0b5bd6c3edf7cfb1e3699669b80292c569ccf",
+   "sha256_portable": "cccc950719dbc86a09dff1173235e138ee4e18bb2a8726ffa4b3fe05847df7c0"
+  },
+  {
+   "set": "rats-richtebuecher-300",
+   "path": "data/practice/rats-richtebuecher-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "befbe1d7164078d6f0ee771eebad193766f7dec3840281f6c23d0f5cc7101f2c",
+   "sha256_portable": "f69c912626abfeadd91c26d8bad8514319a32f9a64621656e1ba8eda27b14247"
+  },
+  {
+   "set": "reichenau-val-300",
+   "path": "data/practice/reichenau-val-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "d705f423f80062142b2ff1a3ff31a7e1aa79177d33029680d05b2565c82f374d",
+   "sha256_portable": "8beeea2858810d034000365afb436053242ed733268c0cbf1e94617d6f104841"
+  },
+  {
+   "set": "reichenau-val-conf-300",
+   "path": "data/practice/reichenau-val-conf-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "bc3feba0613c75ada329660e9f8f1382e8fef4c1b6a07931bff3a8c0107a8f5c",
+   "sha256_portable": "b087fc65a5e62a0555aa495349ef6b19f9a46cbeaf7d061d7f1a756235ee0d37"
+  },
+  {
+   "set": "schluss-300",
+   "path": "data/practice/schluss-300.jsonl",
+   "rows": 299,
+   "image_paths": 299,
+   "sha256": "20f27740a523f62ad3dc372bcaadfcf569c946fa33ba44a2f5868dcfc839678e",
+   "sha256_portable": "cff47d62d05d1f8b90839d7869ea31ba54c908028f53bee59c9ff49f441397c3"
+  },
+  {
+   "set": "schluss-conf-300",
+   "path": "data/practice/schluss-conf-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "1378b8490b15773063a183983d9b9ac0d4f29681ee66ca8e8132519f2193b866",
+   "sha256_portable": "4019425fc7ffe8776a5bf72008e10c8e0f700c9d1a00f6a2f57a6948a1571c3b"
+  },
+  {
+   "set": "trocr-blb-train-1200-seen",
+   "path": "data/practice/trocr-blb-train-1200-seen.jsonl",
+   "rows": 1194,
+   "image_paths": 1194,
+   "sha256": "b6b33a8d0c19b733538655f58f07a40518737174af467e2193b6b96b9deceb73",
+   "sha256_portable": "3f94336d72d7c1161963a45e5959ed5ad41a80773180a14561413b181f3bae78"
+  },
+  {
+   "set": "trocr-blb-train-1200",
+   "path": "data/practice/trocr-blb-train-1200.jsonl",
+   "rows": 1194,
+   "image_paths": 1194,
+   "sha256": "09bdcb64503ed3aa3a41aa4d6d051990812494a85b8887c6c36c5a3ed64dee94",
+   "sha256_portable": "611b30c6893887151ceae3400654e89b5126990b6376bb15a214804c2fb060d7"
+  },
+  {
+   "set": "trocr-blb-train-300-seen",
+   "path": "data/practice/trocr-blb-train-300-seen.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "e102f7dd7e8fa492ff8c63191e7adf9584d264ac615398630d7708625c91bef4",
+   "sha256_portable": "bbe4e63e3a8f5af1ed59046c8974eb6266233a9874c590365d629ac86f3e175e"
+  },
+  {
+   "set": "trocr-blb-train-300",
+   "path": "data/practice/trocr-blb-train-300.jsonl",
+   "rows": 300,
+   "image_paths": 300,
+   "sha256": "4a803b49ab336144225623d091f24dbf4359df2087d29580b8790b9e09d88a5b",
+   "sha256_portable": "4a553fe7a851ab61667a16551840aee2ae1d027fb4dc0066b4c4f9093e3ae356"
+  },
+  {
+   "set": "trocr-blb-train-all-f",
+   "path": "data/practice/trocr-blb-train-all-f.jsonl",
+   "rows": 38463,
+   "image_paths": 38463,
+   "sha256": "7dae64e43939b15ffd4867b6b7523f2cadb8ccacc64073e22d50633d02b2a8f0",
+   "sha256_portable": "8b894f8db3e064a44a4689013e23d150efce1d0c0d6317bc8fb106c7989348e5"
+  },
+  {
+   "set": "basel-grundbuch-heldout",
+   "path": "data/heldout/basel-grundbuch-heldout.jsonl",
+   "rows": 1888,
+   "image_paths": 1888,
+   "sha256": "ff85c86081f10b08109d8373c679ea15d7d93735e7a7b0fb5804fb023b9b9844",
+   "sha256_portable": "9e7c661c713f5dc9c0ea7547c197ff69a55dd438f2c4accab5f86739433cb543"
+  },
+  {
+   "set": "bern-eval-hertwig",
+   "path": "data/heldout/bern-eval-hertwig.jsonl",
+   "rows": 287,
+   "image_paths": 287,
+   "sha256": "1e318b8230143e0a29d3b1db5a16c6bf5ba42d1e2646076ca24fdefae72d12e1",
+   "sha256_portable": "0c55454ae51c1d84b6361548b505934dc43aacd628f7d1512f6023de291f65d7"
+  },
+  {
+   "set": "bern-eval",
+   "path": "data/heldout/bern-eval.jsonl",
+   "rows": 545,
+   "image_paths": 545,
+   "sha256": "f7b024e0fab59ae928cb7b0f28fe5a90d01823073ff3111d7d96f1b136d83227",
+   "sha256_portable": "1916fb1c93b26322e89d0c5be172896dfe9400e6f86362ae8eb3c3f524b6a273"
+  },
+  {
+   "set": "blb-eval-hand-b",
+   "path": "data/heldout/blb-eval-hand-b.jsonl",
+   "rows": 1718,
+   "image_paths": 1718,
+   "sha256": "078b208a4e104d4ce165e7d21fdcd963062f308faa6389911a78c09f87116a4f",
+   "sha256_portable": "f7f8be864742df40af228be07e74e9147cf8d447be4ac85e23bc0acbadf5e35d"
+  },
+  {
+   "set": "blb-eval-hand",
+   "path": "data/heldout/blb-eval-hand.jsonl",
+   "rows": 2272,
+   "image_paths": 2272,
+   "sha256": "a784ae084058c22bb3afb18165c0bcbc6f41ce3b13f5f22ea9fb277acb9f5091",
+   "sha256_portable": "0c42e504ee1f599e33caf955e89f008054835548e8f1d86c78189d4e9bcce3ec"
+  },
+  {
+   "set": "blb-eval",
+   "path": "data/heldout/blb-eval.jsonl",
+   "rows": 5628,
+   "image_paths": 5628,
+   "sha256": "0729b93b1b5d594d40eeea80ae498330118c3efdbd4f4bbf73ed317059c5dab1",
+   "sha256_portable": "715baec55b0f9052077d10a5a8d4c67e1372cb61459e09210eef96d078603498"
+  },
+  {
+   "set": "federal-minutes-heldout",
+   "path": "data/heldout/federal-minutes-heldout.jsonl",
+   "rows": 545,
+   "image_paths": 545,
+   "sha256": "ddb031e8a1e55c61f0fc39c449ff082392dbd08a3d9cd3596ddba927221f51de",
+   "sha256_portable": "04226fde6aa9ea5bd0acd6f5b7aaec49599af4d1001ad5f0e0da6dbf753b24b6"
+  },
+  {
+   "set": "gt-fraktur-heldout",
+   "path": "data/heldout/gt-fraktur-heldout.jsonl",
+   "rows": 1311,
+   "image_paths": 1311,
+   "sha256": "89474aa11a109c840f8aa566fa507ae81d9e582996ae7540aa9200ba2612c9cf",
+   "sha256_portable": "ec1b24d768ecb76adbd578218f89e3a679bfb793f622d825bc13a85026ed1915"
+  },
+  {
+   "set": "newseye-heldout",
+   "path": "data/heldout/newseye-heldout.jsonl",
+   "rows": 2706,
+   "image_paths": 2706,
+   "sha256": "98bff6b3888936c26c291d8dde84bae139b51491b25ad6097f503db6dc8dfe1a",
+   "sha256_portable": "556fa481e53b7e0833551968ffe9bb3489331973fb91436a489fb76e553ed315"
+  },
+  {
+   "set": "reichenau-heldout-unique",
+   "path": "data/heldout/reichenau-heldout-unique.jsonl",
+   "rows": 2614,
+   "image_paths": 2614,
+   "sha256": "d52ec8d2608614974419ce7eb6ac89758a369d811704b4de05eb940d6e6bece4",
+   "sha256_portable": "955889aa5f3ff60ceb05c42856daecaa5ea42dd69db798e6f2ba346408babcb3"
+  },
+  {
+   "set": "reichenau-heldout",
+   "path": "data/heldout/reichenau-heldout.jsonl",
+   "rows": 4374,
+   "image_paths": 4374,
+   "sha256": "bc58cb742b97b6a510d41ff5aad0992cc446730a20e84b467e25e16e26950255",
+   "sha256_portable": "1da1d30331fe971d1b03bf6542b435b681ea643606037b7831d6de683dcf7944"
+  },
+  {
+   "set": "schluss-heldout",
+   "path": "data/heldout/schluss-heldout.jsonl",
+   "rows": 308,
+   "image_paths": 308,
+   "sha256": "98b788d9207d4443ffb898cddd1ebb9b7ec6e05bf7d010b2d72e1835461d281f",
+   "sha256_portable": "ea750cb9b765c5cd5de7caf3d7a6b8198f32eacb17e197a250e93c662be764a0"
+  }
+ ]
+}

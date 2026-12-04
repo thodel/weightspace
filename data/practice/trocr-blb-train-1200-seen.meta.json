@@ -262,5 +262,13 @@
   "selection": "random.Random(seed).sample over all candidate lines in source order",
   "derived_from": "data/practice/trocr-blb-train-1200.jsonl",
   "seen_by_note": "every line seen_by=[]: audited for from-kurrent-v2 against its 20 datasets (docs/trocr/audit_trained_overlap_1200.json); NOT auditable for the parents' corpora (trocr-kurrent 293 k lines, XVI-XVII 1.58 M words) or the IAM base model: an assumption until the model authors answer",
-  "sha256_of_this_file": "b6b33a8d0c19b733538655f58f07a40518737174af467e2193b6b96b9deceb73"
+  "sha256_of_this_file": "b6b33a8d0c19b733538655f58f07a40518737174af467e2193b6b96b9deceb73",
+  "provenance": {
+    "dataset": "dh-unibe/image-text_lassberg-blb-gt",
+    "url": "https://huggingface.co/datasets/dh-unibe/image-text_lassberg-blb-gt",
+    "visibility": "private",
+    "licence": "MIT (dataset card)",
+    "content": "Laßberg holdings of the Badische Landesbibliothek Karlsruhe (K 2911-K 2915, K 3123 and others), PAGE XML converted from the library's ALTO full text",
+    "related_public": "https://huggingface.co/datasets/dh-unibe/lassberg-letters-htr (CC BY 4.0; a page-level release of the letters, not the copy used here)"
+  }
 }

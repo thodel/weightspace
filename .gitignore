@@ -4,6 +4,7 @@ data/*
 !data/README.md
 !data/OVERLAP.md
 !data/overlap-matrix.json
+!data/list-hashes.json
 !data/family/
 !data/practice/
 data/practice/*
