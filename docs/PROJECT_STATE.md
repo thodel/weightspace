@@ -118,7 +118,6 @@ Planning happens on h1, which has no GPU and no kraken; runs happen on asteraix.
 6. **Article:**
    - authors, availability, funding, AI statement, licences, public release (6 `[TODO]`);
    - length, about 22,900 words against the roughly 7,000 an editor expects;
-   - the title still says "on a family of kraken models", which no longer covers the TrOCR sections;
    - the audit's Reichenau errata (7.10) and its phase 4 (draft 4: the contradictions E1–E3 and the fifteen open fact-check findings, E5);
    - the open items listed in `paper/STATUS.md`.
 7. **Publishing:** the repository and the site are public since 18 Nov; licences (#47, #49), dataset provenance (#50), model identifiers (#51) and the credits on the HF model cards are done. Open (`protocol/PUBLISHING.md`): telling the dataset owner of the defect; authorship and acknowledgements; whether the holders of the private and in-house collections behind `data/` and the atlas images allow them to be public; whether the server paths in the lists and run records are rewritten (audit phase 7: not done, with the reason); a Zenodo DOI for a frozen version.
