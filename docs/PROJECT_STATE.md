@@ -1,4 +1,4 @@
-# Project state (4 December 2026, CET)
+# Project state (9 December 2026, CET)
 
 One page for anyone who opens the repository cold. Details are in the files it names.
 
@@ -48,7 +48,7 @@ Planning happens on h1, which has no GPU and no kraken; runs happen on asteraix.
 | Adapters | sessions on the LoRA adapter `qwen3.5-4b-german-kurrent-xvi-xix-page-v2` of Qwen3.5-4B | `docs/ADAPTER_REPORT.md` (R10), `docs/PHASE5_PLAN.md`, `docs/PHASE5_REPORT.md` | first track, the phase-5 session (Opus 5.5) and its replicates with Fable 5.1 (#25, `docs/PHASE5_FABLE_REPORT.md`, RESULTS R10b), Gemini 4 Argon and GPT-6.2 Astra (#55, `docs/XVENDOR_REPORT.md` §6) merged |
 | Epic #3: visualise layers | frame map, layer probes, decision views, α overlay, output-layer geometry, pages for both lineages | `docs/viz/README.md`, `protocol/docs/figures/` | done; checked on unseen practice lines (12 Nov): probe findings hold, block roles partly, part-block hypotheses withdrawn; issue closed |
 | Protocol site | MkDocs Material, journal of every step, results R1-R19, amendments A1-A5; public Quarto site in the dhbern layout, which includes the protocol pages and the atlas explorer | `protocol/`, `protocol/PUBLISHING.md`, `site/` | **public since 18 Nov** at <https://thodel.github.io/weightspace/>; deploys from `main` on every push (`.github/workflows/site.yml`) |
-| Article | JDMDH manuscript, draft 3, with a second fact-check (10 Nov) and its fixes | `paper/manuscript.md`, `paper/factcheck_draft3.md`, `paper/STATUS.md` | draft 3, about 22,900 words; every merged result is in the text (29–30 Nov, #62, #63: session-2 reruns, cross-vendor controls, epic #3 on unseen lines as 6.7, TrOCR as 6.8 and 7.12). Not yet in it: the audit errata to the Reichenau numbers (7.10) |
+| Article | JDMDH manuscript, draft 4 (audit phase 4), with fact-checks of drafts 3 and 4 | `paper/manuscript.md`, `paper/factcheck_draft3.md`, `paper/factcheck_draft4.md`, `paper/STATUS.md` | draft 4, about 28,500 words; every merged result is in the text (29–30 Nov, #62, #63: session-2 reruns, cross-vendor controls, epic #3 on unseen lines as 6.7, TrOCR as 6.8 and 7.12), with the audit errata to the Reichenau numbers in 7.10 (#67) and v2's serving-path reading (#68). The third addendum to the draft-3 fact-check (3 Dec) finds all 22 of its findings resolved |
 | Audit of 14 Nov | tests, four reviews and a plan in seven phases | `docs/AUDIT_2026-11-14.md` | phases 1 to 7 worked through on h1 (14 Nov to 4 Dec), each with a state table in the audit; what needs asteraix or a decision is listed there |
 | Literature | search log, related-work report, reading notes, bib | `docs/SEARCH_LOG.md`, `docs/RELATED_WORK.md`, `docs/related_work/`, `refs/` | done; OpenAlex Q4-Q10 incomplete |
 | Epic #12 | LLM playbook | `docs/epics/` | proposed, not started |
@@ -117,13 +117,13 @@ Planning happens on h1, which has no GPU and no kraken; runs happen on asteraix.
    - a fine-tune with the first conv layer frozen (Track C).
 6. **Article:**
    - authors, availability, funding, AI statement, licences, public release (6 `[TODO]`);
-   - length, about 22,900 words against the roughly 7,000 an editor expects;
-   - the audit's Reichenau errata (7.10) and its phase 4 (draft 4: the contradictions E1–E3 and the fifteen open fact-check findings, E5);
+   - length, about 28,500 words against the roughly 7,000 an editor expects;
+   - what `paper/factcheck_draft4.md` leaves open (sections E and H: the novelty claim of 5.4, two bibliography entries, `amirgaliyev_comparative_2026` read in full); the draft-3 findings are all resolved (third addendum, 3 Dec);
    - the open items listed in `paper/STATUS.md`.
 7. **Publishing:** the repository and the site are public since 18 Nov; licences (#47, #49), dataset provenance (#50), model identifiers (#51) and the credits on the HF model cards are done. Open (`protocol/PUBLISHING.md`): telling the dataset owner of the defect; authorship and acknowledgements; whether the holders of the private and in-house collections behind `data/` and the atlas images allow them to be public; whether the server paths in the lists and run records are rewritten (audit phase 7: not done, with the reason); a Zenodo DOI for a frozen version.
 8. **Branch hygiene and loose ends.**
-   - Remote branches: besides `main` only `claude/article-title`, which is not merged (one merged branch deleted on 9 Dec, six on 4 Dec, 17 on 30 Nov).
-   - Audit work that needs asteraix: the two `-unique` re-aggregations and the cause of the 42 doubled pages (phase 1), `kurrent_twins.py` for the clean and corrupted adapter, the sandbox check (2.9) and the weight replay (2.11).
+   - Remote branches: besides `main` none (`claude/article-title` merged as #69 and deleted on 9 Dec; one merged branch deleted on 9 Dec, six on 4 Dec, 17 on 30 Nov).
+   - Audit work that needs asteraix: the `-unique` re-aggregation for v3, whose stored readings were not found (v1 and v2 done 30 Nov, #67), and the cause of the 42 doubled pages (phase 1), `kurrent_twins.py` for the clean and corrupted adapter, the sandbox check (2.9) and the weight replay (2.11).
    - The pack's `describe.md` prints the no-break space like a plain space; several programmers took it for a planted defect (`docs/CONTROLS_REPORT.md` §11.2). Fix before the next pack is built.
    - On asteraix, keep the worktrees `weightspace-blocks` and `weightspace-family`, which hold git-ignored data, until that data is archived.
    - Remove the other worktrees once their sessions are archived. That includes `weightspace-protocol` and the `.claude/worktrees/*` of finished sessions.
