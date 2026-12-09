@@ -118,7 +118,7 @@ Planning happens on h1, which has no GPU and no kraken; runs happen on asteraix.
    - a fine-tune with the first conv layer frozen (Track C).
 6. **Article:**
    - authors, availability, funding, AI statement, licences, public release (6 `[TODO]`);
-   - length, about 28,500 words against the roughly 7,000 an editor expects;
+   - length: settled on 9 Dec with the short version (`paper/manuscript_short.md`, about 10,700 words; the journal's pages state no limit). The long draft has about 28,500 words and stays as the extended version;
    - what `paper/factcheck_draft4.md` leaves open (sections E and H: the novelty claim of 5.4, two bibliography entries, `amirgaliyev_comparative_2026` read in full); the draft-3 findings are all resolved (third addendum, 3 Dec);
    - the open items listed in `paper/STATUS.md`.
 7. **Publishing:** the repository and the site are public since 18 Nov; licences (#47, #49), dataset provenance (#50), model identifiers (#51) and the credits on the HF model cards are done. Open (`protocol/PUBLISHING.md`): telling the dataset owner of the defect; authorship and acknowledgements; whether the holders of the private and in-house collections behind `data/` and the atlas images allow them to be public; whether the server paths in the lists and run records are rewritten (audit phase 7: not done, with the reason); a Zenodo DOI for a frozen version.
