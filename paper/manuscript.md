@@ -1,9 +1,9 @@
 ---
-title: "What can be read from, and edited in, the weights of text recognition models? Readings and edits on a family of kraken models, and what they showed about our data"
+title: "What can be read from, and edited in, the weights of text recognition models? Readings and edits on two families of recognisers, kraken and TrOCR, and what they showed about our data"
 author:
   - "[TODO: authors to be completed. Corresponding author: Tobias Hodel]"
 date: "Draft 4 of 30 November 2026"
-keywords: "automatic text recognition; handwritten text recognition; kraken; model interpretability; weight-space programming; data quality; digital humanities"
+keywords: "automatic text recognition; handwritten text recognition; kraken; TrOCR; model interpretability; weight-space programming; data quality; digital humanities"
 bibliography: references.bib
 link-citations: true
 ---

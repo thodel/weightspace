@@ -118,12 +118,11 @@ Planning happens on h1, which has no GPU and no kraken; runs happen on asteraix.
 6. **Article:**
    - authors, availability, funding, AI statement, licences, public release (6 `[TODO]`);
    - length, about 28,500 words against the roughly 7,000 an editor expects;
-   - the title still says "on a family of kraken models", which no longer covers the TrOCR sections (a new title is in the open #69);
    - what `paper/factcheck_draft4.md` leaves open (sections E and H: the novelty claim of 5.4, two bibliography entries, `amirgaliyev_comparative_2026` read in full); the draft-3 findings are all resolved (third addendum, 3 Dec);
    - the open items listed in `paper/STATUS.md`.
 7. **Publishing:** the repository and the site are public since 18 Nov; licences (#47, #49), dataset provenance (#50), model identifiers (#51) and the credits on the HF model cards are done. Open (`protocol/PUBLISHING.md`): telling the dataset owner of the defect; authorship and acknowledgements; whether the holders of the private and in-house collections behind `data/` and the atlas images allow them to be public; whether the server paths in the lists and run records are rewritten (audit phase 7: not done, with the reason); a Zenodo DOI for a frozen version.
 8. **Branch hygiene and loose ends.**
-   - Remote branches: besides `main` only `claude/article-title`, which is not merged (one merged branch deleted on 9 Dec, six on 4 Dec, 17 on 30 Nov).
+   - Remote branches: besides `main` none (`claude/article-title` merged as #69 and deleted on 9 Dec; one merged branch deleted on 9 Dec, six on 4 Dec, 17 on 30 Nov).
    - Audit work that needs asteraix: the `-unique` re-aggregation for v3, whose stored readings were not found (v1 and v2 done 30 Nov, #67), and the cause of the 42 doubled pages (phase 1), `kurrent_twins.py` for the clean and corrupted adapter, the sandbox check (2.9) and the weight replay (2.11).
    - The pack's `describe.md` prints the no-break space like a plain space; several programmers took it for a planted defect (`docs/CONTROLS_REPORT.md` §11.2). Fix before the next pack is built.
    - On asteraix, keep the worktrees `weightspace-blocks` and `weightspace-family`, which hold git-ignored data, until that data is archived.

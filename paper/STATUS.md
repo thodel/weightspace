@@ -21,11 +21,11 @@ State: 30 November 2026.
 - **Folded in on 30 Nov:**
   - the epic #3 readings on unseen lines (`docs/viz/README.md`, #30) as a new Section 6.7: probes hold, about two thirds of deletions are never formed, two block roles and the α = 1.5 exchanges do not hold, the Bern overlay was confounded by the donor; 7.2, 8.2, RQ1, RQ3, 9.1 item 2, the abstract and the conclusion follow. The four withdrawn part-block hypotheses were not stated in 6.x or 8.x; 7.2's "asymmetry" sentence is now qualified.
   - the TrOCR track: readings and seed null (R15, R16) as Section 6.8; planted defects, edits on healthy models and retraining (R17–R19) as Section 7.12; contributions, 2.2, RQ1, RQ2, 9.1 item 7, 9.2, 10, the abstract and the conclusion follow. New reference `li_trocr_2023` (check the entry).
-  - The title still says "on a family of kraken models"; with the TrOCR sections it no longer covers the whole study. To decide.
+  - The title now names both families (9 Dec): "two families of recognisers, kraken and TrOCR".
 - **Not yet in the text:** nothing from the merged results. B's confirmation read for the C4-big model (29 Nov, R19, a second use of that half) is in 7.12 since 30 Nov. Open: the class "below arm I" of R18, left to Tobias.
 - **TrOCR stage 6 (30 Nov, CET):** the report `docs/TROCR_REPORT.md` was checked against the result files by a second session; its corrections are in R18, R19 and Section 7.12 (the "beaten at every setting" sentence now says retraining matched or beat arm I and that programmers and retrains were not compared directly; the sibling average is the uniform average of A and six siblings, best of eight variants; the confirmation half was read for one C4-big final per subject). Items 5a to 5e of the check (7.11 rule wording, hedging of the uncorrected-pairs control, "37 public models", Appendix A wording) were applied on the same day; the Appendix A wording is a reading of what was meant and should be confirmed by the authors.
 
-Title: *What can be read from, and edited in, the weights of text recognition models? Readings and edits on a family of kraken models, and what they showed about our data*.
+Title: *What can be read from, and edited in, the weights of text recognition models? Readings and edits on two families of recognisers, kraken and TrOCR, and what they showed about our data*.
 
 Draft 3 adds the experiments the internal review (`review/internal_review_2026-11-07.md`) and the fact-check (`review/factcheck_2026-11-07.md`) asked for: seed null (6.3), the 43-model comparison (6.4), planted defects with diffuse and unrelated-donor cases (7.6), practice sets that are not training data with six programmers (7.7), sham and averaging controls (7.8), global interpolation (7.9), block exchange and the `latin_incunabula` candidate (7.10), margins at deleted frames (8.2). Source reports: `docs/SEED_NULL.md`, `docs/ZOO_SURVEY.md`, `docs/MODEL_FAMILY.md`, `docs/CONTROLS_REPORT.md`, `docs/RESULTS.md` R4-R8.
 
@@ -140,7 +140,7 @@ Draft 4 carries out phase 4 of `docs/AUDIT_2026-11-14.md`. The two updates above
 **Not done, and why:**
 
 - **Length (audit step 7, decision 4):** the text is not cut. With the disclosures it grew to about 28,500 words. Cut to about 7,000, or split off the data findings and the harness report: to decide.
-- **Title:** still "on a family of kraken models"; to decide.
+- **Title:** changed on 9 Dec to name both families (kraken and TrOCR).
 - **Five recomputations on asteraix** (list under "Open TODO markers"). The run order is in `docs/AUDIT_2026-11-14.md`, phases 1 and 3.
 - **The author-side TODOs** (10).
 - **Before submission:** recheck the novelty claim of 5.4 against the databases the search could not reach; read `amirgaliyev_comparative_2026` in full; check two bibliography entries against their sources (`factcheck_draft4.md`, section E).
