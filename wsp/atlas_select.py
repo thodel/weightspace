@@ -354,13 +354,19 @@ def load(model: str, pset: str) -> tuple[dict, list[dict], dict[str, np.ndarray]
 # -- probes ------------------------------------------------------------------------------------------------
 
 def _probe_fit(Xtr, ytr, C, seed):
+    import inspect
     import warnings
     from sklearn.exceptions import ConvergenceWarning
     from sklearn.linear_model import LogisticRegression
+    # scikit-learn 1.8 deprecated `penalty` (1.10 removed it): an L1 fit is then l1_ratio=1.0, the same objective.
+    # 1.10 deprecated `C` in favour of alpha=1/C, again the same objective. The recorded results were fitted with
+    # 1.7.2 (penalty="l1", C); with 1.10 the coefficients on a test problem are identical.
+    params = inspect.signature(LogisticRegression).parameters
+    kw = {"penalty": "l1"} if "penalty" in params else {"l1_ratio": 1.0}
+    kw.update({"alpha": 1.0 / C} if "alpha" in params else {"C": C})
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", ConvergenceWarning)
-        return LogisticRegression(penalty="l1", solver="saga", C=C, max_iter=300, tol=1e-3,
-                                  random_state=seed).fit(Xtr, ytr)
+        return LogisticRegression(**kw, solver="saga", max_iter=300, tol=1e-3, random_state=seed).fit(Xtr, ytr)
 
 
 def _balanced(pred, y, classes) -> float:
