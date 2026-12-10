@@ -353,14 +353,29 @@ def load(model: str, pset: str) -> tuple[dict, list[dict], dict[str, np.ndarray]
 
 # -- probes ------------------------------------------------------------------------------------------------
 
+def _l1_logistic(C, seed):
+    """L1-penalised logistic regression with inverse strength C, the same model on every scikit-learn.
+    Up to 1.7 the penalty is named (penalty="l1"). 1.8 replaced the name by l1_ratio=1 and 1.10 removed `penalty`
+    and deprecated C for alpha = 1/C. The solver stays saga, as in the atlas runs."""
+    import inspect
+    from sklearn.linear_model import LogisticRegression
+    par = inspect.signature(LogisticRegression).parameters
+    kw = dict(solver="saga", max_iter=300, tol=1e-3, random_state=seed)
+    if "alpha" in par:                                  # 1.10 and later
+        kw.update(alpha=1.0 / C, l1_ratio=1.0)
+    elif par["penalty"].default == "l2":                # up to 1.7
+        kw.update(C=C, penalty="l1")
+    else:                                               # 1.8 and 1.9
+        kw.update(C=C, l1_ratio=1.0)
+    return LogisticRegression(**kw)
+
+
 def _probe_fit(Xtr, ytr, C, seed):
     import warnings
     from sklearn.exceptions import ConvergenceWarning
-    from sklearn.linear_model import LogisticRegression
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", ConvergenceWarning)
-        return LogisticRegression(penalty="l1", solver="saga", C=C, max_iter=300, tol=1e-3,
-                                  random_state=seed).fit(Xtr, ytr)
+        return _l1_logistic(C, seed).fit(Xtr, ytr)
 
 
 def _balanced(pred, y, classes) -> float:
