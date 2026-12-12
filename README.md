@@ -47,6 +47,10 @@ ruff check .                     # errors only (syntax, pyflakes); runs/ is left
 pytest -q
 ```
 
+The CI workflow installs the `ci` group at exact versions, fixed in `.github/constraints/py3.10.txt` and `py3.12.txt`.
+To get the same environment locally, add `-c .github/constraints/py3.12.txt` (and
+`--extra-index-url https://download.pytorch.org/whl/cpu torch`) to the second line.
+
 The other groups in `pyproject.toml` (`kraken`, `lora`, `trocr`, `data`, `analysis`, `viz`, `vlm`) name what each part of
 the code imports. A test whose dependency is missing is skipped, not failed. Python 3.10 or later.
 
