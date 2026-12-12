@@ -28,7 +28,8 @@ viz = ["matplotlib>=3.8", "pillow"]
 # packages (atr_training, vlm_train_svc, trocr_train_svc), which are not on PyPI: they run in the trainer's venvs.
 vlm = ["peft", "transformers", "torch>=2.2"]
 dev = ["pytest", "ruff"]
-# what the CI workflow installs (.github/workflows/tests.yml); torch comes from the CPU index there
+# what the CI workflow installs (.github/workflows/tests.yml); torch comes from the CPU index there. No versions
+# here: the workflow fixes them with the constraints files in .github/constraints/, one per Python version
 ci = ["pytest", "ruff", "safetensors>=0.4", "matplotlib>=3.8", "pillow", "scipy", "scikit-learn", "joblib"]
 
 [tool.setuptools.packages.find]
