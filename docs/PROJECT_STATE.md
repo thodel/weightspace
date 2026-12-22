@@ -1,10 +1,11 @@
-# Project state (9 December 2026, CET)
+# Project state (22 December 2026, CET)
 
 One page for anyone who opens the repository cold. Details are in the files it names.
 
 - **Main:** since 28 Nov: the stage-5 confirmation reads of A and B, the harness guards and pinned runs of the 14 Nov audit (phase 2, step 3.1), audit phase 1 (Reichenau held-out list, twin pages), and the article brought up to date with every merged result (#62, #63). On 28 Nov the protocol journal, the results page of the site and the status pages were brought up to date (#61).
-- **Remote branches:** `main` and `claude/article-title` (pushed on 9 Dec, not merged). `claude/factcheck-addendum3`, merged on 9 Dec, was deleted the same day. The six merged branches left before that (`claude/audit-phase1`, `-phase3`, `-phase4`, `-phase5`, `-phase6` and `claude/manuscript-trocr-check-fixes`) were deleted on 4 Dec, the 17 older ones on 30 Nov; every commit of them is in `main`.
+- **Remote branches:** only `main`. `claude/article-title` (#69) and `claude/factcheck-addendum3`, both merged on 9 Dec, were deleted the same day; `claude/sklearn-110` and `claude/ci-pins`, merged directly on 10 and 12 Dec, are deleted too. The six merged branches left before that (`claude/audit-phase1`, `-phase3`, `-phase4`, `-phase5`, `-phase6` and `claude/manuscript-trocr-check-fixes`) were deleted on 4 Dec, the 17 older ones on 30 Nov; every commit of them is in `main`.
 - **Open pull requests:** none.
+- **Tests (10 and 12 Dec):** CI failed on `main` from 08089b6 (9 Dec) to 6c2173c: the runner installed scikit-learn 1.10, which no longer takes `LogisticRegression(penalty=...)`. `wsp/atlas_select.py` now builds the L1 probe for every release (`penalty="l1"` up to 1.7, `l1_ratio=1` from 1.8, `alpha=1/C` from 1.10; the same objective, and the recorded results were fitted with 1.7.2). Since d78ac11 the workflow installs exact versions from `.github/constraints/` (README), so a new release cannot break it unnoticed. Green since 6c2173c.
 - **Article, short version (9 Dec):** `paper/manuscript_short.md`, about 10,700 words from abstract to conclusion, condensed from draft 4 without new results; Tobias chose one short article over a split. `paper/manuscript.md` stays as the extended version. Checked against draft 4 by script and by a second model instance; not yet read by a person. Details in `paper/STATUS.md`, decision 5.
 - **Merged since 14 Nov:**
   - kraken session 2 rerun with a Fable 5.2 programmer (#44);
@@ -123,7 +124,7 @@ Planning happens on h1, which has no GPU and no kraken; runs happen on asteraix.
    - the open items listed in `paper/STATUS.md`.
 7. **Publishing:** the repository and the site are public since 18 Nov; licences (#47, #49), dataset provenance (#50), model identifiers (#51) and the credits on the HF model cards are done. Open (`protocol/PUBLISHING.md`): telling the dataset owner of the defect; authorship and acknowledgements; whether the holders of the private and in-house collections behind `data/` and the atlas images allow them to be public; whether the server paths in the lists and run records are rewritten (audit phase 7: not done, with the reason); a Zenodo DOI for a frozen version.
 8. **Branch hygiene and loose ends.**
-   - Remote branches: besides `main` none (`claude/article-title` merged as #69 and deleted on 9 Dec; one merged branch deleted on 9 Dec, six on 4 Dec, 17 on 30 Nov).
+   - Remote branches: besides `main` none (`claude/sklearn-110` and `claude/ci-pins` merged and deleted on 10 and 12 Dec; `claude/article-title` merged as #69 and deleted on 9 Dec; one merged branch deleted on 9 Dec, six on 4 Dec, 17 on 30 Nov).
    - Audit work that needs asteraix: the `-unique` re-aggregation for v3, whose stored readings were not found (v1 and v2 done 30 Nov, #67), and the cause of the 42 doubled pages (phase 1), `kurrent_twins.py` for the clean and corrupted adapter, the sandbox check (2.9) and the weight replay (2.11).
    - The pack's `describe.md` prints the no-break space like a plain space; several programmers took it for a planted defect (`docs/CONTROLS_REPORT.md` §11.2). Fix before the next pack is built.
    - On asteraix, keep the worktrees `weightspace-blocks` and `weightspace-family`, which hold git-ignored data, until that data is archived.
