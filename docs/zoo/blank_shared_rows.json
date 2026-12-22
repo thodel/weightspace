@@ -1,7 +1,7 @@
 {
- "note": "Blank bias relative to the mean of the other biases, on the rows both codecs share. Written by scripts/zoo_blank_shared.py from committed files only; pairs with delta_rel null need the weights (python -m wsp.zoo survey).",
- "known": 7,
- "open": 10,
+ "note": "Blank bias relative to the mean of the other biases, on the rows both codecs share. Written by scripts/zoo_blank_shared.py from committed files only; pairs with delta_rel null need the weights (python -m wsp.zoo survey). Pairs with a weights source were filled from the model files by scripts/zoo_blank_weights.py.",
+ "known": 17,
+ "open": 0,
  "pairs": {
   "kraken-catmus_medieval->kraken-bastarda_inzigkofen": {
    "added": 6,
@@ -9,9 +9,10 @@
    "delta_raw": 0.21011948585510254,
    "delta_rel_all": 0.7336027773165154,
    "mean_other_delta_all": -0.5234832914614129,
-   "delta_rel": null,
-   "mean_other_delta": null,
-   "source": null
+   "delta_rel": 0.746701104231123,
+   "mean_other_delta": -0.5365816183760205,
+   "source": "weights (scripts/zoo_blank_weights.py, files found by sha256)",
+   "shared_rows": 251
   },
   "kraken-catmus_medieval->kraken-cursive_inzigkofen": {
    "added": 10,
@@ -19,9 +20,10 @@
    "delta_raw": 0.2412409782409668,
    "delta_rel_all": 0.8454011774016567,
    "mean_other_delta_all": -0.60416019916069,
-   "delta_rel": null,
-   "mean_other_delta": null,
-   "source": null
+   "delta_rel": 0.8711800012761629,
+   "mean_other_delta": -0.6299390230351962,
+   "source": "weights (scripts/zoo_blank_weights.py, files found by sha256)",
+   "shared_rows": 251
   },
   "kraken-catmus_medieval->kraken-bifrost_old_norse": {
    "added": 36,
@@ -29,9 +31,10 @@
    "delta_raw": -0.23846563696861267,
    "delta_rel_all": -0.0773130266802633,
    "mean_other_delta_all": -0.1611526102883494,
-   "delta_rel": null,
-   "mean_other_delta": null,
-   "source": null
+   "delta_rel": -0.05996084142576108,
+   "mean_other_delta": -0.1785047955428516,
+   "source": "weights (scripts/zoo_blank_weights.py, files found by sha256)",
+   "shared_rows": 224
   },
   "kraken-tridis_v2->kraken-textualis_inzigkofen": {
    "added": 5,
@@ -39,9 +42,10 @@
    "delta_raw": 0.15121661126613617,
    "delta_rel_all": 0.6292473532758978,
    "mean_other_delta_all": -0.4780307420097616,
-   "delta_rel": null,
-   "mean_other_delta": null,
-   "source": null
+   "delta_rel": 0.754120687762085,
+   "mean_other_delta": -0.6029040764959488,
+   "source": "weights (scripts/zoo_blank_weights.py, files found by sha256)",
+   "shared_rows": 274
   },
   "kraken-catmus_print_large->kraken-french_vietnamese": {
    "added": 20,
@@ -49,9 +53,10 @@
    "delta_raw": -0.008781671524047852,
    "delta_rel_all": 0.10539915643806164,
    "mean_other_delta_all": -0.11418082796210938,
-   "delta_rel": null,
-   "mean_other_delta": null,
-   "source": null
+   "delta_rel": 0.11594715085759,
+   "mean_other_delta": -0.12472882238163781,
+   "source": "weights (scripts/zoo_blank_weights.py, files found by sha256)",
+   "shared_rows": 220
   },
   "kraken-catmus_print_large->kraken-latin_incunabula": {
    "added": 102,
@@ -59,9 +64,10 @@
    "delta_raw": 0.11559545993804932,
    "delta_rel_all": 0.3051058364480421,
    "mean_other_delta_all": -0.18951037650999278,
-   "delta_rel": null,
-   "mean_other_delta": null,
-   "source": null
+   "delta_rel": 0.18948598295134644,
+   "mean_other_delta": -0.07389052301329707,
+   "source": "weights (scripts/zoo_blank_weights.py, files found by sha256)",
+   "shared_rows": 121
   },
   "kraken-openiti_arabic_print->kraken-openiti_persian_print": {
    "added": 0,
@@ -89,9 +95,10 @@
    "delta_raw": 0.41884511709213257,
    "delta_rel_all": 1.2613444317851359,
    "mean_other_delta_all": -0.8424993146930035,
-   "delta_rel": null,
-   "mean_other_delta": null,
-   "source": null
+   "delta_rel": 1.3495435531665052,
+   "mean_other_delta": -0.9306984360743729,
+   "source": "weights (scripts/zoo_blank_weights.py, files found by sha256)",
+   "shared_rows": 135
   },
   "kraken-cursive_inzigkofen->bern-hertwig-v1": {
    "added": 5,
@@ -99,9 +106,10 @@
    "delta_raw": 0.06205719709396362,
    "delta_rel_all": 0.32026735666910966,
    "mean_other_delta_all": -0.2582101595751458,
-   "delta_rel": null,
-   "mean_other_delta": null,
-   "source": null
+   "delta_rel": 0.33468425004311286,
+   "mean_other_delta": -0.27262705294914913,
+   "source": "weights (scripts/zoo_blank_weights.py, files found by sha256)",
+   "shared_rows": 261
   },
   "kraken-cursive_inzigkofen->bern-hertwig-v2": {
    "added": 5,
@@ -163,9 +171,10 @@
    "delta_raw": 0.03601491451263428,
    "delta_rel_all": 0.08431698004975252,
    "mean_other_delta_all": -0.048302065537118216,
-   "delta_rel": null,
-   "mean_other_delta": null,
-   "source": null
+   "delta_rel": 0.11986506857572066,
+   "mean_other_delta": -0.0838501540630863,
+   "source": "weights (scripts/zoo_blank_weights.py, files found by sha256)",
+   "shared_rows": 116
   },
   "kraken-hebrew_sephardi->kraken-glagolitic_print": {
    "added": 84,
@@ -173,9 +182,10 @@
    "delta_raw": 0.2532525807619095,
    "delta_rel_all": 0.07892177227745434,
    "mean_other_delta_all": 0.17433080848445515,
-   "delta_rel": null,
-   "mean_other_delta": null,
-   "source": null
+   "delta_rel": 0.5101821592709582,
+   "mean_other_delta": -0.25692957850904863,
+   "source": "weights (scripts/zoo_blank_weights.py, files found by sha256)",
+   "shared_rows": 70
   }
  }
 }

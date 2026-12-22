@@ -152,7 +152,7 @@ The abbreviation counts and intervals of the first two candidates were re-aggreg
 
 - First candidate: MUFI 342 → 451, +0.10 [+0.08, +0.12]; lowercase −0.07. It still loses abbreviations.
 - Second candidate: MUFI 342 → 352, +0.01 [−0.002, +0.020]; no abbreviation interval lies entirely above zero. With its own-collection change (+0.04 [−0.01, +0.08]) it **meets the rule fixed beforehand**, at the margin. 7.10, the abstract, RQ2, the conclusion and Appendix B say so. The rule's serving-path reading has not been run (needs Tobias).
-- Third candidate: its stored readings were not found, so its abbreviation criterion stays on the 4,374 rows, as 7.10 says.
+- Third candidate: its stored readings were found in the score cache under its weight digest and re-aggregated on 22 Dec (`docs/family/candidates-latin_incunabula-v3-unique.md`): it still qualifies; 7.10 and the short version now say so.
 
 ## Update 30 Nov 2026 (CET), fifth: audit phase 5 (documents and data descriptions)
 
