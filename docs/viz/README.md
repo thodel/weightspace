@@ -31,9 +31,14 @@ deterministic: two runs write byte-identical JSON.
 - **Normal form of the reference (correction, 30.11.2026, audit C5).** The reference was aligned in NFD: an `ä`
   the codec holds as one character was force-aligned as `a`, with U+0308 as a label of its own where the codec has
   that row and dropped where it has not (about 0.7 % of the characters of these lines). `wsp.layerview.read_line`
-  now puts reference and hypothesis in the codec's normal form. The committed JSON, the probe figures and the page
-  were written before the change and are not regenerated here (that needs the models); the per-layer metrics
-  below are from the NFD alignment.
+  now puts reference and hypothesis in the codec's normal form. *Regenerated 22.12.2026 (asteraix, CPU):* the
+  committed probe JSON and figures and the four overlay JSONs and figures are now from the codec-form alignment.
+  The tables below are still the NFD ones; the recomputation moves no per-layer metric by more than 0.01 (for
+  example `xix-blb-v1` on `blb-val-300`, identity of correct letters `L_12`/`L_16` 0.59/0.93 → 0.60/0.92; deleted
+  spaces from `L_14` on 0.56–0.59 → 0.56–0.60). Deleted characters decodable at no layer: `blb-val-300` 66 → 65 %
+  (338/511 → 325/498), `bern-val` 66 → 66 % (737/1115 → 706/1077), training lines 72 → 72 % for both; deleted
+  letters 76 → 75 % and 73 → 73 %. The overlay CERs are unchanged; only the count of collapsed lines on
+  `blb-train-300` falls by one. No conclusion below changes.
 - **Two linear probes per layer.** Both are ridge readouts of a single frame, with features standardised.
   - The *identity* probe answers which character. It is trained on character frames only and read as
     the argmax over characters.
