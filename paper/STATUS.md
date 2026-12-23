@@ -89,8 +89,8 @@ Draft 3 adds the experiments the internal review (`review/internal_review_2026-1
 No TeX and no SVG converter are installed on this server, so figures stay as SVG links in the Word
 build; convert them (`rsvg-convert`) on a machine that has the tools, or let `build.sh` do it there.
 
-## Open TODO markers (15)
-For the authors (10): authors; holding institutions and archival signatures; data and code availability (three places: repository, the four unpublished model files, the two datasets); the AI statement (two: personal check of the numbers, wording and journal policy); competing interests; funding; acknowledgements. Numbers to recompute on asteraix (5, see the last update): blank bias on shared rows for the five seed runs (6.3) and for seven survey pairs (6.4); the probes and the atlas with the corrected alignment (6.7); the abbreviation counts of the incunabula candidates on 2,614 lines (7.10); the clean and the corrupted adapter on 61 pages (9.3). Resolved in draft 3: the 9.55 % duplicate (two different line sets, 9.554 % and 9.551 %, coincidence), zoo survey, blank bias relative form, positive control, validation-based practice.
+## Open TODO markers (11)
+For the authors (10): authors; holding institutions and archival signatures; data and code availability (three places: repository, the four unpublished model files, the two datasets); the AI statement (two: personal check of the numbers, wording and journal policy); competing interests; funding; acknowledgements. Numbers to recompute on asteraix (1): the clean and the corrupted adapter on 61 pages (9.3; needs card 0). Recomputed 22 Dec: blank bias on shared rows for the five seed runs (6.3) and the survey pairs (6.4); the probes and the atlas with the corrected alignment (6.7); the third incunabula candidate's abbreviation counts on 2,614 lines (7.10). Resolved in draft 3: the 9.55 % duplicate (two different line sets, 9.554 % and 9.551 %, coincidence), zoo survey, blank bias relative form, positive control, validation-based practice.
 
 ## Update 11 Nov 2026 (CET)
 
@@ -141,7 +141,7 @@ Draft 4 carries out phase 4 of `docs/AUDIT_2026-11-14.md`. The two updates above
 
 - **Length (audit step 7, decision 4):** the text is not cut. With the disclosures it grew to about 28,500 words. Cut to about 7,000, or split off the data findings and the harness report: to decide.
 - **Title:** changed on 9 Dec to name both families (kraken and TrOCR).
-- **Five recomputations on asteraix** (list under "Open TODO markers"). The run order is in `docs/AUDIT_2026-11-14.md`, phases 1 and 3.
+- **One recomputation on asteraix left** (the adapter on 61 pages, card 0; four done on 22 Dec, see the update of that day). The run order is in `docs/AUDIT_2026-11-14.md`, phases 1 and 3.
 - **The author-side TODOs** (10).
 - **Before submission:** recheck the novelty claim of 5.4 against the databases the search could not reach; read `amirgaliyev_comparative_2026` in full; check two bibliography entries against their sources (`factcheck_draft4.md`, section E).
 - The edits of this pass have not been read by a second instance.
@@ -152,7 +152,7 @@ The abbreviation counts and intervals of the first two candidates were re-aggreg
 
 - First candidate: MUFI 342 → 451, +0.10 [+0.08, +0.12]; lowercase −0.07. It still loses abbreviations.
 - Second candidate: MUFI 342 → 352, +0.01 [−0.002, +0.020]; no abbreviation interval lies entirely above zero. With its own-collection change (+0.04 [−0.01, +0.08]) it **meets the rule fixed beforehand**, at the margin. 7.10, the abstract, RQ2, the conclusion and Appendix B say so. The rule's serving-path reading has not been run (needs Tobias).
-- Third candidate: its stored readings were not found, so its abbreviation criterion stays on the 4,374 rows, as 7.10 says.
+- Third candidate: its stored readings were found in the score cache under its weight digest and re-aggregated on 22 Dec (`docs/family/candidates-latin_incunabula-v3-unique.md`): it still qualifies; 7.10 and the short version now say so.
 
 ## Update 30 Nov 2026 (CET), fifth: audit phase 5 (documents and data descriptions)
 
@@ -165,3 +165,11 @@ The manuscript was not edited in this phase. Three things it should take up at t
 ## Update 4 Dec 2026 (CET): second incunabula candidate through the serving path
 
 7.10 and Appendix B now carry the serving-path reading of the second candidate (v2) that the rule asks for: 58 pages, not worse and not measurably better (median page difference 0.00 [−0.04, +0.03]; character-weighted −0.03 [−0.07, +0.01]). It is registered and disabled; whether to enable it is for Tobias to decide. Numbers: `docs/RESULTS.md` R9.
+
+## Update 22 Dec 2026 (CET): four recomputations on asteraix (CPU)
+
+- 6.3: seed null rerun from the weights; on shared rows the blank bias rises by +0.545 to +0.570 in the five runs; "all four" holds in 0 of 10 seed pairs in both orientations (`docs/SEED_NULL.md`).
+- 6.4: the open survey pairs read from the weight files (found by sha256 in local caches, `scripts/zoo_blank_weights.py`); 14 of 14 documented pairs rise on shared rows, +0.12 to +1.35 (`docs/ZOO_SURVEY.md`).
+- 6.7 / 6.6: probes, overlays and atlas rerun with the codec-form alignment; no value moves by more than 0.01, no verdict changes (`docs/viz/README.md`, `docs/ATLAS_REPORT.md`).
+- 7.10: v3's readings were in the score cache; on 2,614 lines it still qualifies (MUFI +0.013 [+0.001, +0.025]; `docs/family/candidates-latin_incunabula-v3-unique.md`).
+- Four `[TODO]` markers removed from each version (11 remain in the full one: ten author-side, the adapter). Not read by a second instance.

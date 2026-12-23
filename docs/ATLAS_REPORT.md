@@ -4,6 +4,14 @@ Levels L0 (activation map) and L2 (dependence on the image) first, as the epic o
 whether the viewer may claim *where* in a line something happens. L3 (ablation) and L1 (selectivity) followed on 14.11.2026; Gate 2 fails for both models; L4 is not started.
 The [closing synthesis](#closing-synthesis-15112026) at the end answers the epic's five questions.
 
+*Recomputed 22.12.2026 (asteraix, CPU; audit C5).* The forced alignment now uses the codec's normal form instead of
+NFD (umlauts were split into letter + combining mark, about 0.7 % of the characters). L0/L2, L1 and the L3 report were
+rerun with the commands below; the old caches are kept in `~/atr-cache/atlas.nfd-before-20261222`. Letters scored for
+Gate 1 fall from 2,709 to 2,683 and from 2,145 to 2,141; hit shares, intervals, the claims S, P and D, stability, Gate 2
+and the L3 circuit descriptions keep their verdicts, and no value moves by more than 0.01. The tables give the
+recomputed values where a rounded figure changed (Spearman −0.18 → −0.17; `L_14` fwd/rev 0.70/0.77 → 0.71/0.78);
+other cells may differ from the regenerated JSON in the second decimal.
+
 ## Gate 1 rule (fixed 13.11.2026, before any occlusion run)
 
 Written and committed before `wsp.atlas` was run on any line, so that the result cannot shape the rule.
@@ -49,8 +57,8 @@ are in `docs/atlas/` (`index.html`). The line images are git-ignored.
 
 | model | practice set | lines (pages) | letters scored | hit share [page-clustered 95 %] | median offset (abs.) | Gate 1 |
 |---|---|---|---|---|---|---|
-| `kraken-german-xix-blb-v1` | `blb-val-300` | 80 (21) | 2,709 | 0.61 [0.55, 0.67] | +4 px (8 px) | **fails** |
-| `kraken-bern-hertwig-v2` | `bern-val`, parent-unseen | 80 (11) | 2,145 | 0.73 [0.69, 0.77] | 0 px (4 px) | **fails** |
+| `kraken-german-xix-blb-v1` | `blb-val-300` | 80 (21) | 2,683 | 0.61 [0.55, 0.67] | +4 px (8 px) | **fails** |
+| `kraken-bern-hertwig-v2` | `bern-val`, parent-unseen | 80 (11) | 2,141 | 0.73 [0.69, 0.77] | 0 px (4 px) | **fails** |
 
 Under the rule, the viewers show activation only. Each page says so in a banner. The character row is placed by
 the CTC alignment so a reader can follow the line; the page does not claim that the character *is* there.
@@ -549,7 +557,7 @@ There are 22 classes (`xix-blb-v1`) and 28 (`hertwig-v2`), so chance is 0.05 and
 - **The probe uses most units** (`units_used` in the summaries: 31 to all of a block's units from `C_3` on) even with L1 regularisation. The code is
   distributed, not carried by a few units.
 - **One direction alone reads the current character a little worse than both together.** The reverse half is a little
-  better than the forward half in all six cases (for example `L_14`: 0.77 against 0.70 in `xix-blb-v1`; 0.68 against
+  better than the forward half in all six cases (for example `L_14`: 0.78 against 0.71 in `xix-blb-v1`; 0.68 against
   0.60 in `hertwig-v2`).
 
 ### Prediction D: the two directions carry different context; holds in all 12 cases
@@ -599,7 +607,7 @@ Median per-unit correlation of the label profile with the same unit in another n
 ### Descriptions
 
 - **Selectivity and ablation are unrelated across units.** The Spearman correlation between a unit's evaluation s and
-  its L3 selection ΔCER is −0.18 (`xix-blb-v1`) and +0.08 (`hertwig-v2`). It is near 0 in every BiLSTM. `C_0` of
+  its L3 selection ΔCER is −0.17 (`xix-blb-v1`) and +0.08 (`hertwig-v2`). It is near 0 in every BiLSTM. `C_0` of
   `xix-blb-v1` is the exception (+0.77, 32 units; the nine dead filters, with s = 0 and ΔCER = 0, contribute to it).
 - **Circuit units are somewhat selective for their own character.** In `hertwig-v2`'s seven holding circuits, the
   median s of the circuit's units for its own character is 0.21–0.43. Over all units it is 0.19–0.22. The `t` circuit of
@@ -676,7 +684,7 @@ the L1 post hoc notes).
    inherited from the shared parent (0.77–0.95). The atlas does not show that independent training finds the same
    units, since no network here was trained from scratch. `xix-blb-v1` has no seed runs.
 4. **Do the units that matter in ablation coincide with selective units, with large weight changes in fine-tuning, or
-   with the dead filters?** Not with selective units (Spearman −0.18 and +0.08) and not with weight change (+0.01 and
+   with the dead filters?** Not with selective units (Spearman −0.17 and +0.08) and not with weight change (+0.01 and
    −0.02). Circuit units are only somewhat selective for their own character (median s 0.21–0.43 against 0.19–0.22
    overall). The dead filters do nothing, as predicted: ablating them changes no reading, and their s is 0.
 5. **Does the atlas explain a known failure, such as the deleted spaces and `e` decided upstream of the output layer?**

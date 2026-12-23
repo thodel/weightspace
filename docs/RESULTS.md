@@ -153,7 +153,7 @@ folders). Any training on this dataset that uses its validation split for model 
 
 Five runs of the `hertwig-v2` recipe differing only in seed (91 epochs, own 45/5-page split, GPU card 0, nothing registered). Seed against seed: output rows 0.12–0.15, pooled conv 0.24, pooled LSTM 0.28; parent → run: 0.41, 0.27, 0.31. Seed noise is about a third of the movement of the output rows and about 90 % of the pooled stacks; the sibling pair (0.16) is the size of seed noise; for the first conv block and the first LSTM block change cannot be told from noise. **Survives:** blank bias +0.53–0.55 relative (seed vs seed −0.02 to +0.01), rare rows grow and drop their bias in every parent → run pair (3 and 2 of 10 seed pairs at chance), recurrent change increasing with depth. **Does not survive:** the depth pattern of the conv stack (it appears between seeds too), "rare rows move most" (they move less than frequent letters between seeds), any claim from a size of change alone. Held-out `bern-eval`: seeds 27.20–27.65 % (sd 0.18), v2 27.49 %; every seed's paired interval against v2 contains 0 (about ±0.5 points); differences under about one point between two runs are not distinguishable from seed.
 
-*Correction, 30.11.2026 (audit C4, C2; `docs/SEED_NULL.md` point 3).* "3 and 2 of 10 seed pairs at chance" is one arbitrary orientation of an unordered pair: swapped, the two criteria hold in 7 and 8 of 10, and together in 6 of 10. The seed pairs are separated from the parent → run pairs by the size of the change (median norm ratio of the rare rows 0.99–1.00 against 1.23, median bias change −0.02 to +0.03 against −0.73 to −0.77), not by these counts. "Blank bias +0.53–0.55 relative" is over all rows of each model; the runs have five rows the parent lacks, and the value on shared rows is not computed yet (for `hertwig-v2`, the same recipe, it is +0.538 against +0.520).
+*Correction, 30.11.2026 (audit C4, C2; `docs/SEED_NULL.md` point 3).* "3 and 2 of 10 seed pairs at chance" is one arbitrary orientation of an unordered pair: swapped, the two criteria hold in 7 and 8 of 10, and together in 6 of 10. The seed pairs are separated from the parent → run pairs by the size of the change (median norm ratio of the rare rows 0.99–1.00 against 1.23, median bias change −0.02 to +0.03 against −0.73 to −0.77), not by these counts. "Blank bias +0.53–0.55 relative" is over all rows of each model; the runs have five rows the parent lacks, and the value on shared rows is not computed yet (for `hertwig-v2`, the same recipe, it is +0.538 against +0.520). *Recomputed 22.12.2026 from the weights:* on shared rows the five runs give +0.545 to +0.570 (all rows +0.526 to +0.551), and "all four" holds in 0 of 10 seed pairs in both orientations.
 
 ## R7 — planted defects and validation-based practice (07.11.2026; docs/CONTROLS_REPORT.md §2, §3, §9b, §9c)
 
@@ -353,7 +353,12 @@ worse" needs a line-level lower bound above +0.05 and is not met on either list.
 [−0.071, +0.038], pages [−0.109, +0.069]; v2 +0.035 [−0.006, +0.076], pages [−0.026, +0.094]. **Not recomputed yet:**
 the abbreviation-block intervals and the sub-collection rows need the candidates' readings, which are not in the repository (`python -m wsp.candidates latin_incunabula-unique` and `latin_incunabula-v3-unique` where the readings are). v3 qualifies
 as long as no abbreviation block's line-level lower bound exceeds +0.02; on the duplicated rows the largest was +0.014
-(Combining Diacritical Marks, Latin-German pages). The Fraktur sets and the serving-path read are not affected. v3's
+(Combining Diacritical Marks, Latin-German pages). *Recomputed 22.12.2026 on asteraix:* v3's stored readings are in the
+score cache under its weight digest (`bd0f11ec…`; they reproduce `candidates-latin_incunabula-v3.json` exactly);
+`python -m wsp.candidates latin_incunabula-v3-unique` (`docs/family/candidates-latin_incunabula-v3-unique.md`) gives on
+the 2,614 lines MUFI +0.013 [+0.001, +0.025] (342 → 356), Combining Diacritical Marks +0.020 [+0.002, +0.039], Latin
+Extended-D +0.001 [−0.004, +0.006]; the largest lower bound is +0.007 (Combining, Latin-German lines). **v3 still
+qualifies, and the rule's choice is still v3.** The Fraktur sets and the serving-path read are not affected. v3's
 choice stands on the criteria recomputed so far; the abbreviation criterion is to be confirmed.
 
 **Reading.**

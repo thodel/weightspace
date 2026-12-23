@@ -5,12 +5,12 @@
  "random_lines": 40,
  "px_per_frame": 8,
  "gate1": {
-  "share": 0.6116648209671466,
+  "share": 0.613865076407007,
   "ci95_cluster": [
-   0.5479489735127251,
-   0.6701360571945228
+   0.5496019296438831,
+   0.6715684533988717
   ],
-  "n": 2709,
+  "n": 2683,
   "lines": 80,
   "pages": 21,
   "resamples": 2000,
@@ -38,12 +38,12 @@
     "hit_share": 0.027823240589198037
    },
    "letter_sub": {
-    "n": 326,
-    "hit_share": 0.401840490797546
+    "n": 328,
+    "hit_share": 0.39939024390243905
    },
    "letter_del": {
-    "n": 126,
-    "hit_share": 0.2857142857142857
+    "n": 122,
+    "hit_share": 0.28688524590163933
    },
    "space_del": {
     "n": 23,
@@ -51,10 +51,10 @@
    }
   },
   "gradient": {
-   "same_character": 0.23145071982281284,
-   "spearman_median": 0.16979326691266386
+   "same_character": 0.2314573238911666,
+   "spearman_median": 0.16881365541539273
   },
-  "chars_per_line_median": 44.5
+  "chars_per_line_median": 44.0
  },
  "rf": {
   "C_0": {

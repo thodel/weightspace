@@ -12,13 +12,13 @@
 
 | pair | conv blocks | LSTM blocks | pooled conv / LSTM | output rows (mean) | blank Δ raw | blank Δ rel. | median move special / frequent | a b c d |
 |---|---|---|---|---|---:|---:|---|---|
-| parent → seed1 | 0.15–0.24 | 0.15–0.18 | 0.269 / 0.306 | 0.412 | +0.061 | +0.551 | 0.41 / 0.27 | ✓✓✓✓ |
-| parent → seed2 | 0.14–0.24 | 0.15–0.18 | 0.271 / 0.306 | 0.412 | +0.061 | +0.540 | 0.41 / 0.27 | ✓✓✓✓ |
-| parent → seed3 | 0.15–0.23 | 0.15–0.18 | 0.270 / 0.307 | 0.415 | +0.057 | +0.540 | 0.41 / 0.27 | ✓✓✓✓ |
-| parent → seed4 | 0.14–0.23 | 0.15–0.18 | 0.265 / 0.301 | 0.410 | +0.065 | +0.526 | 0.41 / 0.27 | ✓✓✓✓ |
-| parent → seed5 | 0.14–0.23 | 0.15–0.18 | 0.269 / 0.305 | 0.410 | +0.065 | +0.539 | 0.41 / 0.27 | ✓✓✓✓ |
-| parent → v1 | 0.07–0.12 | 0.06–0.09 | 0.117 / 0.128 | 0.264 | +0.062 | +0.320 | 0.27 / 0.16 | ✓✓✓✓ |
-| parent → v2 | 0.14–0.23 | 0.15–0.18 | 0.259 / 0.294 | 0.403 | +0.064 | +0.520 | 0.40 / 0.26 | ✓✓✓✓ |
+| parent → seed1 | 0.15–0.24 | 0.15–0.18 | 0.269 / 0.306 | 0.412 | +0.061 | +0.570 | 0.41 / 0.27 | ✓✓✓✓ |
+| parent → seed2 | 0.14–0.24 | 0.15–0.18 | 0.271 / 0.306 | 0.412 | +0.061 | +0.558 | 0.41 / 0.27 | ✓✓✓✓ |
+| parent → seed3 | 0.15–0.23 | 0.15–0.18 | 0.270 / 0.307 | 0.415 | +0.057 | +0.559 | 0.41 / 0.27 | ✓✓✓✓ |
+| parent → seed4 | 0.14–0.23 | 0.15–0.18 | 0.265 / 0.301 | 0.410 | +0.065 | +0.545 | 0.41 / 0.27 | ✓✓✓✓ |
+| parent → seed5 | 0.14–0.23 | 0.15–0.18 | 0.269 / 0.305 | 0.410 | +0.065 | +0.558 | 0.41 / 0.27 | ✓✓✓✓ |
+| parent → v1 | 0.07–0.12 | 0.06–0.09 | 0.117 / 0.128 | 0.264 | +0.062 | +0.335 | 0.27 / 0.16 | ✓✓✓✓ |
+| parent → v2 | 0.14–0.23 | 0.15–0.18 | 0.259 / 0.294 | 0.403 | +0.064 | +0.538 | 0.40 / 0.26 | ✓✓✓✓ |
 | **v2 vs run** | | | | | | | | |
 | v2 → seed1 | 0.13–0.21 | 0.14–0.15 | 0.241 / 0.283 | 0.135 | -0.003 | +0.031 | 0.11 / 0.15 | ✓✓✗✓ |
 | v2 → seed2 | 0.11–0.19 | 0.14–0.15 | 0.239 / 0.281 | 0.144 | -0.003 | +0.020 | 0.12 / 0.15 | ✓✓✗✓ |
@@ -52,18 +52,18 @@
 | pooled conv | 0.241 – 0.247 | 0.238 – 0.242 | 0.214 – 0.219 | 0.204 | 0.265 – 0.271 | 0.117 | 0.259 |
 | pooled LSTM | 0.278 – 0.281 | 0.277 – 0.283 | 0.252 – 0.258 | 0.239 | 0.301 – 0.307 | 0.128 | 0.294 |
 | blank Δ raw | -0.004 – +0.008 | -0.007 – +0.001 | -0.005 – +0.003 | +0.002 | +0.057 – +0.065 | +0.062 | +0.064 |
-| blank Δ rel. | -0.024 – +0.013 | +0.006 – +0.031 | +0.206 – +0.231 | +0.200 | +0.526 – +0.551 | +0.320 | +0.520 |
+| blank Δ rel. | -0.024 – +0.013 | +0.006 – +0.031 | +0.206 – +0.231 | +0.200 | +0.545 – +0.570 | +0.335 | +0.538 |
 | median rel. move, special rows | 0.10 – 0.13 | 0.10 – 0.12 | 0.15 – 0.17 | 0.14 | 0.41 – 0.41 | 0.27 | 0.40 |
 | median rel. move, frequent rows | 0.14 – 0.15 | 0.15 – 0.15 | 0.20 – 0.21 | 0.18 | 0.27 – 0.27 | 0.16 | 0.26 |
 | median norm ratio, special rows | 0.99 – 1.00 | 1.00 – 1.01 | 1.07 – 1.08 | 1.07 | 1.23 – 1.24 | 1.15 | 1.23 |
 | median bias Δ, special rows | -0.02 – +0.03 | -0.04 – -0.00 | -0.37 – -0.32 | -0.31 | -0.77 – -0.73 | -0.41 | -0.72 |
 | criterion (a) norm up (pairs holding: as listed and swapped) | 3 and 7 of 10 | 3 and 2 of 5 | 5 and 0 of 5 | ✓ and ✗ | 5 / 5 | ✓ | ✓ |
 | (b) bias down (pairs holding: as listed and swapped) | 2 and 8 of 10 | 5 and 0 of 5 | 5 and 0 of 5 | ✓ and ✗ | 5 / 5 | ✓ | ✓ |
-| (c) special moved more (pairs holding: as listed and swapped) | 0 and open of 10 | 0 and open of 5 | 0 and open of 5 | ✗ and open | 5 / 5 | ✓ | ✓ |
-| (d) top decile (pairs holding: as listed and swapped) | 10 and open of 10 | 4 and open of 5 | 5 and open of 5 | ✓ and open | 5 / 5 | ✓ | ✓ |
-| all four (as listed and swapped) | 0 and open of 10 | 0 and 0 of 5 | 0 and 0 of 5 | ✗ and ✗ | 5 / 5 | ✓ | ✓ |
+| (c) special moved more (pairs holding: as listed and swapped) | 0 and 0 of 10 | 0 and 0 of 5 | 0 and 0 of 5 | ✗ and ✗ | 5 / 5 | ✓ | ✓ |
+| (d) top decile (pairs holding: as listed and swapped) | 10 and 10 of 10 | 4 and 5 of 5 | 5 and 5 of 5 | ✓ and ✓ | 5 / 5 | ✓ | ✓ |
+| all four (as listed and swapped) | 0 and 0 of 10 | 0 and 0 of 5 | 0 and 0 of 5 | ✗ and ✗ | 5 / 5 | ✓ | ✓ |
 
-Orientation. For the columns without a parent the pair has no direction, and (a) and (b) each hold in one of the two orientations by construction (seed vs seed: (a) in 10 of 10 pairs one way or the other, (b) in 10 of 10). (a) and (b) hold together in 1 of 10 seed pairs as listed and in 6 of 10 swapped, 3 and 0 of 5 for v2 vs seed, 5 and 0 of 5 for v1 vs seed. The swapped (a) and (b) are computed from the stored counts as n − count, exact unless a row is tied; the swapped (c) and (d) need the weights and are `open` until `scripts/seed_null_compare.py` is run again.
+Orientation. For the columns without a parent the pair has no direction, and (a) and (b) each hold in one of the two orientations by construction (seed vs seed: (a) in 10 of 10 pairs one way or the other, (b) in 10 of 10). (a) and (b) hold together in 1 of 10 seed pairs as listed and in 6 of 10 swapped, 3 and 0 of 5 for v2 vs seed, 5 and 0 of 5 for v1 vs seed. 
 
 Top rows by relative move (first of each group): seed1->seed2: " „ ♀ ̅ ♂ ͛; v2->seed1: " „ ♀ ̅ ♂ #; parent->seed1: ͠ ͛ · ü ä §; parent->v2: ͠ ͛ ü · ä §
 
